@@ -95,12 +95,50 @@
     </script>
   </head>
   <body>
+    <div class="opening-overlay" id="opening-overlay">
+      <div class="opening-content">
+        <div class="fragment-container" id="fragment-container"></div>
+        <div class="boot-readout" aria-live="polite">
+          <div class="boot-title">AYUSH-ASB9 <span>initializing...</span></div>
+          <div class="boot-progress">
+            <div class="boot-bar" aria-hidden="true"><span class="boot-bar-fill" id="boot-bar-fill"></span></div>
+            <span class="boot-percent" id="boot-percent">0%</span>
+          </div>
+          <div class="boot-lines">
+            <div>loading curiosity...</div>
+            <div>loading bad ideas...</div>
+            <div>loading research...</div>
+            <div>loading caffeine...</div>
+          </div>
+          <div class="boot-ready">SYSTEM READY.</div>
+        </div>
+        <div class="final-message" id="final-message"></div>
+      </div>
+    </div>
+
+
     <header class="site-header vip-header">
       <a class="wordmark" href="#top" aria-label="ayushasb9.vip home">
         <span class="mark">A9</span>
         <span>ayushasb9<span class="dot">.</span>vip</span>
       </a>
       <div class="header-actions">
+        <div class="theme-wrap">
+          <button class="palette-pick" type="button" aria-expanded="false" aria-controls="theme-panel" aria-label="Accent theme selector">
+            <span class="pick-dot" aria-hidden="true"></span><span class="pick-label">themes</span>
+          </button>
+          <div class="theme-panel" id="theme-panel" role="menu" aria-label="Theme selector">
+            <div class="theme-line">ASB9.SYS // THEME SELECTOR</div>
+            <button class="theme-option is-active" type="button" role="menuitem" data-accent="default"><span>default</span><i class="dot" style="background:linear-gradient(135deg,#d6b45e,#3d4fa8)"></i></button>
+            <button class="theme-option" type="button" role="menuitem" data-accent="electric"><span>electric</span><i class="dot" style="background:#00A8FF"></i></button>
+            <button class="theme-option" type="button" role="menuitem" data-accent="terminal"><span>terminal</span><i class="dot" style="background:#00FF88"></i></button>
+            <button class="theme-option" type="button" role="menuitem" data-accent="amber"><span>amber</span><i class="dot" style="background:#FFB000"></i></button>
+            <button class="theme-option" type="button" role="menuitem" data-accent="violet"><span>violet</span><i class="dot" style="background:#9B5CFF"></i></button>
+            <button class="theme-option" type="button" role="menuitem" data-accent="red"><span>red</span><i class="dot" style="background:#FF3B4E"></i></button>
+            <button class="theme-option" type="button" role="menuitem" data-accent="ice"><span>ice</span><i class="dot" style="background:#E8F1FF"></i></button>
+          </div>
+          <div class="theme-status" id="theme-status" role="status">ASB9.SYS // THEME CHANGED</div>
+        </div>
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
           <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
           <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -137,13 +175,13 @@
             <section class="ld-panel">
               <p class="ld-label">interests</p>
               <div class="ld-tags">
-                <span class="ld-tag">startups</span>
-                <span class="ld-tag">research</span>
-                <span class="ld-tag">AI</span>
-                <span class="ld-tag">anime</span>
-                <span class="ld-tag">F1</span>
-                <span class="ld-tag">transmedia</span>
-                <span class="ld-tag">movies</span>
+                <span class="ld-tag" title="do we even need another startup?">startups</span>
+                <span class="ld-tag" title="reading about businesses was not enough. now i write about them too.">research</span>
+                <span class="ld-tag" title="everyone's building an agent. i am still figuring out what the agent is supposed to do.">AI</span>
+                <span class="ld-tag" title="some anime do not build fandoms, they build religions around fictional worlds.">anime</span>
+                <span class="ld-tag" title="yes, i will somehow turn this into a business model.">F1</span>
+                <span class="ld-tag" title="one story, many formats, one very messy strategy spreadsheet.">transmedia</span>
+                <span class="ld-tag" title="reviews live at The Jailer Archive, for when you need to decide what to watch.">movies</span>
               </div>
             </section>
 
@@ -407,6 +445,109 @@
           </div>
         </div>
       </section>
+      <section class="vip-extras" id="extras" aria-label="Off the clock">
+        <div class="ve-inner">
+          <div class="ve-head">
+            <div>
+              <p class="ld-label">off the clock // the extras</p>
+              <h2 class="ve-title">the old version had games. keeping the good bits.</h2>
+            </div>
+            <p class="ve-hint">short version // not a job application</p>
+          </div>
+
+          <div class="ve-top">
+            <div class="idea-game" id="idea-survival">
+              <div class="idea-game-header">
+                <div class="idea-game-title mono">IDEA SURVIVAL</div>
+                <div class="idea-game-kicker mono">catch ideas. avoid bullshit.</div>
+              </div>
+              <div class="idea-game-stats mono">
+                <span>IDEAS SAVED: <strong id="idea-score">00</strong></span>
+                <span>COMBO: <strong id="idea-combo">x1</strong></span>
+                <span>LIVES: <strong id="idea-lives" aria-label="3 lives">♥♥♥</strong></span>
+                <span>BEST: <strong id="idea-best">00</strong></span>
+              </div>
+              <div class="idea-game-canvas-wrap">
+                <canvas id="idea-game-canvas" width="920" height="460" tabindex="0" role="img" aria-label="Idea Survival game. Move horizontally to catch ideas and avoid bad startup concepts."></canvas>
+              </div>
+              <div class="idea-game-footer">
+                <span class="idea-game-hint mono" id="idea-game-hint">press space / drag to start // arrows, A-D, or mouse</span>
+                <span class="idea-game-status mono" id="idea-game-status" aria-live="polite"></span>
+                <div class="idea-game-actions">
+                  <button class="idea-game-restart mono" id="idea-game-sound" type="button">[ SOUND: ON ]</button>
+                  <button class="idea-game-restart mono" id="idea-game-pause" type="button">[ PAUSE ]</button>
+                  <button class="idea-game-restart mono" id="idea-game-restart" type="button">[ TRY AGAIN ]</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="system-panel" aria-label="ASB9 system readout">
+              <div class="status-bar mono">
+                <span>ASB9.SYS</span>
+                <span class="status-dot">09 // ONLINE</span>
+              </div>
+              <div class="system-grid">
+                <div class="system-row"><span class="key">brain</span><span class="val">37 tabs open</span></div>
+                <div class="system-row"><span class="key">technical skill</span><span class="val">404</span></div>
+                <div class="system-row"><span class="key">overthinking</span><span class="val">enabled</span></div>
+                <div class="system-row"><span class="key">startup ideas</span><span class="val">too many</span></div>
+                <div class="system-row"><span class="key">python</span><span class="val">is that from harry potter</span></div>
+                <div class="system-row"><span class="key">coffee</span><span class="val">optional</span></div>
+                <div class="system-row"><span class="key">element</span><span class="val">Ir // 77</span></div>
+                <div class="system-row"><span class="key">build</span><span class="val">09</span></div>
+              </div>
+              <div class="system-mini">
+                <span class="label mono">system note</span>
+                <p>somehow this works. also, i still don&#39;t know why CSS is a thing.</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="ve-sub">
+            <p class="ld-label">things i keep thinking about</p>
+            <div class="thought-grid">
+              <article class="thought-card" tabindex="0">
+                <h4>why do some startups feel inevitable?</h4>
+                <p>still investigating.</p>
+              </article>
+              <article class="thought-card" tabindex="0">
+                <h4>why does everyone say &#39;AI-native&#39;?</h4>
+                <p>please define it.</p>
+              </article>
+              <article class="thought-card" tabindex="0">
+                <h4>why is F1 becoming entertainment IP?</h4>
+                <p>this one got me writing an entire research piece.</p>
+              </article>
+              <article class="thought-card" tabindex="0">
+                <h4>why do founders love TAM slides so much?</h4>
+                <p>genuinely asking.</p>
+              </article>
+              <article class="thought-card" tabindex="0">
+                <h4>what makes a company actually hard to kill?</h4>
+                <p>working on it.</p>
+              </article>
+              <article class="thought-card" tabindex="0">
+                <h4>why do so many business ideas sound good in a call?</h4>
+                <p>the answer probably involves a bad spreadsheet.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="ve-sub">
+            <p class="ld-label">things i can probably help with</p>
+            <div class="capability-wrap">
+              <span class="mono">market research</span>
+              <span class="mono">competitive analysis</span>
+              <span class="mono">business research</span>
+              <span class="mono">opportunity identification</span>
+              <span class="mono">pitch strategy</span>
+              <span class="mono">strategic thinking</span>
+              <span class="mono">problem solving</span>
+            </div>
+            <p class="no-bars">i&#39;m not 87% strategic. no, there will not be progress bars.</p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="vip-footer" id="contact">
@@ -423,9 +564,1181 @@
           <a href="https://x.com/Ayushasb9" target="_blank" rel="me noreferrer">x</a>
         </div>
         <div>© 2026 · Ir 77 · 9 · still cooking</div>
+        <div class="vip-footer-sys">ASB9.SYS // 09 · SYSTEM STATUS: SOMEHOW STILL RUNNING · TECHNICAL SKILLS: 404 · BUILD 09</div>
       </div>
     </footer>
 
+
+    <div class="command-palette" id="command-palette" aria-hidden="true">
+      <div class="command-panel" role="dialog" aria-label="Command palette">
+        <div class="command-header mono">
+          <span class="k">&#8984;K</span>
+          <input id="command-input" aria-label="Command palette" placeholder="type a command" />
+        </div>
+        <div class="command-list">
+          <button class="command-item" type="button" data-target="#top"><span class="name">TOP</span><span class="shortcut">01</span></button>
+          <button class="command-item" type="button" data-target="#extras"><span class="name">IDEA SURVIVAL + EXTRAS</span><span class="shortcut">02</span></button>
+          <button class="command-item" type="button" data-target="#contact"><span class="name">CONTACT</span><span class="shortcut">03</span></button>
+          <button class="command-item" type="button" data-accent="electric"><span class="name">THEME: ELECTRIC</span><span class="shortcut">SYS</span></button>
+          <a class="command-item" href="https://ayush.cooking" target="_blank" rel="me noreferrer"><span class="name">READ THE STORY</span><span class="shortcut">WEB</span></a>
+          <a class="command-item" href="https://www.ayushasb9.vip/graveyard.html"><span class="name">STARTUP IDEA GRAVEYARD</span><span class="shortcut">ARCHIVE</span></a>
+          <a class="command-item" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer"><span class="name">ASB9 INSIGHTS</span><span class="shortcut">WEB</span></a>
+          <a class="command-item" href="https://asb9.club" target="_blank" rel="me noreferrer"><span class="name">ASB9 CLUB</span><span class="shortcut">WEB</span></a>
+          <a class="command-item" href="https://jailer-archive.dino.icu" target="_blank" rel="me noreferrer"><span class="name">THE JAILER ARCHIVE</span><span class="shortcut">WEB</span></a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+
+      // ===== ACCENT THEMES =====
+      (() => {
+        const appThemes = {
+          electric: '#00A8FF',
+          terminal: '#00FF88',
+          amber: '#FFB000',
+          violet: '#9B5CFF',
+          red: '#FF3B4E',
+          ice: '#E8F1FF',
+        }
+        const root = document.documentElement
+        const wrap = document.querySelector('.theme-wrap')
+        const pick = document.querySelector('.palette-pick')
+        const panel = document.getElementById('theme-panel')
+        const status = document.getElementById('theme-status')
+        const options = document.querySelectorAll('.theme-option')
+        const props = ['--accent', '--accent-rgb', '--accent-dim', '--accent-soft', '--accent-border', '--accent-line', '--accent-hover', '--selection-bg', '--button-text']
+
+        const toRgb = (hex) => {
+          const c = hex.replace('#', '')
+          const n = parseInt(c.length === 3 ? c.split('').map(x => x + x).join('') : c, 16)
+          return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+        }
+        const mix = (a, b, t) => {
+          const A = toRgb(a), B = toRgb(b)
+          return '#' + A.map((v, i) => Math.round(v * (1 - t) + B[i] * t).toString(16).padStart(2, '0')).join('')
+        }
+        const lum = (hex) => {
+          const c = toRgb(hex).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) })
+          return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+        }
+
+        const current = () => {
+          const saved = localStorage.getItem('asb9-theme') || 'default'
+          return appThemes[saved] ? saved : 'default'
+        }
+
+        function applyAccent(key, announce) {
+          const dark = root.dataset.theme === 'dark'
+          if (!appThemes[key]) {
+            props.forEach(p => root.style.removeProperty(p))
+          } else {
+            let hex = appThemes[key]
+            if (!dark && lum(hex) > 0.4) hex = mix(hex, '#141414', lum(hex) > 0.65 ? 0.5 : 0.28)
+            const rgb = toRgb(hex).join(' ')
+            root.style.setProperty('--accent', hex)
+            root.style.setProperty('--accent-rgb', rgb)
+            root.style.setProperty('--accent-dim', `rgb(${rgb} / ${dark ? 0.16 : 0.12})`)
+            root.style.setProperty('--accent-soft', `rgb(${rgb} / ${dark ? 0.07 : 0.06})`)
+            root.style.setProperty('--accent-border', `rgb(${rgb} / 0.4)`)
+            root.style.setProperty('--accent-line', `rgb(${rgb} / 0.45)`)
+            root.style.setProperty('--accent-hover', dark ? mix(hex, '#ffffff', 0.22) : mix(hex, '#000000', 0.22))
+            root.style.setProperty('--selection-bg', `rgb(${rgb} / 0.3)`)
+            root.style.setProperty('--button-text', lum(hex) > 0.5 ? '#0a0a0a' : '#ffffff')
+          }
+          options.forEach(o => o.classList.toggle('is-active', (o.dataset.accent || 'default') === key))
+          if (announce) {
+            status.textContent = `ASB9.SYS // THEME: ${key.toUpperCase()}`
+            status.classList.add('show')
+            clearTimeout(window.__themeStatusTimer)
+            window.__themeStatusTimer = setTimeout(() => status.classList.remove('show'), 1500)
+          }
+        }
+
+        function choose(key) {
+          localStorage.setItem('asb9-theme', key)
+          applyAccent(key, true)
+          closePanel()
+        }
+
+        function openPanel() { panel.classList.add('open'); pick.setAttribute('aria-expanded', 'true') }
+        function closePanel() { panel.classList.remove('open'); pick.setAttribute('aria-expanded', 'false') }
+
+        pick.addEventListener('click', () => {
+          panel.classList.contains('open') ? closePanel() : openPanel()
+        })
+        options.forEach(o => o.addEventListener('click', () => choose(o.dataset.accent || 'default')))
+        document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) closePanel() })
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel() })
+
+        // keep the chosen accent in sync when the ink-toggle flips light/dark
+        new MutationObserver(() => applyAccent(current(), false)).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
+
+        applyAccent(current(), false)
+        window.__applyAccent = applyAccent
+      })();
+
+      // ===== COMMAND PALETTE =====
+      (() => {
+        const palette = document.getElementById('command-palette')
+        const input = document.getElementById('command-input')
+        const items = Array.from(document.querySelectorAll('.command-item'))
+        const open = () => { palette.classList.add('open'); palette.setAttribute('aria-hidden', 'false'); setTimeout(() => input && input.focus(), 30) }
+        const close = () => { palette.classList.remove('open'); palette.setAttribute('aria-hidden', 'true'); if (input) input.value = ''; items.forEach(i => { i.style.display = '' }) }
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.classList.contains('open') ? close() : open() }
+          if (e.key === 'Escape' && palette.classList.contains('open')) close()
+        })
+        palette.addEventListener('click', (e) => { if (e.target === palette) close() })
+        input && input.addEventListener('input', () => {
+          const q = input.value.trim().toLowerCase()
+          items.forEach(i => { i.style.display = i.textContent.toLowerCase().includes(q) ? '' : 'none' })
+        })
+        items.forEach((item) => {
+          item.addEventListener('click', () => {
+            if (item.dataset.target) document.querySelector(item.dataset.target)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            if (item.dataset.accent) window.__applyAccent && window.__applyAccent(item.dataset.accent, true)
+            if (item.dataset.target || item.dataset.accent) close()
+          })
+        })
+      })();
+
+      // ===== IDEA SURVIVAL =====
+      (() => {
+        'use strict';
+        const canvas = document.getElementById('idea-game-canvas');
+        const gameSection = document.getElementById('idea-survival');
+        if (!canvas || !gameSection) return;
+
+        const context = canvas.getContext('2d');
+        const scoreElement = document.getElementById('idea-score');
+        const bestElement = document.getElementById('idea-best');
+        const livesElement = document.getElementById('idea-lives');
+        const comboElement = document.getElementById('idea-combo');
+        const statusElement = document.getElementById('idea-game-status');
+        const hintElement = document.getElementById('idea-game-hint');
+        const restartButton = document.getElementById('idea-game-restart');
+        const pauseButton = document.getElementById('idea-game-pause');
+        const soundButton = document.getElementById('idea-game-sound');
+
+        const W = 460;
+        const H = 230;
+        const FONT = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+        const TAU = Math.PI * 2;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const player = { x: W / 2, y: H - 26, w: 56, h: 10, vx: 0 };
+        const keys = new Set();
+        const goodIdeas = ['IDEA', 'WEDGE', 'MOAT', 'LOOP', 'SHIP IT', 'RETENTION'];
+        const rareIdeas = ['F1', 'ANIME', 'REORBIT'];
+        const badIdeas = [
+          'SCOPE CREEP',
+          'NO USERS',
+          'AI WRAPPER',
+          'TOO BROAD',
+          'NO MOAT',
+          'VIBES ONLY',
+          'TRUST ME BRO',
+          'NO DISTRO',
+          'WE WILL PIVOT',
+        ];
+
+        context.scale(2, 2);
+
+        const colors = {
+          accent: '#d6b45e',
+          accentRgb: '214 180 94',
+        };
+        const refreshColors = () => {
+          const cs = getComputedStyle(document.documentElement);
+          const accent = cs.getPropertyValue('--accent').trim();
+          const accentRgb = cs.getPropertyValue('--accent-rgb').trim();
+          if (accent) colors.accent = accent;
+          if (accentRgb) colors.accentRgb = accentRgb;
+        };
+        refreshColors();
+
+        const stars = Array.from({ length: 44 }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 0.35 + Math.random() * 0.85,
+          phase: Math.random() * TAU,
+          speed: 0.12 + Math.random() * 0.3,
+        }));
+
+        let objects = [];
+        let particles = [];
+        let popups = [];
+        let score = 0;
+        let best = Number(localStorage.getItem('asb9-idea-best') || 0);
+        let lives = 3;
+        const maxLives = 3;
+        let combo = 0;
+        let bestCombo = 0;
+        let running = false;
+        let paused = false;
+        let hasStarted = false;
+        let gameOver = false;
+        let frameId = 0;
+        let spawnLoop = 0;
+        let survivedFor = 0;
+        let shake = 0;
+        let flash = 0;
+        let time = 0;
+        let statusUntil = 0;
+        let lastX = player.x;
+        let inView = true;
+        let muted = localStorage.getItem('asb9-game-mute') === '1';
+        let audioCtx = null;
+        let colorStamp = 0;
+
+        const padNumber = (value) => String(Math.max(0, Math.floor(value))).padStart(2, '0');
+        const multiplier = () => Math.min(5, 1 + Math.floor(combo / 4));
+
+        const setStatus = (message, duration = 0) => {
+          if (statusElement) statusElement.textContent = message;
+          statusUntil = duration ? time + duration : 0;
+        };
+
+        const updateHUD = () => {
+          if (scoreElement) scoreElement.textContent = padNumber(score);
+          if (bestElement) bestElement.textContent = padNumber(best);
+          if (livesElement) {
+            livesElement.textContent = '\u2665'.repeat(lives) + '\u2661'.repeat(Math.max(0, maxLives - lives));
+            livesElement.setAttribute('aria-label', `${lives} lives`);
+          }
+          if (comboElement) comboElement.textContent = `x${multiplier()}`;
+        };
+
+        // ----- audio -----
+        const unlockAudio = () => {
+          if (muted) return;
+          if (!audioCtx) {
+            try {
+              const AudioCtor = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtor) audioCtx = new AudioCtor();
+            } catch (error) {
+              audioCtx = null;
+            }
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        };
+
+        const tone = (freq, duration, type = 'sine', volume = 0.05, endFreq = null, delay = 0) => {
+          if (muted || !audioCtx) return;
+          try {
+            const t0 = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t0);
+            if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), t0 + duration);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.exponentialRampToValueAtTime(volume, t0 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + duration + 0.04);
+          } catch (error) {
+            // audio is best-effort
+          }
+        };
+
+        const sfxStart = () => {
+          unlockAudio();
+          tone(392, 0.08, 'triangle', 0.045);
+          tone(523, 0.11, 'triangle', 0.045, null, 0.07);
+        };
+        const sfxGood = () => {
+          unlockAudio();
+          const lift = Math.min(combo, 12) * 38;
+          tone(480 + lift, 0.08, 'triangle', 0.045);
+          tone(720 + lift, 0.08, 'sine', 0.03, null, 0.03);
+        };
+        const sfxRare = () => {
+          unlockAudio();
+          [660, 880, 1175].forEach((freq, i) => tone(freq, 0.12, 'triangle', 0.05, null, i * 0.06));
+        };
+        const sfxBad = () => {
+          unlockAudio();
+          tone(150, 0.22, 'sawtooth', 0.055, 70);
+          tone(95, 0.24, 'square', 0.032, 55, 0.02);
+        };
+        const sfxOver = () => {
+          unlockAudio();
+          [330, 247, 196, 131].forEach((freq, i) => tone(freq, 0.2, 'triangle', 0.05, null, i * 0.13));
+        };
+        const sfxPause = () => {
+          unlockAudio();
+          tone(330, 0.07, 'sine', 0.03);
+        };
+
+        const updateSoundButton = () => {
+          if (!soundButton) return;
+          soundButton.textContent = muted ? '[ SOUND: OFF ]' : '[ SOUND: ON ]';
+          soundButton.setAttribute('aria-pressed', String(!muted));
+        };
+
+        // ----- particles & popups -----
+        const burst = (x, y, count, color, power = 1) => {
+          const total = reducedMotion ? Math.min(count, 5) : count;
+          for (let i = 0; i < total; i += 1) {
+            const angle = Math.random() * TAU;
+            const speed = (22 + Math.random() * 92) * power;
+            const life = 0.3 + Math.random() * 0.38;
+            particles.push({
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 16,
+              life,
+              max: life,
+              size: 0.8 + Math.random() * 1.8,
+              color,
+            });
+          }
+          if (particles.length > 260) particles.splice(0, particles.length - 260);
+        };
+
+        const addPopup = (x, y, text, color) => {
+          popups.push({ x, y, text, color, life: 0.85, max: 0.85 });
+          if (popups.length > 18) popups.shift();
+        };
+
+        // ----- object spawning -----
+        const spawnObject = (firstDrop = false) => {
+          let kind = 'good';
+          let label = 'IDEA';
+          if (!firstDrop) {
+            const badChance = Math.min(0.46, 0.3 + survivedFor * 0.0055);
+            const rare = Math.random() < 0.055;
+            if (rare) {
+              kind = 'rare';
+              label = rareIdeas[Math.floor(Math.random() * rareIdeas.length)];
+            } else if (Math.random() <= badChance) {
+              kind = 'bad';
+              label = badIdeas[Math.floor(Math.random() * badIdeas.length)];
+            } else {
+              label = goodIdeas[Math.floor(Math.random() * goodIdeas.length)];
+            }
+          }
+          context.font = `600 9px ${FONT}`;
+          const w = Math.max(38, Math.ceil(context.measureText(label).width) + 20);
+          const speed = Math.min(340, 58 + Math.random() * 22 + survivedFor * 1.35 + score * 0.55);
+          objects.push({
+            x: 28 + Math.random() * (W - 56),
+            y: -16,
+            w,
+            h: 18,
+            speed,
+            label,
+            kind,
+            wobble: Math.random() * TAU,
+            age: 0,
+          });
+        };
+
+        const scheduleNextSpawn = () => {
+          if (!running) return;
+          const delay = Math.max(330, 760 - survivedFor * 9 - score * 2.2);
+          spawnLoop = window.setTimeout(() => {
+            if (running && !paused) spawnObject();
+            scheduleNextSpawn();
+          }, delay);
+        };
+
+        // ----- state changes -----
+        const clearTimers = () => {
+          if (frameId) {
+            window.clearInterval(frameId);
+            frameId = 0;
+          }
+          if (spawnLoop) {
+            window.clearTimeout(spawnLoop);
+            spawnLoop = 0;
+          }
+        };
+
+        const resetGame = () => {
+          clearTimers();
+          objects = [];
+          particles = [];
+          popups = [];
+          score = 0;
+          lives = maxLives;
+          combo = 0;
+          bestCombo = 0;
+          survivedFor = 0;
+          shake = 0;
+          flash = 0;
+          statusUntil = 0;
+          running = false;
+          paused = false;
+          gameOver = false;
+          keys.clear();
+          player.x = W / 2;
+          player.vx = 0;
+          lastX = player.x;
+          if (statusElement) statusElement.classList.remove('game-over');
+          if (pauseButton) pauseButton.textContent = '[ PAUSE ]';
+          if (hintElement) hintElement.textContent = 'press space / drag to start // arrows, A-D, or mouse';
+          setStatus('');
+          updateHUD();
+          draw();
+        };
+
+        const startGame = () => {
+          if (running) {
+            if (paused) togglePause(false);
+            return;
+          }
+          if (gameOver) {
+            resetGame();
+          }
+          hasStarted = true;
+          gameOver = false;
+          running = true;
+          paused = false;
+          keyFrames = 0;
+          survivedFor = 0;
+          if (statusElement) statusElement.classList.remove('game-over');
+          if (hintElement) hintElement.textContent = 'catch ideas. avoid bullshit.';
+          setStatus('');
+          if (pauseButton) pauseButton.textContent = '[ PAUSE ]';
+          refreshColors();
+          updateHUD();
+          frameId = window.setInterval(tick, 16);
+          spawnObject(true);
+          scheduleNextSpawn();
+          sfxStart();
+          try { canvas.focus({ preventScroll: true }); } catch (error) { /* old browsers */ }
+          draw();
+        };
+
+        const endGame = () => {
+          running = false;
+          paused = false;
+          gameOver = true;
+          clearTimers();
+          if (score > best) {
+            best = score;
+            try { localStorage.setItem('asb9-idea-best', String(best)); } catch (error) { /* ignore */ }
+          }
+          updateHUD();
+          if (hintElement) hintElement.textContent = 'the market has spoken // press space or try again';
+          if (statusElement) statusElement.classList.add('game-over');
+          setStatus('GAME OVER // BULLSHIT CAUGHT');
+          if (pauseButton) pauseButton.textContent = '[ PAUSE ]';
+          burst(player.x, H - 30, 26, '#e05a5a', 1.2);
+          sfxOver();
+          draw();
+        };
+
+        const togglePause = (force = null) => {
+          if (!running) return;
+          const next = typeof force === 'boolean' ? force : !paused;
+          if (next === paused) return;
+          paused = next;
+          keys.clear();
+          if (pauseButton) pauseButton.textContent = paused ? '[ RESUME ]' : '[ PAUSE ]';
+          if (paused) {
+            if (hintElement) hintElement.textContent = 'paused // press P or RESUME';
+            setStatus('PAUSED');
+          } else {
+            if (hintElement) hintElement.textContent = 'catch ideas. avoid bullshit.';
+            setStatus('');
+          }
+          sfxPause();
+          draw();
+        };
+
+        const collect = (object) => {
+          if (object.kind === 'bad') {
+            combo = 0;
+            lives = Math.max(0, lives - 1);
+            shake = reducedMotion ? 0 : 1;
+            flash = 1;
+            burst(object.x, object.y, 20, '#e05a5a', 1.25);
+            addPopup(object.x, object.y, `${object.label}!`, '#ff9d9d');
+            setStatus(`${object.label} caught // -1 life`, 1.5);
+            updateHUD();
+            sfxBad();
+            if (lives <= 0) endGame();
+            return;
+          }
+
+          combo += 1;
+          bestCombo = Math.max(bestCombo, combo);
+          const mult = multiplier();
+          const base = object.kind === 'rare' ? (object.label === 'F1' ? 5 : object.label === 'ANIME' ? 4 : 3) : 1;
+          const gained = base * mult;
+          score += gained;
+
+          if (object.kind === 'rare') {
+            burst(object.x, object.y, 30, '#f1c78b', 1.6);
+            const rareMessage = object.label === 'F1' ? 'box box.' : object.label === 'ANIME' ? 'still not a business model' : 'orbit secured';
+            setStatus(rareMessage, 1.8);
+            sfxRare();
+            if (object.label === 'REORBIT') {
+              const badOnScreen = objects.filter((item) => item.kind === 'bad');
+              if (badOnScreen.length) {
+                badOnScreen.forEach((item) => burst(item.x, item.y, 8, '#f1c78b', 0.85));
+                objects = objects.filter((item) => item.kind !== 'bad');
+                addPopup(player.x, H - 60, 'REORBITED', '#f1c78b');
+              }
+            }
+          } else {
+            burst(object.x, object.y, 12, colors.accent, 1);
+            sfxGood();
+            if (mult > 1) setStatus(`x${mult} combo`, 0.9);
+          }
+
+          addPopup(object.x, object.y, `+${gained}${mult > 1 ? ` x${mult}` : ''}`, object.kind === 'rare' ? '#f1c78b' : colors.accent);
+          if (score > best) {
+            best = score;
+            try { localStorage.setItem('asb9-idea-best', String(best)); } catch (error) { /* ignore */ }
+          }
+          updateHUD();
+        };
+
+        let keyFrames = 0;
+
+        const update = (delta) => {
+          survivedFor += delta;
+
+          const left = keys.has('ArrowLeft') || keys.has('a') || keys.has('A');
+          const right = keys.has('ArrowRight') || keys.has('d') || keys.has('D');
+          const dir = (right ? 1 : 0) - (left ? 1 : 0);
+          const targetVx = dir * 285;
+          const smoothing = 1 - Math.exp(-14 * delta);
+          player.vx += (targetVx - player.vx) * smoothing;
+          const previousX = player.x;
+          player.x += player.vx * delta;
+          const minX = player.w / 2;
+          const maxX = W - player.w / 2;
+          if (player.x < minX) { player.x = minX; player.vx *= 0.2; }
+          if (player.x > maxX) { player.x = maxX; player.vx *= 0.2; }
+          if (previousX !== player.x) {
+            player.vx = (player.x - previousX) / delta;
+          }
+
+          if (Math.abs(player.x - lastX) > 1.1 && (keyFrames % 2 === 0)) {
+            const life = 0.28 + Math.random() * 0.2;
+            particles.push({
+              x: player.x + (Math.random() - 0.5) * player.w * 0.9,
+              y: player.y - 2 + Math.random() * 6,
+              vx: -player.vx * 0.06 + (Math.random() - 0.5) * 12,
+              vy: 6 + Math.random() * 22,
+              life,
+              max: life,
+              size: 0.7 + Math.random() * 1.2,
+              color: colors.accent,
+            });
+          }
+          lastX = player.x;
+          keyFrames += 1;
+
+          objects.forEach((object) => {
+            object.age += delta;
+            object.y += object.speed * delta;
+          });
+
+          let died = false;
+          objects = objects.filter((object) => {
+            if (died) return false;
+            const catchTop = H - 36;
+            const hitPlayer =
+              object.y + object.h / 2 >= catchTop &&
+              object.y - object.h / 2 <= H - 18 &&
+              Math.abs(object.x - player.x) <= player.w / 2 + object.w / 2 - 6;
+            if (hitPlayer) {
+              collect(object);
+              if (gameOver) died = true;
+              return false;
+            }
+            if (object.y - object.h / 2 > H + 8) {
+              if ((object.kind === 'good' || object.kind === 'rare') && combo > 0) {
+                combo = 0;
+                setStatus('missed one // combo reset', 1.1);
+                updateHUD();
+              }
+              return false;
+            }
+            return true;
+          });
+          if (gameOver) return;
+
+          particles.forEach((particle) => {
+            particle.x += particle.vx * delta;
+            particle.y += particle.vy * delta;
+            particle.vy += 95 * delta;
+            particle.life -= delta;
+          });
+          particles = particles.filter((particle) => particle.life > 0 && particle.y < H + 12 && particle.x > -12 && particle.x < W + 12);
+
+          popups.forEach((popup) => {
+            popup.y -= 26 * delta;
+            popup.life -= delta;
+          });
+          popups = popups.filter((popup) => popup.life > 0);
+
+          if (shake > 0) shake = Math.max(0, shake - delta * 3.2);
+          if (flash > 0) flash = Math.max(0, flash - delta * 2.4);
+          if (statusUntil && time > statusUntil) {
+            if (statusElement) statusElement.textContent = '';
+            statusUntil = 0;
+          }
+        };
+
+        const tick = () => {
+          if (!running || paused) return;
+          if (document.visibilityState === 'hidden') {
+            togglePause(true);
+            return;
+          }
+          time += 1 / 60;
+          update(1 / 60);
+          if (time - colorStamp > 0.4) {
+            colorStamp = time;
+            refreshColors();
+          }
+          draw();
+        };
+
+        // ----- drawing -----
+        const roundRectPath = (x, y, w, h, r) => {
+          const radius = Math.min(r, w / 2, h / 2);
+          context.beginPath();
+          context.moveTo(x + radius, y);
+          context.arcTo(x + w, y, x + w, y + h, radius);
+          context.arcTo(x + w, y + h, x, y + h, radius);
+          context.arcTo(x, y + h, x, y, radius);
+          context.arcTo(x, y, x + w, y, radius);
+          context.closePath();
+        };
+
+        const drawObject = (object) => {
+          const x = object.x + Math.sin(object.age * 2.2 + object.wobble) * 1.4;
+          const y = object.y;
+          context.save();
+          if (object.kind === 'rare') {
+            context.shadowColor = '#f1c78b';
+            context.shadowBlur = 12;
+          } else if (object.kind === 'bad') {
+            context.shadowColor = 'rgba(224, 90, 90, 0.55)';
+            context.shadowBlur = 6;
+          } else {
+            context.shadowColor = colors.accent;
+            context.shadowBlur = 7;
+          }
+          roundRectPath(x - object.w / 2, y - object.h / 2, object.w, object.h, 9);
+          if (object.kind === 'good') {
+            context.fillStyle = `rgb(${colors.accentRgb} / 0.16)`;
+            context.strokeStyle = colors.accent;
+          } else if (object.kind === 'rare') {
+            context.fillStyle = 'rgba(241, 199, 139, 0.18)';
+            context.strokeStyle = '#f1c78b';
+          } else {
+            context.fillStyle = 'rgba(224, 90, 90, 0.12)';
+            context.strokeStyle = 'rgba(255, 120, 120, 0.78)';
+          }
+          context.lineWidth = 1.1;
+          context.fill();
+          context.stroke();
+          context.restore();
+
+          context.font = `600 9px ${FONT}`;
+          context.textAlign = 'center';
+          context.textBaseline = 'middle';
+          context.fillStyle = object.kind === 'bad' ? '#ff9d9d' : object.kind === 'rare' ? '#ffe3b0' : '#f2f6fb';
+          context.fillText(object.label, x, y + 0.5);
+        };
+
+        const draw = () => {
+          context.clearRect(0, 0, W, H);
+
+          const background = context.createLinearGradient(0, 0, 0, H);
+          background.addColorStop(0, '#070c12');
+          background.addColorStop(1, '#04070b');
+          context.fillStyle = background;
+          context.fillRect(0, 0, W, H);
+
+          const glow = context.createRadialGradient(W / 2, H * 0.12, 8, W / 2, H * 0.12, W * 0.75);
+          glow.addColorStop(0, `rgb(${colors.accentRgb} / 0.13)`);
+          glow.addColorStop(1, `rgb(${colors.accentRgb} / 0)`);
+          context.fillStyle = glow;
+          context.fillRect(0, 0, W, H);
+
+          stars.forEach((star) => {
+            const y = (star.y + time * star.speed * 10) % H;
+            const twinkle = 0.2 + 0.3 * (0.5 + 0.5 * Math.sin(time * star.speed * 5 + star.phase));
+            context.globalAlpha = twinkle;
+            context.fillStyle = '#ffffff';
+            context.beginPath();
+            context.arc(star.x, y, star.r, 0, TAU);
+            context.fill();
+          });
+          context.globalAlpha = 1;
+
+          context.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+          context.lineWidth = 1;
+          for (let row = 1; row < 5; row += 1) {
+            context.beginPath();
+            context.moveTo(0, row * 46);
+            context.lineTo(W, row * 46);
+            context.stroke();
+          }
+          for (let column = 1; column < 8; column += 1) {
+            context.beginPath();
+            context.moveTo(column * 64, 0);
+            context.lineTo(column * 64, H);
+            context.stroke();
+          }
+
+          context.save();
+          if (shake > 0 && !reducedMotion) {
+            context.translate((Math.random() - 0.5) * shake * 5, (Math.random() - 0.5) * shake * 5);
+          }
+
+          // catch line
+          context.save();
+          context.strokeStyle = `rgb(${colors.accentRgb} / 0.28)`;
+          context.setLineDash([4, 5]);
+          context.lineWidth = 1;
+          context.beginPath();
+          context.moveTo(0, H - 31);
+          context.lineTo(W, H - 31);
+          context.stroke();
+          context.restore();
+
+          objects.forEach(drawObject);
+
+          // particles
+          particles.forEach((particle) => {
+            context.globalAlpha = Math.max(0, particle.life / particle.max);
+            context.fillStyle = particle.color;
+            context.beginPath();
+            context.arc(particle.x, particle.y, particle.size, 0, TAU);
+            context.fill();
+          });
+          context.globalAlpha = 1;
+
+          // player paddle
+          const px = player.x;
+          const py = player.y;
+          context.save();
+          context.shadowColor = colors.accent;
+          context.shadowBlur = 14;
+          roundRectPath(px - player.w / 2, py - player.h / 2, player.w, player.h, 5);
+          context.fillStyle = `rgb(${colors.accentRgb} / 0.28)`;
+          context.fill();
+          context.strokeStyle = colors.accent;
+          context.lineWidth = 1.2;
+          context.stroke();
+          context.restore();
+          context.fillStyle = colors.accent;
+          context.fillRect(px - 2, py - player.h / 2 - 5, 4, 4);
+
+          // popups
+          context.font = `600 9px ${FONT}`;
+          context.textAlign = 'center';
+          context.textBaseline = 'middle';
+          popups.forEach((popup) => {
+            context.globalAlpha = Math.max(0, popup.life / popup.max);
+            context.fillStyle = popup.color;
+            context.fillText(popup.text, popup.x, popup.y);
+          });
+          context.globalAlpha = 1;
+
+          context.restore();
+
+          if (flash > 0) {
+            context.fillStyle = `rgba(224, 90, 90, ${Math.min(0.3, flash * 0.28)})`;
+            context.fillRect(0, 0, W, H);
+          }
+
+          // overlays
+          if (!running || paused) {
+            context.save();
+            context.fillStyle = 'rgba(4, 7, 11, 0.68)';
+            context.fillRect(0, 0, W, H);
+            context.textAlign = 'center';
+            context.textBaseline = 'middle';
+            if (gameOver) {
+              context.fillStyle = '#f2f6fb';
+              context.font = `700 18px ${FONT}`;
+              context.fillText('GAME OVER', W / 2, H / 2 - 42);
+              context.fillStyle = '#ff9d9d';
+              context.font = `600 9px ${FONT}`;
+              context.fillText('BULLSHIT CAUGHT', W / 2, H / 2 - 22);
+              context.fillStyle = '#c9d4df';
+              context.fillText(`score ${score} // best ${best} // combo x${bestCombo}`, W / 2, H / 2 + 2);
+              context.fillStyle = colors.accent;
+              context.font = `700 9.5px ${FONT}`;
+              context.fillText('PRESS SPACE OR [ TRY AGAIN ]', W / 2, H / 2 + 26);
+            } else if (paused) {
+              context.fillStyle = colors.accent;
+              context.font = `700 16px ${FONT}`;
+              context.fillText('PAUSED', W / 2, H / 2 - 8);
+              context.fillStyle = '#c9d4df';
+              context.font = `600 9px ${FONT}`;
+              context.fillText('press P or [ RESUME ] to keep cooking', W / 2, H / 2 + 14);
+            } else {
+              context.fillStyle = '#f2f6fb';
+              context.font = `700 19px ${FONT}`;
+              context.fillText('CATCH IDEAS.', W / 2, H / 2 - 38);
+              context.fillStyle = '#ff9d9d';
+              context.fillText('DODGE THE BULLSHIT.', W / 2, H / 2 - 17);
+              context.fillStyle = '#c9d4df';
+              context.font = `500 8.5px ${FONT}`;
+              context.fillText('arrows / A-D / mouse or touch // 3 lives // combo up to x5', W / 2, H / 2 + 10);
+              context.fillStyle = colors.accent;
+              context.font = `700 10px ${FONT}`;
+              context.fillText('PRESS SPACE OR CLICK TO START', W / 2, H / 2 + 34);
+            }
+            context.restore();
+          }
+        };
+
+        // ----- input -----
+        const moveFromPointer = (event) => {
+          const bounds = canvas.getBoundingClientRect();
+          if (!bounds.width) return;
+          const nextX = ((event.clientX - bounds.left) / bounds.width) * W;
+          const minX = player.w / 2;
+          const maxX = W - player.w / 2;
+          player.x = Math.max(minX, Math.min(maxX, nextX));
+        };
+
+        const isTypingTarget = (target) => {
+          if (!target || !target.tagName) return false;
+          return ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable;
+        };
+
+        const isButtonTarget = (target) => {
+          if (!target || !target.tagName) return false;
+          return ['BUTTON', 'A'].includes(target.tagName);
+        };
+
+        canvas.addEventListener('pointerdown', (event) => {
+          event.preventDefault();
+          unlockAudio();
+          try { canvas.setPointerCapture(event.pointerId); } catch (error) { /* ignore */ }
+          moveFromPointer(event);
+          if (!running) startGame();
+          else if (paused) togglePause(false);
+          else { try { canvas.focus({ preventScroll: true }); } catch (error) { /* ignore */ } }
+        });
+
+        canvas.addEventListener('pointermove', (event) => {
+          if (isTypingTarget(event.target)) return;
+          if (running && !paused) moveFromPointer(event);
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (isTypingTarget(event.target)) return;
+          if (document.getElementById('command-palette')?.classList.contains('open')) return;
+          const key = event.key;
+          const moveKey = ['ArrowLeft', 'ArrowRight', 'a', 'd', 'A', 'D'].includes(key);
+
+          if (moveKey) {
+            if (running && !paused) {
+              if (inView) event.preventDefault();
+              keys.add(key);
+            } else if (!running && !gameOver && inView) {
+              event.preventDefault();
+              startGame();
+              keys.add(key);
+            }
+          } else if ((key === ' ' || key === 'Spacebar' || key === 'Enter') && !isButtonTarget(event.target)) {
+            if (!running && inView) {
+              event.preventDefault();
+              startGame();
+            }
+          } else if ((key === 'p' || key === 'P') && running && inView) {
+            event.preventDefault();
+            togglePause();
+          }
+        });
+
+        document.addEventListener('keyup', (event) => {
+          keys.delete(event.key);
+        });
+
+        window.addEventListener('blur', () => {
+          keys.clear();
+          if (running && !paused) togglePause(true);
+        });
+
+        restartButton && restartButton.addEventListener('click', () => {
+          resetGame();
+          hasStarted = true;
+          startGame();
+        });
+
+        pauseButton && pauseButton.addEventListener('click', () => {
+          togglePause();
+        });
+
+        soundButton && soundButton.addEventListener('click', () => {
+          muted = !muted;
+          try { localStorage.setItem('asb9-game-mute', muted ? '1' : '0'); } catch (error) { /* ignore */ }
+          updateSoundButton();
+          if (!muted) {
+            unlockAudio();
+            tone(523, 0.06, 'triangle', 0.04);
+          }
+        });
+
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            inView = entries[0].isIntersecting;
+            if (!inView && running && !paused) togglePause(true);
+          }, { threshold: 0.2 }).observe(gameSection);
+        }
+
+        // init
+        updateSoundButton();
+        updateHUD();
+        draw();
+      })();
+
+
+      // ===== OPENING SEQUENCE =====
+        (function initOpeningSequence() {
+          const overlay = document.getElementById('opening-overlay');
+          const fragmentContainer = document.getElementById('fragment-container');
+          const finalMessage = document.getElementById('final-message');
+          const bootBarFill = document.getElementById('boot-bar-fill');
+          const bootPercent = document.getElementById('boot-percent');
+          const bootLines = document.querySelectorAll('.boot-lines div');
+          const timeScale = 0.6;
+          const setTimeout = (callback, delay) => window.setTimeout(callback, delay * timeScale);
+        
+          // Check if already seen this session
+          if (sessionStorage.getItem('opening-seen')) {
+            overlay.style.display = 'none';
+            return;
+          }
+
+          // Check for reduced motion preference
+          const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (prefersReducedMotion) {
+            overlay.classList.add('reduced-motion');
+            setTimeout(() => {
+              overlay.style.display = 'none';
+              sessionStorage.setItem('opening-seen', 'true');
+            }, 1300);
+            return;
+          }
+
+          let fragmentCount = 0;
+          const fragmentIds = new Map();
+          const sequenceStartedAt = performance.now();
+          const sequenceDuration = 2900;
+          const progressTimer = setInterval(() => {
+            const elapsed = performance.now() - sequenceStartedAt;
+            const progress = Math.min(97, Math.round((elapsed / sequenceDuration) * 97));
+            bootBarFill.style.width = progress + '%';
+            bootPercent.textContent = progress + '%';
+          }, 55);
+
+          bootLines.forEach((line, index) => {
+            if (index === 0) return;
+            setTimeout(() => {
+              bootLines.forEach((item) => item.style.display = 'none');
+              line.style.display = 'block';
+            }, index * 480);
+          });
+
+          function randomX() {
+            return Math.random() * 100;
+          }
+
+          function randomY() {
+            return Math.random() * 100;
+          }
+
+          function createFragment(text, duration, delay = 0, className = '', x = null, y = null) {
+            const frag = document.createElement('div');
+            frag.className = 'fragment';
+            if (className) frag.classList.add(...className.split(' '));
+            frag.textContent = text;
+          
+            const posX = x !== null ? x : randomX();
+            const posY = y !== null ? y : randomY();
+          
+            frag.style.left = posX + '%';
+            frag.style.top = posY + '%';
+            frag.style.animation = `fragment-fade-in 0.1s ease-out ${delay}ms forwards, fragment-fade-out 0.2s ease-in ${delay + duration - 200}ms forwards`;
+          
+            fragmentContainer.appendChild(frag);
+          
+            setTimeout(() => frag.remove(), delay + duration + 100);
+          }
+
+          function scanLine(duration, delay = 0) {
+            const line = document.createElement('div');
+            line.className = 'scan-line';
+            line.style.animation = `scan-line-sweep ${duration}ms linear ${delay}ms forwards`;
+            fragmentContainer.appendChild(line);
+          
+            setTimeout(() => line.remove(), delay + duration + 100);
+          }
+
+          function shake() {
+            fragmentContainer.classList.add('screen-shake');
+            setTimeout(() => fragmentContainer.classList.remove('screen-shake'), 100);
+          }
+
+          let currentTime = 0;
+
+          // PHASE 1: DEAD BLACK (0-200ms)
+          setTimeout(() => {
+            createFragment('wake_up.exe', 150, 50, 'dim');
+          }, 50);
+
+          currentTime = 200;
+
+          // PHASE 2: SYSTEM STARTUP (200-1600ms)
+          const startupMessages = [
+            { text: 'BOOTING...', delay: 0, duration: 200, x: 5, y: 15 },
+            { text: 'MEMORY CHECK', delay: 150, duration: 250, x: 80, y: 25 },
+            { text: 'DISPLAY ✓', delay: 250, duration: 180, x: 10, y: 50, className: 'success' },
+            { text: 'USER DETECTED', delay: 400, duration: 300, x: 70, y: 60, className: 'accent' },
+            { text: 'PROFILE: ASB9', delay: 550, duration: 250, x: 15, y: 35, className: 'accent' },
+            { text: 'TIME: 2026', delay: 700, duration: 200, x: 75, y: 45 },
+            { text: 'SIGNAL OK', delay: 850, duration: 280, x: 20, y: 70, className: 'success' },
+            { text: 'BUILD 09', delay: 1000, duration: 220, x: 80, y: 75, className: 'dim' },
+            { text: 'PROCESS_01', delay: 1150, duration: 200, x: 50, y: 20 },
+            { text: 'PROCESS_02', delay: 1250, duration: 240, x: 30, y: 80 },
+            { text: 'PROCESS_03', delay: 1350, duration: 180, x: 60, y: 40 },
+          ];
+
+          startupMessages.forEach(msg => {
+            setTimeout(() => {
+              createFragment(msg.text, msg.duration, 0, msg.className || '', msg.x, msg.y);
+            }, currentTime + msg.delay);
+          });
+
+          // Add scan lines during startup
+          setTimeout(() => scanLine(800, 0), currentTime + 300);
+          setTimeout(() => scanLine(600, 600), currentTime + 1100);
+
+          currentTime += 1400;
+
+          // PHASE 3: CHAOS (1600-3000ms)
+          const chaosSequence = [
+            { text: 'LOADING 12%', delay: 0, x: 10, y: 10 },
+            { text: 'LOADING 64%', delay: 80, x: 85, y: 20 },
+            { text: 'ERROR', delay: 150, x: 50, y: 50, className: 'error' },
+            { text: 'RETRY...', delay: 220, x: 20, y: 65 },
+            { text: '87%', delay: 280, x: 75, y: 30 },
+            { text: 'VALIDATING...', delay: 350, x: 5, y: 75 },
+            { text: '???', delay: 420, x: 50, y: 15, className: 'error' },
+            { text: 'ASYNC_INIT', delay: 500, x: 80, y: 60 },
+            { text: '100%', delay: 570, x: 30, y: 40, className: 'success' },
+            { text: 'WAIT', delay: 640, x: 70, y: 75 },
+            { text: 'NO', delay: 700, x: 15, y: 30, className: 'error' },
+            { text: 'FRAGMENTS [4]', delay: 770, x: 60, y: 65 },
+          ];
+
+          chaosSequence.forEach(item => {
+            setTimeout(() => {
+              createFragment(item.text, 100, 0, item.className || '', item.x, item.y);
+            }, currentTime + item.delay);
+          });
+
+          // Add more scan lines
+          setTimeout(() => scanLine(900, 100), currentTime);
+          setTimeout(() => scanLine(700, 900), currentTime + 500);
+        
+          // Shakes during chaos
+          setTimeout(shake, currentTime + 500);
+          setTimeout(shake, currentTime + 1200);
+
+          currentTime += 1100;
+
+          // PHASE 4: PERSONAL SIGNAL (3000-3600ms)
+          const personalSignals = [
+            { text: 'USER: AYUSH_ASB9', delay: 0, x: 50, y: 35, className: 'accent' },
+            { text: '[IDEAS: 15+ KILLED]', delay: 100, x: 10, y: 55, className: 'dim' },
+            { text: 'PROJECTS [FOUND]', delay: 200, x: 75, y: 20, className: 'success' },
+            { text: 'RESEARCH ACTIVE', delay: 300, x: 20, y: 70, className: 'accent' },
+            { text: '[F1, FILMS, ANIME]', delay: 400, x: 70, y: 60 },
+            { text: 'ORIGIN: INDIA', delay: 500, x: 15, y: 25, className: 'dim' },
+          ];
+
+          personalSignals.forEach(sig => {
+            setTimeout(() => {
+              createFragment(sig.text, 150, 0, sig.className || '', sig.x, sig.y);
+            }, currentTime + sig.delay);
+          });
+
+          currentTime += 500;
+
+          // PHASE 5: SYSTEM BREAK (3600-4100ms)
+          const breakSequence = [
+            { text: 'ACCELERATION', delay: 0, x: 40, y: 40 },
+            { text: '█████████', delay: 60, x: 30, y: 25 },
+            { text: 'OVERLOAD', delay: 120, x: 65, y: 65, className: 'error' },
+            { text: '>>>', delay: 180, x: 50, y: 50 },
+            { text: 'BREAK', delay: 240, x: 20, y: 30, className: 'error' },
+          ];
+
+          breakSequence.forEach(item => {
+            setTimeout(() => {
+              createFragment(item.text, 80, 0, item.className || '', item.x, item.y);
+            }, currentTime + item.delay);
+          });
+
+          setTimeout(shake, currentTime + 150);
+          setTimeout(shake, currentTime + 300);
+          setTimeout(() => scanLine(1200, 0), currentTime);
+
+          currentTime += 400;
+
+          // PHASE 6: TOTAL SILENCE (4100-4500ms)
+          // Black screen, all elements clear
+          setTimeout(() => {
+            fragmentContainer.innerHTML = '';
+          }, currentTime);
+
+          currentTime += 300;
+
+          // PHASE 7: FINAL LINE (4500-5200ms)
+          const finalLines = [
+            'you\'re probably wondering why this exists.',
+            'anyway.',
+            'welcome to the unnecessarily complicated version.',
+            'let\'s get weird.',
+            'overengineered and unnecessary.',
+          ];
+          const selectedLine = finalLines[Math.floor(Math.random() * finalLines.length)];
+
+          setTimeout(() => {
+            finalMessage.textContent = selectedLine;
+            finalMessage.style.animation = 'message-appear 1200ms ease-in-out forwards';
+          }, currentTime);
+
+          currentTime += 1000;
+
+          // PHASE 8: REVEAL (5200+ms)
+          setTimeout(() => {
+            clearInterval(progressTimer);
+            bootBarFill.style.width = '97%';
+            bootPercent.textContent = '97%';
+            overlay.classList.add('complete');
+          
+            setTimeout(() => {
+              overlay.style.display = 'none';
+              sessionStorage.setItem('opening-seen', 'true');
+            }, 600);
+          }, currentTime);
+        })();
+
+    </script>
     <script type="module">
       import { toggleTheme } from '/ink-theme.js'
       const btn = document.querySelector('.theme-toggle')
