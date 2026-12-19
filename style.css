@@ -1180,3 +1180,26 @@ a.ld-project-name:hover svg { transform: translate(2px, -2px); opacity: 1; }
   .crt-ticker span, .crt-live i { animation: none; }
   .crt-card { transition: none; }
 }
+
+
+/* ---------- ASB9-TV poster art + trailer ---------- */
+.crt-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: blur(5px) brightness(0.5) saturate(1.05); transform: scale(1.16); animation: crt-bg-drift 26s ease-in-out infinite alternate; pointer-events: none; }
+.crt-poster { position: absolute; top: 0; right: 0; height: 100%; width: 46%; object-fit: cover; object-position: center 18%; z-index: 1; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%); mask-image: linear-gradient(90deg, transparent 0%, #000 28%); animation: crt-poster-drift 18s ease-in-out infinite alternate; pointer-events: none; }
+.crt-card { width: 72%; background: linear-gradient(90deg, rgba(5, 8, 11, 0.94) 0%, rgba(5, 8, 11, 0.82) 46%, rgba(5, 8, 11, 0) 100%); }
+.crt-card h3 { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65); }
+.crt-card .crt-line { max-width: 23ch; }
+.crt-screen.is-secret .crt-bg, .crt-screen.is-secret .crt-poster { opacity: 0; animation: none; }
+.crt-screen.is-secret .crt-card { background: radial-gradient(120% 100% at 50% 50%, rgb(var(--accent-rgb) / 0.16), transparent 70%); width: 100%; }
+.crt-trailer { position: absolute; right: 9px; bottom: 24px; z-index: 7; border: 1px solid rgb(var(--accent-rgb) / 0.55); background: rgba(0, 0, 0, 0.62); color: #fff; font-family: var(--mono); font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(4px); transition: background-color 0.18s ease, border-color 0.18s ease; }
+.crt-trailer:hover, .crt-trailer:focus-visible { background: rgb(var(--accent-rgb) / 0.28); border-color: var(--accent); outline: none; }
+.crt-trailer[hidden] { display: none; }
+.crt-embed { position: absolute; inset: 0; z-index: 8; background: #000; }
+.crt-embed[hidden] { display: none; }
+.crt-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+.crt-embed-close { position: absolute; top: 6px; right: 6px; z-index: 9; width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 10px; line-height: 1; cursor: pointer; }
+.crt-embed-close:hover, .crt-embed-close:focus-visible { background: rgb(var(--accent-rgb) / 0.5); outline: none; }
+@keyframes crt-bg-drift { from { transform: scale(1.14) translate3d(-1%, 0, 0); } to { transform: scale(1.22) translate3d(1.5%, -1.5%, 0); } }
+@keyframes crt-poster-drift { from { transform: scale(1.01) translateY(0); } to { transform: scale(1.07) translateY(-1.5%); } }
+@media (prefers-reduced-motion: reduce) {
+  .crt-bg, .crt-poster { animation: none; }
+}

@@ -219,6 +219,13 @@
               <div class="crt-set">
                 <div class="crt-screen" id="crt-screen" tabindex="0" role="button" aria-label="ASB9-TV. Click or press arrow keys to change the anime channel">
                   <canvas id="crt-noise" aria-hidden="true"></canvas>
+                  <img class="crt-bg" id="crt-bg" alt="" aria-hidden="true">
+                  <img class="crt-poster" id="crt-poster" alt="">
+                  <button class="crt-trailer" id="crt-trailer" type="button">&#9654; trailer</button>
+                  <div class="crt-embed" id="crt-embed" hidden>
+                    <iframe id="crt-iframe" title="Anime trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                    <button class="crt-embed-close" id="crt-embed-close" type="button" aria-label="Close trailer">&#10005;</button>
+                  </div>
                   <div class="crt-chrome"><span>ASB9-TV</span><span id="crt-ch">CH 01</span></div>
                   <div class="crt-card" id="crt-card" aria-live="polite">
                     <p class="crt-kicker" id="crt-kicker">now watching</p>
@@ -235,7 +242,7 @@
                   <button class="crt-btn crt-arrow" id="crt-next" type="button" aria-label="Next channel">&rsaquo;</button>
                   <button class="crt-btn crt-surprise" id="crt-random" type="button">surprise me</button>
                 </div>
-                <p class="crt-hint">click the tv or use the arrows // something is hiding on channel 77</p>
+                <p class="crt-hint">click for next channel // &#9654; plays the trailer // ch 77 is hiding</p>
               </div>
             </section>
           </div>
@@ -1771,8 +1778,11 @@
     <script>
       // ===== ASB9-TV =====
       (() => {
-        const channels = [{"t": "Naruto", "line": "the one that got me into anime in the first place."}, {"t": "Bleach", "line": "swords, style, and a filler arc i somehow survived."}, {"t": "Boruto", "line": "yes, i'm still watching it. no, i can't explain why."}, {"t": "Jujutsu Kaisen", "line": "the fights are absurd. that's the pitch."}, {"t": "Hunter x Hunter", "line": "every arc is a different genre and it somehow works."}, {"t": "Monster", "line": "no powers, just the most patient villain ever written."}, {"t": "One Piece", "line": "it's long. it's worth it. shut up."}, {"t": "Bungo Stray Dogs", "line": "literary authors with superpowers. don't overthink it."}, {"t": "Re:Zero", "line": "suffering as a mechanic. it works."}, {"t": "Kaiji", "line": "the gambling one that made me stare at the ceiling."}, {"t": "Kaiju No. 8", "line": "monster cleanup crew, except the new guy is the monster."}, {"t": "Vinland Saga", "line": "starts as revenge, ends up about what you do with it."}, {"t": "Tokyo Ghoul", "line": "i watched it, i don't remember the ending either."}, {"t": "Bucchigiri?!", "line": "chaotic, loud, and gone way too soon."}, {"t": "Tokyo Revengers", "line": "time travel and a gang of middle schoolers. somehow emotional."}, {"t": "Wind Breaker", "line": "fighting for the sake of the neighborhood, basically."}, {"t": "Dororo", "line": "a kid with no limbs and a demon problem. old school and brutal."}, {"t": "Hell's Paradise", "line": "constant paranoia on an island that wants you dead."}, {"t": "Gachiakuta", "line": "the trash city one. the energy in it is unmatched."}, {"t": "Mob Psycho 100", "line": "the best animated fight scenes of all time, doing chores."}, {"t": "My 100 Bucket List", "line": "short, and i'm still thinking about the ending."}, {"t": "One Punch Man", "line": "one punch. that's the joke. it's still funny."}, {"t": "My Hero Academia", "line": "the classic underdog thing, with a lot of crying."}, {"t": "Mashle: Magic and Muscles", "line": "harry potter but he benches."}, {"t": "91 Days", "line": "mob revenge story with no good guys. rough and good."}, {"t": "Gungrave", "line": "men shooting each other, then your feelings get hurt."}, {"t": "Code Geass", "line": "chess with robots and a plan that spirals."}, {"t": "Pluto", "line": "a robot detective story that hits way harder than it should."}, {"t": "Parasyte", "line": "a hand with opinions. genuinely creepy."}, {"t": "Paranoia Agent", "line": "why is this so weird and why can't i look away."}, {"t": "The Promised Neverland", "line": "kids outsmarting adults. the first season is perfection."}, {"t": "Ranking of Kings", "line": "a tiny king and big tears. trust me."}, {"t": "Black Butler", "line": "a butler who can do everything, including probably kill you."}, {"t": "Attack on Titan", "line": "the basement door one. every episode feels like a cliffhanger."}];
+        const channels = [{"t": "Naruto", "line": "the one that got me into anime in the first place."}, {"t": "Bleach", "line": "swords, style, and a filler arc i somehow survived."}, {"t": "Boruto", "line": "yes, i'm still watching it. no, i can't explain why."}, {"t": "Jujutsu Kaisen", "line": "the fights are absurd. that's the pitch."}, {"t": "Hunter x Hunter", "line": "every arc is a different genre and it somehow works."}, {"t": "Monster", "line": "no powers, just the most patient villain ever written."}, {"t": "One Piece", "line": "it's long. it's worth it. shut up."}, {"t": "Bungo Stray Dogs", "line": "literary authors with superpowers. don't overthink it."}, {"t": "Re:Zero", "line": "suffering as a mechanic. it works."}, {"t": "Kaiji", "line": "the gambling one that made me stare at the ceiling."}, {"t": "Kaiju No. 8", "line": "monster cleanup crew, except the new guy is the monster."}, {"t": "Vinland Saga", "line": "starts as revenge, ends up about what you do with it."}, {"t": "Tokyo Ghoul", "line": "i watched it, i don't remember the ending either."}, {"t": "Bucchigiri?!", "line": "chaotic, loud, and gone way too soon."}, {"t": "Tokyo Revengers", "line": "time travel and a gang of middle schoolers. somehow emotional."}, {"t": "Wind Breaker", "line": "fighting for the sake of the neighborhood, basically."}, {"t": "Dororo", "line": "a kid with no limbs and a demon problem. old school and brutal."}, {"t": "Hell's Paradise", "line": "constant paranoia on an island that wants you dead."}, {"t": "Gachiakuta", "line": "the trash city one. the energy in it is unmatched."}, {"t": "Mob Psycho 100", "line": "the best animated fight scenes of all time, doing chores."}, {"t": "Zom 100: Bucket List of the Dead", "line": "a zombie apocalypse and a guy finally making a bucket list."}, {"t": "One Punch Man", "line": "one punch. that's the joke. it's still funny."}, {"t": "My Hero Academia", "line": "the classic underdog thing, with a lot of crying."}, {"t": "Mashle: Magic and Muscles", "line": "harry potter but he benches."}, {"t": "91 Days", "line": "mob revenge story with no good guys. rough and good."}, {"t": "Gungrave", "line": "men shooting each other, then your feelings get hurt."}, {"t": "Code Geass", "line": "chess with robots and a plan that spirals."}, {"t": "Pluto", "line": "a robot detective story that hits way harder than it should."}, {"t": "Parasyte", "line": "a hand with opinions. genuinely creepy."}, {"t": "Paranoia Agent", "line": "why is this so weird and why can't i look away."}, {"t": "The Promised Neverland", "line": "kids outsmarting adults. the first season is perfection."}, {"t": "Ranking of Kings", "line": "a tiny king and big tears. trust me."}, {"t": "Black Butler", "line": "a butler who can do everything, including probably kill you."}, {"t": "Attack on Titan", "line": "the basement door one. every episode feels like a cliffhanger."}];
         const secret = { t: 'Ir 77', line: 'the kitchen never closes.' };
+        const artPoster = ["posters/01.webp", "posters/02.webp", "posters/03.webp", "posters/04.webp", "posters/05.webp", "posters/06.webp", "posters/07.webp", "posters/08.webp", "posters/09.webp", "posters/10.webp", "posters/11.webp", "posters/12.webp", "posters/13.webp", "posters/14.webp", "posters/15.webp", "posters/16.webp", "posters/17.webp", "posters/18.webp", "posters/19.webp", "posters/20.webp", "posters/21.webp", "posters/22.webp", "posters/23.webp", "posters/24.webp", "posters/25.webp", "posters/26.webp", "posters/27.webp", "posters/28.webp", "posters/29.webp", "posters/30.webp", "posters/31.webp", "posters/32.webp", "posters/33.webp", "posters/34.webp"];
+        const artBackdrop = ["backdrops/01.webp", "backdrops/02.webp", "backdrops/03.webp", "backdrops/04.webp", "backdrops/05.webp", "backdrops/06.webp", "backdrops/07.webp", "backdrops/08.webp", "backdrops/09.webp", "backdrops/10.webp", "backdrops/11.webp", "backdrops/12.webp", "backdrops/13.webp", "backdrops/14.webp", "backdrops/15.webp", "backdrops/16.webp", "backdrops/17.webp", "backdrops/18.webp", "backdrops/19.webp", "backdrops/20.webp", "backdrops/21.webp", "backdrops/22.webp", "backdrops/23.webp", "backdrops/24.webp", "backdrops/25.webp", "backdrops/26.webp", "backdrops/27.webp", "backdrops/28.webp", "backdrops/29.webp", "backdrops/30.webp", "backdrops/31.webp", "backdrops/32.webp", "backdrops/33.webp", "backdrops/34.webp"];
+        const artYt = ["j2hiC9BmJlQ", "WhyJBof3kXw", "p3acMxaM7-g", "VpO6APNqY1c", "fda6QzBA2mI", "9aS-EgdAq6U", "CmTeYj2FmRc", "zyc8p_jDdtI", "IvhgOe9BY5A", null, "7n_mFVPeApw", "3xAlirMzjCQ", "vGuQeQsoRgU", "RQPex4Y8rMA", "idlLFNNpZiI", "k5qM1PoLmUc", "_wPl0zCDpSc", "8BIaDDN-r3o", "yeRvDchyo44", "F8g3TuKsQHs", "Rm44mpqWFIw", "tMblzsXwAKo", "D5fYOnwYkj4", "_ce5_P1Hj5A", "-NLxTEFb2pk", "d7IkGbNBPxc", "DR1d_Pm729o", "-NZJkzcvAtU", "9Oe9umzw1Gc", "PzeddeDLouw", "JIcjo7XVlOY", "Tr1ahorojPg", "S8j5iEklHyI", "LHtdKWJdif4"];
         const total = channels.length;
         const screen = document.getElementById('crt-screen');
         const card = document.getElementById('crt-card');
@@ -1786,6 +1796,12 @@
         const btnNext = document.getElementById('crt-next');
         const btnRandom = document.getElementById('crt-random');
         const btnSecret = document.getElementById('crt-secret');
+        const posterEl = document.getElementById('crt-poster');
+        const bgEl = document.getElementById('crt-bg');
+        const trailerBtn = document.getElementById('crt-trailer');
+        const embedEl = document.getElementById('crt-embed');
+        const iframeEl = document.getElementById('crt-iframe');
+        const embedClose = document.getElementById('crt-embed-close');
         const canvas = document.getElementById('crt-noise');
         const ctx = canvas.getContext('2d', { alpha: false });
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1805,8 +1821,30 @@
         let secretMode = false;
         let switching = false;
         const pad = (n) => String(n).padStart(2, '0');
+        const closeEmbed = () => {
+          embedEl.hidden = true;
+          if (iframeEl.getAttribute('src')) iframeEl.setAttribute('src', '');
+          trailerBtn.innerHTML = '&#9654; trailer';
+        };
         const paint = () => {
           const ch = secretMode ? secret : channels[index];
+          closeEmbed();
+          if (secretMode) {
+            screen.classList.add('is-secret');
+            posterEl.removeAttribute('src');
+            bgEl.removeAttribute('src');
+            posterEl.alt = '';
+            trailerBtn.hidden = true;
+            trailerBtn.dataset.yt = '';
+          } else {
+            screen.classList.remove('is-secret');
+            posterEl.src = artPoster[index];
+            bgEl.src = artBackdrop[index];
+            posterEl.alt = ch.t + ' poster';
+            const yt = artYt[index] || '';
+            trailerBtn.hidden = !yt;
+            trailerBtn.dataset.yt = yt;
+          }
           chEl.textContent = secretMode ? 'CH 77' : 'CH ' + pad(index + 1);
           numEl.textContent = secretMode ? '77' : pad(index + 1);
           totalEl.textContent = secretMode ? '' : ' / ' + total;
@@ -1852,7 +1890,18 @@
             }, 280);
           }
         };
-        screen.addEventListener('click', next);
+        trailerBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const yt = trailerBtn.dataset.yt;
+          if (!yt) return;
+          if (!embedEl.hidden) { closeEmbed(); return; }
+          iframeEl.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&modestbranding=1';
+          embedEl.hidden = false;
+          trailerBtn.innerHTML = '&#10005; close';
+        });
+        embedEl.addEventListener('click', (e) => e.stopPropagation());
+        embedClose.addEventListener('click', (e) => { e.stopPropagation(); closeEmbed(); });
+        screen.addEventListener('click', (e) => { if (e.target.closest('.crt-trailer, .crt-embed')) return; next(); });
         screen.addEventListener('keydown', (e) => {
           if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); next(); }
           else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
