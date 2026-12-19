@@ -60,6 +60,22 @@
             "url": "https://asb9.club/",
             "description": "An invite-only community for young builders, researchers, and people interested in creating things.",
             "founder": { "@id": "https://www.ayushasb9.vip/#ayush-asb9" }
+          },
+          {
+            "@type": "Review",
+            "@id": "https://www.ayushasb9.vip/#recommendation-tanush-chintala",
+            "itemReviewed": { "@id": "https://www.ayushasb9.vip/#ayush-asb9" },
+            "reviewBody": "Tenacious guy here! Didn't really think much of it when he first reached out to me, but he stayed hungry the entire way while working with me. He was doing things I hadn't even thought of, especially considering he had to learn everything about the US dental space in such a short period of time. Would highly recommend for any future opportunity",
+            "author": {
+              "@type": "Person",
+              "name": "Tanush Chintala",
+              "jobTitle": "Founder",
+              "worksFor": {
+                "@type": "Organization",
+                "name": "Kairos Health",
+                "description": "Y Combinator F26 startup"
+              }
+            }
           }
         ]
       }
@@ -857,6 +873,35 @@
         letter-spacing: 0.18em;
         text-transform: uppercase;
         color: var(--accent);
+      }
+
+
+      .testimonial-card {
+        margin-top: 18px;
+        padding: 24px;
+        border-radius: 22px;
+        border: 1px solid rgba(121,216,255,0.22);
+        background: linear-gradient(180deg, rgba(12,18,24,0.94), rgba(8,12,17,0.82));
+      }
+
+      .testimonial-card blockquote {
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: var(--text);
+      }
+
+      .testimonial-card figcaption {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .testimonial-card figcaption strong {
+        color: var(--accent-2);
       }
 
       .work-grid {
@@ -2252,6 +2297,15 @@
               </div>
             </details>
           </div>
+
+          <div class="section-label mono" style="margin-top: 38px;">RECOMMENDATION // FROM A Y COMBINATOR FOUNDER</div>
+          <figure class="testimonial-card reveal">
+            <blockquote>&ldquo;Tenacious guy here! Didn't really think much of it when he first reached out to me, but he stayed hungry the entire way while working with me. He was doing things I hadn't even thought of, especially considering he had to learn everything about the US dental space in such a short period of time. Would highly recommend for any future opportunity&rdquo;</blockquote>
+            <figcaption>
+              <strong>Tanush Chintala</strong>
+              <span>Founder of Kairos Health (YC F26), a Y Combinator startup.</span>
+            </figcaption>
+          </figure>
 
           <div class="section-label mono" style="margin-top: 38px;">PROJECTS // BUILT, KILLED OR STILL COOKING</div>
           <div class="work-grid" style="margin-top: 18px;">
