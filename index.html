@@ -463,15 +463,21 @@
               </div>
               <div class="idea-game-stats mono">
                 <span>IDEAS SAVED: <strong id="idea-score">00</strong></span>
+                <span>COMBO: <strong id="idea-combo">x1</strong></span>
+                <span>LIVES: <strong id="idea-lives" aria-label="3 lives">♥♥♥</strong></span>
                 <span>BEST: <strong id="idea-best">00</strong></span>
               </div>
               <div class="idea-game-canvas-wrap">
                 <canvas id="idea-game-canvas" width="920" height="460" tabindex="0" role="img" aria-label="Idea Survival game. Move horizontally to catch ideas and avoid bad startup concepts."></canvas>
               </div>
               <div class="idea-game-footer">
-                <span class="idea-game-hint mono" id="idea-game-hint">move to begin // arrows, A/D, or touch</span>
+                <span class="idea-game-hint mono" id="idea-game-hint">press space / drag to start // arrows, A-D, or mouse</span>
                 <span class="idea-game-status mono" id="idea-game-status" aria-live="polite"></span>
-                <button class="idea-game-restart mono" id="idea-game-restart" type="button">[ TRY AGAIN ]</button>
+                <div class="idea-game-actions">
+                  <button class="idea-game-restart mono" id="idea-game-sound" type="button">[ SOUND: ON ]</button>
+                  <button class="idea-game-restart mono" id="idea-game-pause" type="button">[ PAUSE ]</button>
+                  <button class="idea-game-restart mono" id="idea-game-restart" type="button">[ TRY AGAIN ]</button>
+                </div>
               </div>
             </div>
 
@@ -699,82 +705,251 @@
 
       // ===== IDEA SURVIVAL =====
       (() => {
+        'use strict';
         const canvas = document.getElementById('idea-game-canvas');
         const gameSection = document.getElementById('idea-survival');
-        const scoreElement = document.getElementById('idea-score');
-        const bestElement = document.getElementById('idea-best');
-        const statusElement = document.getElementById('idea-game-status');
-        const hintElement = document.getElementById('idea-game-hint');
-        const restartButton = document.getElementById('idea-game-restart');
         if (!canvas || !gameSection) return;
 
         const context = canvas.getContext('2d');
-        const width = 460;
-        const height = 230;
-        const player = { x: width / 2, width: 54, height: 10 };
-        const badIdeas = ['SCOPE CREEP', 'NO USERS', 'AI WRAPPER', 'TOO BROAD', 'NO MOAT'];
+        const scoreElement = document.getElementById('idea-score');
+        const bestElement = document.getElementById('idea-best');
+        const livesElement = document.getElementById('idea-lives');
+        const comboElement = document.getElementById('idea-combo');
+        const statusElement = document.getElementById('idea-game-status');
+        const hintElement = document.getElementById('idea-game-hint');
+        const restartButton = document.getElementById('idea-game-restart');
+        const pauseButton = document.getElementById('idea-game-pause');
+        const soundButton = document.getElementById('idea-game-sound');
+
+        const W = 460;
+        const H = 230;
+        const FONT = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+        const TAU = Math.PI * 2;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const player = { x: W / 2, y: H - 26, w: 56, h: 10, vx: 0 };
+        const keys = new Set();
+        const goodIdeas = ['IDEA', 'WEDGE', 'MOAT', 'LOOP', 'SHIP IT', 'RETENTION'];
         const rareIdeas = ['F1', 'ANIME', 'REORBIT'];
+        const badIdeas = [
+          'SCOPE CREEP',
+          'NO USERS',
+          'AI WRAPPER',
+          'TOO BROAD',
+          'NO MOAT',
+          'VIBES ONLY',
+          'TRUST ME BRO',
+          'NO DISTRO',
+          'WE WILL PIVOT',
+        ];
+
+        context.scale(2, 2);
+
+        const colors = {
+          accent: '#d6b45e',
+          accentRgb: '214 180 94',
+        };
+        const refreshColors = () => {
+          const cs = getComputedStyle(document.documentElement);
+          const accent = cs.getPropertyValue('--accent').trim();
+          const accentRgb = cs.getPropertyValue('--accent-rgb').trim();
+          if (accent) colors.accent = accent;
+          if (accentRgb) colors.accentRgb = accentRgb;
+        };
+        refreshColors();
+
+        const stars = Array.from({ length: 44 }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 0.35 + Math.random() * 0.85,
+          phase: Math.random() * TAU,
+          speed: 0.12 + Math.random() * 0.3,
+        }));
+
         let objects = [];
+        let particles = [];
+        let popups = [];
         let score = 0;
         let best = Number(localStorage.getItem('asb9-idea-best') || 0);
+        let lives = 3;
+        const maxLives = 3;
+        let combo = 0;
+        let bestCombo = 0;
         let running = false;
+        let paused = false;
+        let hasStarted = false;
+        let gameOver = false;
         let frameId = 0;
         let spawnLoop = 0;
         let survivedFor = 0;
-        let hasStarted = false;
+        let shake = 0;
+        let flash = 0;
+        let time = 0;
+        let statusUntil = 0;
+        let lastX = player.x;
+        let inView = true;
+        let muted = localStorage.getItem('asb9-game-mute') === '1';
+        let audioCtx = null;
+        let colorStamp = 0;
 
-        bestElement.textContent = String(best).padStart(2, '0');
-        context.scale(2, 2);
+        const padNumber = (value) => String(Math.max(0, Math.floor(value))).padStart(2, '0');
+        const multiplier = () => Math.min(5, 1 + Math.floor(combo / 4));
 
-        function resizePlayer(clientX) {
-          const bounds = canvas.getBoundingClientRect();
-          player.x = Math.max(player.width / 2, Math.min(width - player.width / 2, ((clientX - bounds.left) / bounds.width) * width));
-        }
+        const setStatus = (message, duration = 0) => {
+          if (statusElement) statusElement.textContent = message;
+          statusUntil = duration ? time + duration : 0;
+        };
 
-        function updateScore() {
-          scoreElement.textContent = String(score).padStart(2, '0');
-          bestElement.textContent = String(best).padStart(2, '0');
-        }
-
-        function setStatus(message) {
-          statusElement.textContent = message;
-        }
-
-        function startGame() {
-          if (!running) {
-            running = true;
-            hasStarted = true;
-            survivedFor = 0;
-            hintElement.textContent = 'good ideas survive // keep moving';
-            setStatus('');
-            statusElement.classList.remove('game-over');
-            frameId = window.setInterval(() => {
-              if (document.visibilityState !== 'hidden') {
-                update(1 / 60);
-                draw();
-              }
-            }, 16);
-            spawnObject(true);
-            scheduleNextSpawn();
-            draw();
+        const updateHUD = () => {
+          if (scoreElement) scoreElement.textContent = padNumber(score);
+          if (bestElement) bestElement.textContent = padNumber(best);
+          if (livesElement) {
+            livesElement.textContent = '\u2665'.repeat(lives) + '\u2661'.repeat(Math.max(0, maxLives - lives));
+            livesElement.setAttribute('aria-label', `${lives} lives`);
           }
-        }
+          if (comboElement) comboElement.textContent = `x${multiplier()}`;
+        };
 
-        function resetGame() {
-          if (frameId) window.clearInterval(frameId);
-          if (spawnLoop) window.clearTimeout(spawnLoop);
-          objects = [];
-          score = 0;
-          survivedFor = 0;
-          running = false;
-          updateScore();
-          hintElement.textContent = 'move to begin // arrows, A/D, or touch';
-          setStatus('');
-          draw();
-        }
+        // ----- audio -----
+        const unlockAudio = () => {
+          if (muted) return;
+          if (!audioCtx) {
+            try {
+              const AudioCtor = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtor) audioCtx = new AudioCtor();
+            } catch (error) {
+              audioCtx = null;
+            }
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        };
 
-        function endGame() {
-          running = false;
+        const tone = (freq, duration, type = 'sine', volume = 0.05, endFreq = null, delay = 0) => {
+          if (muted || !audioCtx) return;
+          try {
+            const t0 = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t0);
+            if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), t0 + duration);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.exponentialRampToValueAtTime(volume, t0 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + duration + 0.04);
+          } catch (error) {
+            // audio is best-effort
+          }
+        };
+
+        const sfxStart = () => {
+          unlockAudio();
+          tone(392, 0.08, 'triangle', 0.045);
+          tone(523, 0.11, 'triangle', 0.045, null, 0.07);
+        };
+        const sfxGood = () => {
+          unlockAudio();
+          const lift = Math.min(combo, 12) * 38;
+          tone(480 + lift, 0.08, 'triangle', 0.045);
+          tone(720 + lift, 0.08, 'sine', 0.03, null, 0.03);
+        };
+        const sfxRare = () => {
+          unlockAudio();
+          [660, 880, 1175].forEach((freq, i) => tone(freq, 0.12, 'triangle', 0.05, null, i * 0.06));
+        };
+        const sfxBad = () => {
+          unlockAudio();
+          tone(150, 0.22, 'sawtooth', 0.055, 70);
+          tone(95, 0.24, 'square', 0.032, 55, 0.02);
+        };
+        const sfxOver = () => {
+          unlockAudio();
+          [330, 247, 196, 131].forEach((freq, i) => tone(freq, 0.2, 'triangle', 0.05, null, i * 0.13));
+        };
+        const sfxPause = () => {
+          unlockAudio();
+          tone(330, 0.07, 'sine', 0.03);
+        };
+
+        const updateSoundButton = () => {
+          if (!soundButton) return;
+          soundButton.textContent = muted ? '[ SOUND: OFF ]' : '[ SOUND: ON ]';
+          soundButton.setAttribute('aria-pressed', String(!muted));
+        };
+
+        // ----- particles & popups -----
+        const burst = (x, y, count, color, power = 1) => {
+          const total = reducedMotion ? Math.min(count, 5) : count;
+          for (let i = 0; i < total; i += 1) {
+            const angle = Math.random() * TAU;
+            const speed = (22 + Math.random() * 92) * power;
+            const life = 0.3 + Math.random() * 0.38;
+            particles.push({
+              x,
+              y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 16,
+              life,
+              max: life,
+              size: 0.8 + Math.random() * 1.8,
+              color,
+            });
+          }
+          if (particles.length > 260) particles.splice(0, particles.length - 260);
+        };
+
+        const addPopup = (x, y, text, color) => {
+          popups.push({ x, y, text, color, life: 0.85, max: 0.85 });
+          if (popups.length > 18) popups.shift();
+        };
+
+        // ----- object spawning -----
+        const spawnObject = (firstDrop = false) => {
+          let kind = 'good';
+          let label = 'IDEA';
+          if (!firstDrop) {
+            const badChance = Math.min(0.46, 0.3 + survivedFor * 0.0055);
+            const rare = Math.random() < 0.055;
+            if (rare) {
+              kind = 'rare';
+              label = rareIdeas[Math.floor(Math.random() * rareIdeas.length)];
+            } else if (Math.random() <= badChance) {
+              kind = 'bad';
+              label = badIdeas[Math.floor(Math.random() * badIdeas.length)];
+            } else {
+              label = goodIdeas[Math.floor(Math.random() * goodIdeas.length)];
+            }
+          }
+          context.font = `600 9px ${FONT}`;
+          const w = Math.max(38, Math.ceil(context.measureText(label).width) + 20);
+          const speed = Math.min(340, 58 + Math.random() * 22 + survivedFor * 1.35 + score * 0.55);
+          objects.push({
+            x: 28 + Math.random() * (W - 56),
+            y: -16,
+            w,
+            h: 18,
+            speed,
+            label,
+            kind,
+            wobble: Math.random() * TAU,
+            age: 0,
+          });
+        };
+
+        const scheduleNextSpawn = () => {
+          if (!running) return;
+          const delay = Math.max(330, 760 - survivedFor * 9 - score * 2.2);
+          spawnLoop = window.setTimeout(() => {
+            if (running && !paused) spawnObject();
+            scheduleNextSpawn();
+          }, delay);
+        };
+
+        // ----- state changes -----
+        const clearTimers = () => {
           if (frameId) {
             window.clearInterval(frameId);
             frameId = 0;
@@ -783,149 +958,554 @@
             window.clearTimeout(spawnLoop);
             spawnLoop = 0;
           }
-          if (score > best) {
-            best = score;
-            localStorage.setItem('asb9-idea-best', String(best));
-          }
-          updateScore();
-          hintElement.textContent = 'the market has spoken';
-          statusElement.classList.add('game-over');
-          setStatus('GAME OVER // BULLSHIT CAUGHT');
+        };
+
+        const resetGame = () => {
+          clearTimers();
+          objects = [];
+          particles = [];
+          popups = [];
+          score = 0;
+          lives = maxLives;
+          combo = 0;
+          bestCombo = 0;
+          survivedFor = 0;
+          shake = 0;
+          flash = 0;
+          statusUntil = 0;
+          running = false;
+          paused = false;
+          gameOver = false;
+          keys.clear();
+          player.x = W / 2;
+          player.vx = 0;
+          lastX = player.x;
+          if (statusElement) statusElement.classList.remove('game-over');
+          if (pauseButton) pauseButton.textContent = '[ PAUSE ]';
+          if (hintElement) hintElement.textContent = 'press space / drag to start // arrows, A-D, or mouse';
+          setStatus('');
+          updateHUD();
           draw();
-        }
+        };
 
-        function spawnObject(firstDrop = false) {
-          const rare = !firstDrop && Math.random() < 0.04;
-          const good = firstDrop || rare || Math.random() > 0.36;
-          objects.push({
-            x: 24 + Math.random() * (width - 48),
-            y: -12,
-            speed: 62 + Math.random() * 24 + survivedFor * 1.4 + score * 0.85,
-            label: rare ? rareIdeas[Math.floor(Math.random() * rareIdeas.length)] : good ? 'IDEA' : badIdeas[Math.floor(Math.random() * badIdeas.length)],
-            good,
-            rare,
-          });
-        }
-
-        function scheduleNextSpawn() {
-          if (!running) return;
-          const delay = Math.max(400, 780 - survivedFor * 10 - score * 3);
-          spawnLoop = window.setTimeout(() => {
-            spawnObject();
-            scheduleNextSpawn();
-          }, delay);
-        }
-
-        function collect(object) {
-          if (!object.good) {
-            endGame();
+        const startGame = () => {
+          if (running) {
+            if (paused) togglePause(false);
             return;
           }
-          score += object.rare ? 3 : 1;
-          if (object.rare) setStatus(object.label === 'F1' ? 'box box.' : object.label === 'ANIME' ? 'still not a business model' : 'orbit secured');
-          updateScore();
-        }
+          if (gameOver) {
+            resetGame();
+          }
+          hasStarted = true;
+          gameOver = false;
+          running = true;
+          paused = false;
+          keyFrames = 0;
+          survivedFor = 0;
+          if (statusElement) statusElement.classList.remove('game-over');
+          if (hintElement) hintElement.textContent = 'catch ideas. avoid bullshit.';
+          setStatus('');
+          if (pauseButton) pauseButton.textContent = '[ PAUSE ]';
+          refreshColors();
+          updateHUD();
+          frameId = window.setInterval(tick, 16);
+          spawnObject(true);
+          scheduleNextSpawn();
+          sfxStart();
+          try { canvas.focus({ preventScroll: true }); } catch (error) { /* old browsers */ }
+          draw();
+        };
 
-        function update(delta) {
+        const endGame = () => {
+          running = false;
+          paused = false;
+          gameOver = true;
+          clearTimers();
+          if (score > best) {
+            best = score;
+            try { localStorage.setItem('asb9-idea-best', String(best)); } catch (error) { /* ignore */ }
+          }
+          updateHUD();
+          if (hintElement) hintElement.textContent = 'the market has spoken // press space or try again';
+          if (statusElement) statusElement.classList.add('game-over');
+          setStatus('GAME OVER // BULLSHIT CAUGHT');
+          if (pauseButton) pauseButton.textContent = '[ PAUSE ]';
+          burst(player.x, H - 30, 26, '#e05a5a', 1.2);
+          sfxOver();
+          draw();
+        };
+
+        const togglePause = (force = null) => {
+          if (!running) return;
+          const next = typeof force === 'boolean' ? force : !paused;
+          if (next === paused) return;
+          paused = next;
+          keys.clear();
+          if (pauseButton) pauseButton.textContent = paused ? '[ RESUME ]' : '[ PAUSE ]';
+          if (paused) {
+            if (hintElement) hintElement.textContent = 'paused // press P or RESUME';
+            setStatus('PAUSED');
+          } else {
+            if (hintElement) hintElement.textContent = 'catch ideas. avoid bullshit.';
+            setStatus('');
+          }
+          sfxPause();
+          draw();
+        };
+
+        const collect = (object) => {
+          if (object.kind === 'bad') {
+            combo = 0;
+            lives = Math.max(0, lives - 1);
+            shake = reducedMotion ? 0 : 1;
+            flash = 1;
+            burst(object.x, object.y, 20, '#e05a5a', 1.25);
+            addPopup(object.x, object.y, `${object.label}!`, '#ff9d9d');
+            setStatus(`${object.label} caught // -1 life`, 1.5);
+            updateHUD();
+            sfxBad();
+            if (lives <= 0) endGame();
+            return;
+          }
+
+          combo += 1;
+          bestCombo = Math.max(bestCombo, combo);
+          const mult = multiplier();
+          const base = object.kind === 'rare' ? (object.label === 'F1' ? 5 : object.label === 'ANIME' ? 4 : 3) : 1;
+          const gained = base * mult;
+          score += gained;
+
+          if (object.kind === 'rare') {
+            burst(object.x, object.y, 30, '#f1c78b', 1.6);
+            const rareMessage = object.label === 'F1' ? 'box box.' : object.label === 'ANIME' ? 'still not a business model' : 'orbit secured';
+            setStatus(rareMessage, 1.8);
+            sfxRare();
+            if (object.label === 'REORBIT') {
+              const badOnScreen = objects.filter((item) => item.kind === 'bad');
+              if (badOnScreen.length) {
+                badOnScreen.forEach((item) => burst(item.x, item.y, 8, '#f1c78b', 0.85));
+                objects = objects.filter((item) => item.kind !== 'bad');
+                addPopup(player.x, H - 60, 'REORBITED', '#f1c78b');
+              }
+            }
+          } else {
+            burst(object.x, object.y, 12, colors.accent, 1);
+            sfxGood();
+            if (mult > 1) setStatus(`x${mult} combo`, 0.9);
+          }
+
+          addPopup(object.x, object.y, `+${gained}${mult > 1 ? ` x${mult}` : ''}`, object.kind === 'rare' ? '#f1c78b' : colors.accent);
+          if (score > best) {
+            best = score;
+            try { localStorage.setItem('asb9-idea-best', String(best)); } catch (error) { /* ignore */ }
+          }
+          updateHUD();
+        };
+
+        let keyFrames = 0;
+
+        const update = (delta) => {
           survivedFor += delta;
+
+          const left = keys.has('ArrowLeft') || keys.has('a') || keys.has('A');
+          const right = keys.has('ArrowRight') || keys.has('d') || keys.has('D');
+          const dir = (right ? 1 : 0) - (left ? 1 : 0);
+          const targetVx = dir * 285;
+          const smoothing = 1 - Math.exp(-14 * delta);
+          player.vx += (targetVx - player.vx) * smoothing;
+          const previousX = player.x;
+          player.x += player.vx * delta;
+          const minX = player.w / 2;
+          const maxX = W - player.w / 2;
+          if (player.x < minX) { player.x = minX; player.vx *= 0.2; }
+          if (player.x > maxX) { player.x = maxX; player.vx *= 0.2; }
+          if (previousX !== player.x) {
+            player.vx = (player.x - previousX) / delta;
+          }
+
+          if (Math.abs(player.x - lastX) > 1.1 && (keyFrames % 2 === 0)) {
+            const life = 0.28 + Math.random() * 0.2;
+            particles.push({
+              x: player.x + (Math.random() - 0.5) * player.w * 0.9,
+              y: player.y - 2 + Math.random() * 6,
+              vx: -player.vx * 0.06 + (Math.random() - 0.5) * 12,
+              vy: 6 + Math.random() * 22,
+              life,
+              max: life,
+              size: 0.7 + Math.random() * 1.2,
+              color: colors.accent,
+            });
+          }
+          lastX = player.x;
+          keyFrames += 1;
+
           objects.forEach((object) => {
+            object.age += delta;
             object.y += object.speed * delta;
           });
 
+          let died = false;
           objects = objects.filter((object) => {
-            const caught = object.y + 9 >= height - 30 && object.y <= height - 20 && Math.abs(object.x - player.x) < player.width / 2 + 20;
-            if (caught) {
+            if (died) return false;
+            const catchTop = H - 36;
+            const hitPlayer =
+              object.y + object.h / 2 >= catchTop &&
+              object.y - object.h / 2 <= H - 18 &&
+              Math.abs(object.x - player.x) <= player.w / 2 + object.w / 2 - 6;
+            if (hitPlayer) {
               collect(object);
+              if (gameOver) died = true;
               return false;
             }
-            return object.y < height + 20 && running;
+            if (object.y - object.h / 2 > H + 8) {
+              if ((object.kind === 'good' || object.kind === 'rare') && combo > 0) {
+                combo = 0;
+                setStatus('missed one // combo reset', 1.1);
+                updateHUD();
+              }
+              return false;
+            }
+            return true;
           });
-        }
+          if (gameOver) return;
 
-        function draw() {
-          context.clearRect(0, 0, width, height);
-          context.fillStyle = 'rgba(255, 255, 255, 0.04)';
-          for (let line = 1; line < 5; line += 1) {
-            context.fillRect(0, line * 46, width, 1);
-          }
-
-          context.font = '10px SFMono-Regular, Consolas, monospace';
-          context.textAlign = 'center';
-          const isMinimal = document.body.classList.contains('ayush-minimal');
-          const goodColor = isMinimal ? '#25282b' : '#edf4fb';
-          const rareColor = isMinimal ? '#6c4b2c' : '#f1c78b';
-          const badColor = isMinimal ? '#626568' : '#87939b';
-          objects.forEach((object) => {
-            context.fillStyle = object.good ? (object.rare ? rareColor : goodColor) : badColor;
-            context.fillText(object.label, object.x, object.y);
+          particles.forEach((particle) => {
+            particle.x += particle.vx * delta;
+            particle.y += particle.vy * delta;
+            particle.vy += 95 * delta;
+            particle.life -= delta;
           });
+          particles = particles.filter((particle) => particle.life > 0 && particle.y < H + 12 && particle.x > -12 && particle.x < W + 12);
 
-          if (!running && !hasStarted) {
-            context.fillStyle = isMinimal ? '#25282b' : '#edf4fb';
-            context.fillText('IDEA', width / 2, height / 2);
+          popups.forEach((popup) => {
+            popup.y -= 26 * delta;
+            popup.life -= delta;
+          });
+          popups = popups.filter((popup) => popup.life > 0);
+
+          if (shake > 0) shake = Math.max(0, shake - delta * 3.2);
+          if (flash > 0) flash = Math.max(0, flash - delta * 2.4);
+          if (statusUntil && time > statusUntil) {
+            if (statusElement) statusElement.textContent = '';
+            statusUntil = 0;
           }
+        };
 
-          context.fillStyle = isMinimal ? 'rgba(27, 83, 101, 0.12)' : 'rgba(0, 168, 255, 0.16)';
-          context.fillRect(player.x - player.width / 2 - 5, height - 28, player.width + 10, player.height + 10);
-          context.strokeStyle = isMinimal ? '#1b5365' : '#79d8ff';
-          context.lineWidth = 1;
-          context.strokeRect(player.x - player.width / 2, height - 28, player.width, player.height);
-          context.fillStyle = '#edf4fb';
-          context.fillRect(player.x - 2, height - 35, 4, 7);
-        }
-
-        function loop(time) {
-          if (!running || document.visibilityState === 'hidden') {
-            frameId = 0;
+        const tick = () => {
+          if (!running || paused) return;
+          if (document.visibilityState === 'hidden') {
+            togglePause(true);
             return;
           }
-          const delta = Math.min(0.04, (time - lastFrame) / 1000);
-          lastFrame = time;
-          update(delta);
-          draw();
-          frameId = requestAnimationFrame(loop);
-        }
-
-        function wakeLoop() {
-          if (running && document.visibilityState !== 'hidden' && !frameId) {
-            frameId = window.setInterval(() => {
-              if (document.visibilityState !== 'hidden') {
-                update(1 / 60);
-                draw();
-              }
-            }, 16);
+          time += 1 / 60;
+          update(1 / 60);
+          if (time - colorStamp > 0.4) {
+            colorStamp = time;
+            refreshColors();
           }
-        }
+          draw();
+        };
+
+        // ----- drawing -----
+        const roundRectPath = (x, y, w, h, r) => {
+          const radius = Math.min(r, w / 2, h / 2);
+          context.beginPath();
+          context.moveTo(x + radius, y);
+          context.arcTo(x + w, y, x + w, y + h, radius);
+          context.arcTo(x + w, y + h, x, y + h, radius);
+          context.arcTo(x, y + h, x, y, radius);
+          context.arcTo(x, y, x + w, y, radius);
+          context.closePath();
+        };
+
+        const drawObject = (object) => {
+          const x = object.x + Math.sin(object.age * 2.2 + object.wobble) * 1.4;
+          const y = object.y;
+          context.save();
+          if (object.kind === 'rare') {
+            context.shadowColor = '#f1c78b';
+            context.shadowBlur = 12;
+          } else if (object.kind === 'bad') {
+            context.shadowColor = 'rgba(224, 90, 90, 0.55)';
+            context.shadowBlur = 6;
+          } else {
+            context.shadowColor = colors.accent;
+            context.shadowBlur = 7;
+          }
+          roundRectPath(x - object.w / 2, y - object.h / 2, object.w, object.h, 9);
+          if (object.kind === 'good') {
+            context.fillStyle = `rgb(${colors.accentRgb} / 0.16)`;
+            context.strokeStyle = colors.accent;
+          } else if (object.kind === 'rare') {
+            context.fillStyle = 'rgba(241, 199, 139, 0.18)';
+            context.strokeStyle = '#f1c78b';
+          } else {
+            context.fillStyle = 'rgba(224, 90, 90, 0.12)';
+            context.strokeStyle = 'rgba(255, 120, 120, 0.78)';
+          }
+          context.lineWidth = 1.1;
+          context.fill();
+          context.stroke();
+          context.restore();
+
+          context.font = `600 9px ${FONT}`;
+          context.textAlign = 'center';
+          context.textBaseline = 'middle';
+          context.fillStyle = object.kind === 'bad' ? '#ff9d9d' : object.kind === 'rare' ? '#ffe3b0' : '#f2f6fb';
+          context.fillText(object.label, x, y + 0.5);
+        };
+
+        const draw = () => {
+          context.clearRect(0, 0, W, H);
+
+          const background = context.createLinearGradient(0, 0, 0, H);
+          background.addColorStop(0, '#070c12');
+          background.addColorStop(1, '#04070b');
+          context.fillStyle = background;
+          context.fillRect(0, 0, W, H);
+
+          const glow = context.createRadialGradient(W / 2, H * 0.12, 8, W / 2, H * 0.12, W * 0.75);
+          glow.addColorStop(0, `rgb(${colors.accentRgb} / 0.13)`);
+          glow.addColorStop(1, `rgb(${colors.accentRgb} / 0)`);
+          context.fillStyle = glow;
+          context.fillRect(0, 0, W, H);
+
+          stars.forEach((star) => {
+            const y = (star.y + time * star.speed * 10) % H;
+            const twinkle = 0.2 + 0.3 * (0.5 + 0.5 * Math.sin(time * star.speed * 5 + star.phase));
+            context.globalAlpha = twinkle;
+            context.fillStyle = '#ffffff';
+            context.beginPath();
+            context.arc(star.x, y, star.r, 0, TAU);
+            context.fill();
+          });
+          context.globalAlpha = 1;
+
+          context.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+          context.lineWidth = 1;
+          for (let row = 1; row < 5; row += 1) {
+            context.beginPath();
+            context.moveTo(0, row * 46);
+            context.lineTo(W, row * 46);
+            context.stroke();
+          }
+          for (let column = 1; column < 8; column += 1) {
+            context.beginPath();
+            context.moveTo(column * 64, 0);
+            context.lineTo(column * 64, H);
+            context.stroke();
+          }
+
+          context.save();
+          if (shake > 0 && !reducedMotion) {
+            context.translate((Math.random() - 0.5) * shake * 5, (Math.random() - 0.5) * shake * 5);
+          }
+
+          // catch line
+          context.save();
+          context.strokeStyle = `rgb(${colors.accentRgb} / 0.28)`;
+          context.setLineDash([4, 5]);
+          context.lineWidth = 1;
+          context.beginPath();
+          context.moveTo(0, H - 31);
+          context.lineTo(W, H - 31);
+          context.stroke();
+          context.restore();
+
+          objects.forEach(drawObject);
+
+          // particles
+          particles.forEach((particle) => {
+            context.globalAlpha = Math.max(0, particle.life / particle.max);
+            context.fillStyle = particle.color;
+            context.beginPath();
+            context.arc(particle.x, particle.y, particle.size, 0, TAU);
+            context.fill();
+          });
+          context.globalAlpha = 1;
+
+          // player paddle
+          const px = player.x;
+          const py = player.y;
+          context.save();
+          context.shadowColor = colors.accent;
+          context.shadowBlur = 14;
+          roundRectPath(px - player.w / 2, py - player.h / 2, player.w, player.h, 5);
+          context.fillStyle = `rgb(${colors.accentRgb} / 0.28)`;
+          context.fill();
+          context.strokeStyle = colors.accent;
+          context.lineWidth = 1.2;
+          context.stroke();
+          context.restore();
+          context.fillStyle = colors.accent;
+          context.fillRect(px - 2, py - player.h / 2 - 5, 4, 4);
+
+          // popups
+          context.font = `600 9px ${FONT}`;
+          context.textAlign = 'center';
+          context.textBaseline = 'middle';
+          popups.forEach((popup) => {
+            context.globalAlpha = Math.max(0, popup.life / popup.max);
+            context.fillStyle = popup.color;
+            context.fillText(popup.text, popup.x, popup.y);
+          });
+          context.globalAlpha = 1;
+
+          context.restore();
+
+          if (flash > 0) {
+            context.fillStyle = `rgba(224, 90, 90, ${Math.min(0.3, flash * 0.28)})`;
+            context.fillRect(0, 0, W, H);
+          }
+
+          // overlays
+          if (!running || paused) {
+            context.save();
+            context.fillStyle = 'rgba(4, 7, 11, 0.68)';
+            context.fillRect(0, 0, W, H);
+            context.textAlign = 'center';
+            context.textBaseline = 'middle';
+            if (gameOver) {
+              context.fillStyle = '#f2f6fb';
+              context.font = `700 18px ${FONT}`;
+              context.fillText('GAME OVER', W / 2, H / 2 - 42);
+              context.fillStyle = '#ff9d9d';
+              context.font = `600 9px ${FONT}`;
+              context.fillText('BULLSHIT CAUGHT', W / 2, H / 2 - 22);
+              context.fillStyle = '#c9d4df';
+              context.fillText(`score ${score} // best ${best} // combo x${bestCombo}`, W / 2, H / 2 + 2);
+              context.fillStyle = colors.accent;
+              context.font = `700 9.5px ${FONT}`;
+              context.fillText('PRESS SPACE OR [ TRY AGAIN ]', W / 2, H / 2 + 26);
+            } else if (paused) {
+              context.fillStyle = colors.accent;
+              context.font = `700 16px ${FONT}`;
+              context.fillText('PAUSED', W / 2, H / 2 - 8);
+              context.fillStyle = '#c9d4df';
+              context.font = `600 9px ${FONT}`;
+              context.fillText('press P or [ RESUME ] to keep cooking', W / 2, H / 2 + 14);
+            } else {
+              context.fillStyle = '#f2f6fb';
+              context.font = `700 19px ${FONT}`;
+              context.fillText('CATCH IDEAS.', W / 2, H / 2 - 38);
+              context.fillStyle = '#ff9d9d';
+              context.fillText('DODGE THE BULLSHIT.', W / 2, H / 2 - 17);
+              context.fillStyle = '#c9d4df';
+              context.font = `500 8.5px ${FONT}`;
+              context.fillText('arrows / A-D / mouse or touch // 3 lives // combo up to x5', W / 2, H / 2 + 10);
+              context.fillStyle = colors.accent;
+              context.font = `700 10px ${FONT}`;
+              context.fillText('PRESS SPACE OR CLICK TO START', W / 2, H / 2 + 34);
+            }
+            context.restore();
+          }
+        };
+
+        // ----- input -----
+        const moveFromPointer = (event) => {
+          const bounds = canvas.getBoundingClientRect();
+          if (!bounds.width) return;
+          const nextX = ((event.clientX - bounds.left) / bounds.width) * W;
+          const minX = player.w / 2;
+          const maxX = W - player.w / 2;
+          player.x = Math.max(minX, Math.min(maxX, nextX));
+        };
+
+        const isTypingTarget = (target) => {
+          if (!target || !target.tagName) return false;
+          return ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable;
+        };
+
+        const isButtonTarget = (target) => {
+          if (!target || !target.tagName) return false;
+          return ['BUTTON', 'A'].includes(target.tagName);
+        };
 
         canvas.addEventListener('pointerdown', (event) => {
-          canvas.setPointerCapture(event.pointerId);
-          resizePlayer(event.clientX);
-          startGame();
+          event.preventDefault();
+          unlockAudio();
+          try { canvas.setPointerCapture(event.pointerId); } catch (error) { /* ignore */ }
+          moveFromPointer(event);
+          if (!running) startGame();
+          else if (paused) togglePause(false);
+          else { try { canvas.focus({ preventScroll: true }); } catch (error) { /* ignore */ } }
         });
+
         canvas.addEventListener('pointermove', (event) => {
-          if (event.pointerType === 'touch' || event.buttons > 0) resizePlayer(event.clientX);
+          if (isTypingTarget(event.target)) return;
+          if (running && !paused) moveFromPointer(event);
         });
+
         document.addEventListener('keydown', (event) => {
-          if (!running && ['ArrowLeft', 'ArrowRight', 'a', 'd', 'A', 'D'].includes(event.key)) startGame();
-          if (!running) return;
-          if (event.key === 'ArrowLeft' || event.key.toLowerCase() === 'a') player.x -= 18;
-          if (event.key === 'ArrowRight' || event.key.toLowerCase() === 'd') player.x += 18;
-          player.x = Math.max(player.width / 2, Math.min(width - player.width / 2, player.x));
+          if (isTypingTarget(event.target)) return;
+          if (document.getElementById('command-palette')?.classList.contains('open')) return;
+          const key = event.key;
+          const moveKey = ['ArrowLeft', 'ArrowRight', 'a', 'd', 'A', 'D'].includes(key);
+
+          if (moveKey) {
+            if (running && !paused) {
+              if (inView) event.preventDefault();
+              keys.add(key);
+            } else if (!running && !gameOver && inView) {
+              event.preventDefault();
+              startGame();
+              keys.add(key);
+            }
+          } else if ((key === ' ' || key === 'Spacebar' || key === 'Enter') && !isButtonTarget(event.target)) {
+            if (!running && inView) {
+              event.preventDefault();
+              startGame();
+            }
+          } else if ((key === 'p' || key === 'P') && running && inView) {
+            event.preventDefault();
+            togglePause();
+          }
         });
-        restartButton.addEventListener('click', () => {
+
+        document.addEventListener('keyup', (event) => {
+          keys.delete(event.key);
+        });
+
+        window.addEventListener('blur', () => {
+          keys.clear();
+          if (running && !paused) togglePause(true);
+        });
+
+        restartButton && restartButton.addEventListener('click', () => {
           resetGame();
+          hasStarted = true;
           startGame();
-          canvas.focus();
         });
 
-        document.addEventListener('visibilitychange', wakeLoop);
+        pauseButton && pauseButton.addEventListener('click', () => {
+          togglePause();
+        });
 
-        updateScore();
+        soundButton && soundButton.addEventListener('click', () => {
+          muted = !muted;
+          try { localStorage.setItem('asb9-game-mute', muted ? '1' : '0'); } catch (error) { /* ignore */ }
+          updateSoundButton();
+          if (!muted) {
+            unlockAudio();
+            tone(523, 0.06, 'triangle', 0.04);
+          }
+        });
+
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            inView = entries[0].isIntersecting;
+            if (!inView && running && !paused) togglePause(true);
+          }, { threshold: 0.2 }).observe(gameSection);
+        }
+
+        // init
+        updateSoundButton();
+        updateHUD();
         draw();
       })();
 
 
-        // ===== OPENING SEQUENCE =====
+      // ===== OPENING SEQUENCE =====
         (function initOpeningSequence() {
           const overlay = document.getElementById('opening-overlay');
           const fragmentContainer = document.getElementById('fragment-container');
