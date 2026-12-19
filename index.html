@@ -450,16 +450,16 @@
           <div class="ve-head">
             <div>
               <p class="ld-label">off the clock // the extras</p>
-              <h2 class="ve-title">the old version had games. keeping the good bits.</h2>
+              <h2 class="ve-title">i couldn&#39;t bring myself to delete the games from the old site.</h2>
             </div>
-            <p class="ve-hint">short version // not a job application</p>
+            <p class="ve-hint">so they&#39;re still here. play one.</p>
           </div>
 
           <div class="ve-top">
             <div class="idea-game" id="idea-survival">
               <div class="idea-game-header">
                 <div class="idea-game-title mono">IDEA SURVIVAL</div>
-                <div class="idea-game-kicker mono">catch ideas. avoid bullshit.</div>
+                <div class="idea-game-kicker mono">catch the ideas. dodge the bullshit.</div>
               </div>
               <div class="idea-game-stats mono">
                 <span>IDEAS SAVED: <strong id="idea-score">00</strong></span>
@@ -471,7 +471,7 @@
                 <canvas id="idea-game-canvas" width="920" height="460" tabindex="0" role="img" aria-label="Idea Survival game. Move horizontally to catch ideas and avoid bad startup concepts."></canvas>
               </div>
               <div class="idea-game-footer">
-                <span class="idea-game-hint mono" id="idea-game-hint">press space / drag to start // arrows, A-D, or mouse</span>
+                <span class="idea-game-hint mono" id="idea-game-hint">press space or click to start // arrows, A-D, or mouse</span>
                 <span class="idea-game-status mono" id="idea-game-status" aria-live="polite"></span>
                 <div class="idea-game-actions">
                   <button class="idea-game-restart mono" id="idea-game-sound" type="button">[ SOUND: ON ]</button>
@@ -498,7 +498,7 @@
               </div>
               <div class="system-mini">
                 <span class="label mono">system note</span>
-                <p>somehow this works. also, i still don&#39;t know why CSS is a thing.</p>
+                <p>somehow this works. also, i still don&#39;t know why CSS is a thing. if you&#39;re reading this, hi.</p>
               </div>
             </aside>
           </div>
@@ -508,27 +508,27 @@
             <div class="thought-grid">
               <article class="thought-card" tabindex="0">
                 <h4>why do some startups feel inevitable?</h4>
-                <p>still investigating.</p>
+                <p>i&#39;m still trying to work out what makes them feel that way.</p>
               </article>
               <article class="thought-card" tabindex="0">
-                <h4>why does everyone say &#39;AI-native&#39;?</h4>
-                <p>please define it.</p>
+                <h4>why does everyone keep saying &#39;AI-native&#39;?</h4>
+                <p>i keep asking and nobody will actually define it.</p>
               </article>
               <article class="thought-card" tabindex="0">
                 <h4>why is F1 becoming entertainment IP?</h4>
-                <p>this one got me writing an entire research piece.</p>
+                <p>i got curious and ended up writing a whole research piece about it.</p>
               </article>
               <article class="thought-card" tabindex="0">
                 <h4>why do founders love TAM slides so much?</h4>
-                <p>genuinely asking.</p>
+                <p>seriously, who is reading these.</p>
               </article>
               <article class="thought-card" tabindex="0">
                 <h4>what makes a company actually hard to kill?</h4>
-                <p>working on it.</p>
+                <p>i&#39;ve been poking at this question for a while.</p>
               </article>
               <article class="thought-card" tabindex="0">
                 <h4>why do so many business ideas sound good in a call?</h4>
-                <p>the answer probably involves a bad spreadsheet.</p>
+                <p>i&#39;m convinced the answer is a bad spreadsheet.</p>
               </article>
             </div>
           </div>
@@ -544,7 +544,7 @@
               <span class="mono">strategic thinking</span>
               <span class="mono">problem solving</span>
             </div>
-            <p class="no-bars">i&#39;m not 87% strategic. no, there will not be progress bars.</p>
+            <p class="no-bars">need help with any of this? i won&#39;t give you some made up percentage. there will not be progress bars.</p>
           </div>
         </div>
       </section>
@@ -564,7 +564,7 @@
           <a href="https://x.com/Ayushasb9" target="_blank" rel="me noreferrer">x</a>
         </div>
         <div>© 2026 · Ir 77 · 9 · still cooking</div>
-        <div class="vip-footer-sys">ASB9.SYS // 09 · SYSTEM STATUS: SOMEHOW STILL RUNNING · TECHNICAL SKILLS: 404 · BUILD 09</div>
+        <div class="vip-footer-sys">made by ayush. built with a lot of trial and error. · Ir 77 · 9</div>
       </div>
     </footer>
 
@@ -982,7 +982,7 @@
           lastX = player.x;
           if (statusElement) statusElement.classList.remove('game-over');
           if (pauseButton) pauseButton.textContent = '[ PAUSE ]';
-          if (hintElement) hintElement.textContent = 'press space / drag to start // arrows, A-D, or mouse';
+          if (hintElement) hintElement.textContent = 'press space or click to start // arrows, A-D, or mouse';
           setStatus('');
           updateHUD();
           draw();
@@ -1003,7 +1003,7 @@
           keyFrames = 0;
           survivedFor = 0;
           if (statusElement) statusElement.classList.remove('game-over');
-          if (hintElement) hintElement.textContent = 'catch ideas. avoid bullshit.';
+          if (hintElement) hintElement.textContent = 'catch the good ones. dodge the rest.';
           setStatus('');
           if (pauseButton) pauseButton.textContent = '[ PAUSE ]';
           refreshColors();
@@ -1046,7 +1046,7 @@
             if (hintElement) hintElement.textContent = 'paused // press P or RESUME';
             setStatus('PAUSED');
           } else {
-            if (hintElement) hintElement.textContent = 'catch ideas. avoid bullshit.';
+            if (hintElement) hintElement.textContent = 'catch the good ones. dodge the rest.';
             setStatus('');
           }
           sfxPause();
@@ -1387,7 +1387,7 @@
             } else {
               context.fillStyle = '#f2f6fb';
               context.font = `700 19px ${FONT}`;
-              context.fillText('CATCH IDEAS.', W / 2, H / 2 - 38);
+              context.fillText('CATCH THE IDEAS.', W / 2, H / 2 - 38);
               context.fillStyle = '#ff9d9d';
               context.fillText('DODGE THE BULLSHIT.', W / 2, H / 2 - 17);
               context.fillStyle = '#c9d4df';
