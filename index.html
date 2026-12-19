@@ -3,21 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Projects, research and experiments by Ayush Singh (ASB9): ASB9 Insights, ASB9 Club, XorvAI, LeadgerVoid and more." />
-    <meta name="keywords" content="Ayush Singh, ASB9, Ayush ASB9, ayushasb9, ASB9 Insights, ASB9 Club, THEOFF9, XorvAI, LeadgerVoid, projects, startups, AI, research, strategy, media" />
-    <meta name="theme-color" content="#080d13" />
+    <meta name="description" content="The short version of Ayush Singh (ASB9): projects, experience, skills and links. The full story lives at ayush.cooking." />
+    <meta name="keywords" content="Ayush Singh, ASB9, Ayush ASB9, ayushasb9, ASB9 Insights, ASB9 Club, THEOFF9, Jailer Archive, XorvAI, LedgerVoid, ayush.cooking, short version, portfolio, startups, AI, research, strategy, media" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://www.ayushasb9.vip/" />
     <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Ayush Singh / ASB9" />
-    <meta property="og:title" content="Ayush Singh / ASB9" />
-    <meta property="og:description" content="Projects, research and experiments by Ayush Singh (ASB9): ASB9 Insights, ASB9 Club, XorvAI, LeadgerVoid and more." />
+    <meta property="og:site_name" content="Ayush Singh (ASB9)" />
+    <meta property="og:title" content="Ayush Singh (ASB9) — the short version" />
+    <meta property="og:description" content="Projects, experience, skills and links. The full story lives at ayush.cooking." />
     <meta property="og:url" content="https://www.ayushasb9.vip/" />
+    <meta property="og:image" content="https://ayush.cooking/og.png" />
     <meta property="og:locale" content="en_IN" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Ayush Singh / ASB9" />
-    <meta name="twitter:description" content="Projects, research and experiments by Ayush Singh (ASB9): ASB9 Insights, ASB9 Club, XorvAI, LeadgerVoid and more." />
-    <title>Ayush Singh / ASB9</title>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ayush Singh (ASB9) — the short version" />
+    <meta name="twitter:description" content="Projects, experience, skills and links. The full story lives at ayush.cooking." />
+    <meta name="twitter:creator" content="@Ayushasb9" />
+    <title>Ayush Singh (ASB9) — the short version</title>
+    <script>
+      try {
+        var t = localStorage.getItem('ayush-theme');
+        if (t !== 'light' && t !== 'dark') t = 'light';
+        document.documentElement.dataset.theme = t;
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+    <link rel="stylesheet" href="/style.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -29,7 +42,7 @@
             "alternateName": ["ASB9", "Ayush ASB9", "ayushasb9", "AYUSH_ASB9"],
             "url": "https://ayush.cooking/",
             "mainEntityOfPage": "https://www.ayushasb9.vip/",
-            "description": "Ayush Singh (ASB9) is a founder, researcher and strategy generalist working across startups, AI, media and research.",
+            "description": "Ayush Singh (ASB9) is a 17-year-old founder, researcher and strategy generalist working across startups, AI, media and research.",
             "jobTitle": "Founder",
             "knowsAbout": ["Startups", "Venture Capital", "Fundraising", "Artificial Intelligence", "Media Strategy", "Business Models", "Quantitative Research"],
             "sameAs": [
@@ -58,7 +71,7 @@
             "@id": "https://www.ayushasb9.vip/#asb9-club",
             "name": "ASB9 Club",
             "url": "https://asb9.club/",
-            "description": "An invite-only community for young builders, researchers, and people interested in creating things.",
+            "description": "A free four-week online cohort for nine young builders aged 14 to 20.",
             "founder": { "@id": "https://ayush.cooking/#ayush-asb9" }
           },
           {
@@ -80,3289 +93,354 @@
         ]
       }
     </script>
-    <style>
-      :root {
-        --bg: #070d13;
-        --bg-2: #0b1219;
-        --panel: rgba(13, 19, 25, 0.78);
-        --panel-strong: rgba(16, 23, 29, 0.96);
-        --line: rgba(177, 199, 219, 0.12);
-        --line-strong: rgba(201, 220, 238, 0.2);
-        --text: #edf4fb;
-        --muted: #a9b8c5;
-        --soft: #dfeaf6;
-        --accent: #00A8FF;
-        --accent-rgb: 0, 168, 255;
-        --accent-2: #79d8ff;
-        --warning: #f1c78b;
-        --shadow: 0 26px 70px rgba(2, 5, 8, 0.52);
-        --radius: 22px;
-        --max: 1200px;
-      }
-
-      * { box-sizing: border-box; }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
-        background:
-          radial-gradient(circle at top left, rgba(150, 180, 210, 0.08), transparent 24%),
-          linear-gradient(180deg, #070d13 0%, #0b1219 30%, #0a1017 100%);
-        color: var(--text);
-        line-height: 1.6;
-        min-height: 100vh;
-        overflow-x: hidden;
-        position: relative;
-      }
-
-      #ascii-bg {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        display: block;
-        z-index: 0;
-        pointer-events: none;
-        opacity: 0.45;
-        mix-blend-mode: screen;
-      }
-
-      .site-header,
-      main,
-      .site-footer,
-      .page-shell,
-      .footer-shell,
-      .command-palette {
-        position: relative;
-        z-index: 1;
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-        background-size: 32px 32px;
-        mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
-        pointer-events: none;
-        z-index: -2;
-      }
-
-      body::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background: radial-gradient(circle at 15% 10%, rgba(255,255,255,0.03), transparent 25%), radial-gradient(circle at 80% 20%, rgba(154, 204, 255, 0.03), transparent 28%);
-        pointer-events: none;
-        z-index: -1;
-      }
-
-      a { color: inherit; text-decoration: none; }
-      button, input { font: inherit; }
-      img { max-width: 100%; display: block; }
-
-      .mono {
-        font-family: "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      .page-shell {
-        max-width: var(--max);
-        margin: 0 auto;
-        padding: 0 22px 48px;
-      }
-
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 40;
-        backdrop-filter: blur(18px);
-        background: rgba(7, 13, 18, 0.72);
-        border-bottom: 1px solid rgba(255,255,255,0.04);
-      }
-
-      .header-inner {
-        max-width: var(--max);
-        margin: 0 auto;
-        min-height: 72px;
-        padding: 0 22px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        color: var(--text);
-        font-size: 0.88rem;
-        font-weight: 700;
-      }
-
-      .brand-mark {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 9px;
-        border: 1px solid rgba(214, 199, 174, 0.35);
-        background: rgba(214, 199, 174, 0.06);
-        color: var(--accent);
-        font-size: 0.68rem;
-        letter-spacing: 0.2em;
-      }
-
-      .brand small {
-        color: var(--muted);
-        font-weight: 600;
-      }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        font-size: 0.82rem;
-        color: var(--muted);
-      }
-
-      .nav a {
-        position: relative;
-        transition: color 160ms ease;
-      }
-
-      .nav a::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -8px;
-        width: 100%;
-        height: 1px;
-        background: rgba(214,199,174,0.8);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 160ms ease;
-      }
-
-      .nav a:hover,
-      .nav a:focus-visible {
-        color: var(--text);
-      }
-
-      .nav a:hover::after,
-      .nav a:focus-visible::after {
-        transform: scaleX(1);
-      }
-
-      .head-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 42px;
-        padding: 0.78rem 1rem;
-        border-radius: 999px;
-        border: 1px solid var(--line-strong);
-        background: rgba(17, 23, 29, 0.76);
-        color: var(--soft);
-        font-size: 0.8rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        transition: transform 160ms ease, border-color 160ms ease;
-      }
-
-      .head-btn:hover,
-      .head-btn:focus-visible {
-        transform: translateY(-1px);
-        border-color: rgba(var(--accent-rgb), 0.52);
-      }
-
-      .theme-wrap {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-      }
-
-      .theme-toggle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 40px;
-        padding: 0.7rem 0.9rem;
-        border-radius: 999px;
-        border: 1px solid rgba(var(--accent-rgb), 0.28);
-        background: rgba(12, 18, 24, 0.84);
-        color: var(--soft);
-        font-size: 0.7rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        cursor: pointer;
-        transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-      }
-
-      .theme-toggle:hover,
-      .theme-toggle:focus-visible {
-        transform: translateY(-1px);
-        border-color: rgba(var(--accent-rgb), 0.6);
-        background: rgba(12, 20, 28, 0.96);
-      }
-
-      .minimal-theme-toggle {
-        width: 100%;
-        padding: 0.38rem 0.5rem;
-        border: 1px solid rgba(var(--accent-rgb), 0.2);
-        background: rgba(255,255,255,0.03);
-        color: var(--muted);
-        cursor: pointer;
-        font-size: 0.55rem;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
-      }
-
-      .minimal-theme-toggle:hover,
-      .minimal-theme-toggle:focus-visible {
-        border-color: rgba(var(--accent-rgb), 0.58);
-        color: var(--text);
-      }
-
-      .theme-panel {
-        position: absolute;
-        top: calc(100% + 12px);
-        right: 0;
-        z-index: 50;
-        min-width: 230px;
-        padding: 12px 12px 10px;
-        border-radius: 16px;
-        border: 1px solid rgba(var(--accent-rgb), 0.2);
-        background: rgba(8, 12, 17, 0.96);
-        box-shadow: var(--shadow);
-        opacity: 0;
-        transform: translateY(-8px);
-        pointer-events: none;
-        transition: opacity 180ms ease, transform 180ms ease;
-      }
-
-      .theme-panel.open {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: auto;
-      }
-
-      .theme-panel .header-line {
-        margin: 0 0 10px;
-        padding-bottom: 8px;
-        border-bottom: 1px solid rgba(var(--accent-rgb), 0.16);
-        color: var(--muted);
-        font-size: 0.62rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .theme-option {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        padding: 9px 8px;
-        border: 1px solid transparent;
-        border-radius: 10px;
-        background: transparent;
-        color: var(--soft);
-        font-size: 0.68rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        text-align: left;
-        cursor: pointer;
-        transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
-      }
-
-      .theme-option:hover,
-      .theme-option:focus-visible,
-      .theme-option.is-active {
-        border-color: rgba(var(--accent-rgb), 0.24);
-        background: rgba(var(--accent-rgb), 0.08);
-        color: var(--text);
-      }
-
-      .theme-option .dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        border: 1px solid rgba(255,255,255,0.18);
-        display: inline-block;
-        box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.3);
-      }
-
-      .theme-status {
-        position: absolute;
-        right: 0;
-        top: calc(100% + 8px);
-        font-size: 0.62rem;
-        letter-spacing: 0.18em;
-        color: var(--accent);
-        text-transform: uppercase;
-        opacity: 0;
-        transform: translateY(-6px);
-        transition: opacity 180ms ease, transform 180ms ease;
-        pointer-events: none;
-        white-space: nowrap;
-      }
-
-      .theme-status.show {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .menu-toggle {
-        display: none;
-      }
-
-      section {
-        padding: 54px 0;
-        position: relative;
-      }
-
-      .section-label {
-        display: inline-block;
-        font-size: 0.72rem;
-        letter-spacing: 0.18em;
-        color: var(--accent);
-        text-transform: uppercase;
-        margin-bottom: 16px;
-      }
-
-      h1, h2, h3, h4 {
-        margin: 0;
-        line-height: 0.98;
-        letter-spacing: -0.06em;
-      }
-
-      h3 a {
-        transition: color 160ms ease;
-      }
-
-      h3 a:hover,
-      h3 a:focus-visible {
-        color: var(--accent);
-      }
-
-      .hero {
-        padding-top: 56px;
-        padding-bottom: 34px;
-      }
-
-      .hero-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.95fr);
-        gap: 32px;
-        align-items: center;
-      }
-
-      .system-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 7px 12px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: rgba(13, 19, 25, 0.72);
-        color: var(--muted);
-        font-size: 0.72rem;
-        text-transform: uppercase;
-        letter-spacing: 0.18em;
-        margin-bottom: 18px;
-      }
-
-      .system-badge::before {
-        content: "";
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent-2);
-        box-shadow: 0 0 12px rgba(155,217,195,0.7);
-      }
-
-      .hero h1 {
-        font-size: clamp(3.6rem, 8vw, 8rem);
-        font-weight: 800;
-        line-height: 0.9;
-        text-transform: uppercase;
-        letter-spacing: -0.08em;
-      }
-
-      .hero h1 .line {
-        display: block;
-      }
-
-      .subhead {
-        margin-top: 16px;
-        display: inline-block;
-        font-size: 0.92rem;
-        letter-spacing: 0.18em;
-        color: var(--accent);
-        text-transform: uppercase;
-      }
-
-      .hero-copy {
-        max-width: 680px;
-        margin-top: 22px;
-        color: var(--muted);
-        font-size: clamp(1.08rem, 1.8vw, 1.45rem);
-        line-height: 1.5;
-      }
-
-      .hero-copy strong {
-        color: var(--text);
-      }
-
-      .tiny-note {
-        margin-top: 14px;
-        font-size: 0.8rem;
-        letter-spacing: 0.12em;
-        color: var(--muted);
-        text-transform: uppercase;
-      }
-
-      .big-contrast {
-        margin-top: 26px;
-        display: inline-block;
-        font-size: clamp(1.1rem, 2vw, 1.5rem);
-        color: var(--text);
-        font-weight: 700;
-        letter-spacing: -0.04em;
-        padding: 0.8rem 1rem;
-        border: 1px solid rgba(214,199,174,0.22);
-        background: rgba(15, 20, 24, 0.7);
-        border-radius: 14px;
-      }
-
-      .cta-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        margin-top: 28px;
-      }
-
-      .cta-button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 52px;
-        padding: 0.9rem 1.2rem;
-        border-radius: 14px;
-        border: 1px solid var(--line-strong);
-        background: rgba(15, 20, 24, 0.78);
-        color: var(--soft);
-        font-size: 0.74rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-      }
-
-      .cta-button.primary {
-        background: linear-gradient(135deg, rgba(214, 199, 174, 0.12), rgba(214, 199, 174, 0.04));
-        border-color: rgba(214,199,174,0.32);
-      }
-
-      .cta-button:hover,
-      .cta-button:focus-visible {
-        transform: translateY(-2px);
-        border-color: rgba(214,199,174,0.52);
-      }
-
-      .hero-panel {
-        position: relative;
-      }
-
-      .system-panel {
-        position: relative;
-        border-radius: 24px;
-        border: 1px solid rgba(214,199,174,0.18);
-        background: linear-gradient(180deg, rgba(13,20,26,0.96), rgba(10,15,20,0.9));
-        box-shadow: var(--shadow);
-        padding: 18px 18px 14px;
-      }
-
-      .system-panel::before {
-        content: "";
-        position: absolute;
-        inset: 10px auto 10px 12px;
-        width: 1px;
-        background: linear-gradient(180deg, transparent, rgba(214,199,174,0.5), transparent);
-      }
-
-      .status-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        padding: 6px 0 12px;
-        color: var(--muted);
-        font-size: 0.68rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .status-dot {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .status-dot::before {
-        content: "";
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent-2);
-        box-shadow: 0 0 18px rgba(155,217,195,0.78);
-        animation: pulse 2s ease-in-out infinite;
-      }
-
-      @keyframes pulse {
-        0%, 100% { transform: scale(1); opacity: 1; }
-        50% { transform: scale(1.2); opacity: 0.8; }
-      }
-
-      .system-grid {
-        display: grid;
-        gap: 8px;
-        margin-top: 10px;
-      }
-
-      .system-row {
-        display: grid;
-        grid-template-columns: 1.05fr 1fr;
-        gap: 10px;
-        padding: 7px 0;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
-      }
-
-      .system-row .key {
-        color: var(--muted);
-        font-size: 0.7rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .system-row .val {
-        color: var(--soft);
-        font-size: 0.76rem;
-        text-align: right;
-        letter-spacing: 0.08em;
-      }
-
-      .system-mini {
-        position: absolute;
-        right: -18px;
-        bottom: -18px;
-        width: min(240px, 58%);
-        padding: 16px 18px;
-        border-radius: 16px;
-        border: 1px solid rgba(255,255,255,0.08);
-        background: rgba(9, 14, 18, 0.9);
-        box-shadow: var(--shadow);
-      }
-
-      .system-mini .label {
-        display: block;
-        font-size: 0.65rem;
-        letter-spacing: 0.14em;
-        color: var(--muted);
-        text-transform: uppercase;
-        margin-bottom: 8px;
-      }
-
-      .system-mini p {
-        margin: 0;
-        color: var(--soft);
-        font-size: 0.82rem;
-        line-height: 1.5;
-      }
-
-      .content-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
-        gap: 28px;
-      }
-
-      .intro-copy {
-        display: grid;
-        gap: 20px;
-      }
-
-      .intro-copy p {
-        margin: 0;
-        color: var(--muted);
-        font-size: clamp(1.04rem, 1.4vw, 1.22rem);
-      }
-
-      .intro-copy .small-quiet {
-        color: var(--text);
-        font-weight: 600;
-      }
-
-      .aside-box {
-        border-radius: 22px;
-        border: 1px solid var(--line);
-        background: rgba(11,18,24,0.8);
-        padding: 20px;
-      }
-
-      .aside-box h3 {
-        font-size: clamp(1.2rem, 2vw, 1.8rem);
-        margin-bottom: 14px;
-      }
-
-      .tag-cloud {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .tag-chip {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 38px;
-        padding: 8px 12px;
-        border-radius: 999px;
-        border: 1px solid rgba(255,255,255,0.08);
-        background: rgba(14,18,23,0.8);
-        color: var(--soft);
-        font-size: 0.74rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        cursor: pointer;
-        transition: transform 160ms ease, border-color 160ms ease;
-      }
-
-      .tag-chip:hover,
-      .tag-chip:focus-visible {
-        transform: translateY(-1px);
-        border-color: rgba(214,199,174,0.42);
-      }
-
-      .tag-chip::after {
-        content: attr(data-tooltip);
-        position: absolute;
-        left: 50%;
-        bottom: calc(100% + 12px);
-        transform: translateX(-50%) translateY(8px);
-        width: max-content;
-        max-width: 220px;
-        padding: 10px 12px;
-        border-radius: 12px;
-        border: 1px solid rgba(214,199,174,0.2);
-        background: rgba(8, 13, 17, 0.96);
-        color: var(--soft);
-        font-size: 0.62rem;
-        letter-spacing: 0.04em;
-        line-height: 1.5;
-        text-transform: none;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 180ms ease, transform 180ms ease;
-        white-space: normal;
-      }
-
-      .tag-chip:hover::after,
-      .tag-chip:focus-visible::after {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-      }
-
-      .timeline-wrap {
-        display: grid;
-        gap: 18px;
-      }
-
-      .timeline-item {
-        position: relative;
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 22px;
-        background: rgba(10,15,20,0.75);
-        overflow: hidden;
-        transition: transform 180ms ease, border-color 180ms ease;
-      }
-
-      .timeline-item:hover {
-        transform: translateY(-2px);
-        border-color: rgba(214,199,174,0.25);
-      }
-
-      .timeline-item summary {
-        list-style: none;
-        display: grid;
-        grid-template-columns: 90px minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 16px;
-        padding: 18px 18px 18px 22px;
-        cursor: pointer;
-      }
-
-      .timeline-item summary::-webkit-details-marker { display: none; }
-
-      .timeline-item .step {
-        font-size: 0.72rem;
-        letter-spacing: 0.18em;
-        color: var(--accent);
-        text-transform: uppercase;
-      }
-
-      .timeline-item .label {
-        font-size: 0.72rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .timeline-item h3 {
-        font-size: clamp(1.35rem, 3vw, 2.3rem);
-        margin: 8px 0 6px;
-      }
-
-      .timeline-item .dates {
-        color: var(--muted);
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .timeline-item .expand {
-        justify-self: end;
-        color: var(--muted);
-        font-size: 1.15rem;
-      }
-
-      .timeline-item[open] .expand {
-        transform: rotate(45deg);
-      }
-
-      .timeline-item .details {
-        border-top: 1px solid rgba(255,255,255,0.06);
-        padding: 18px 22px 22px;
-        color: var(--muted);
-      }
-
-      .timeline-item .details p {
-        margin: 0 0 14px;
-        font-size: 1.02rem;
-      }
-
-      .timeline-item .details strong {
-        color: var(--text);
-      }
-
-      .timeline-item .details .tiny {
-        display: inline-block;
-        margin-top: 10px;
-        font-size: 0.68rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--accent);
-      }
-
-
-      .testimonial-card {
-        margin-top: 18px;
-        padding: 24px;
-        border-radius: 22px;
-        border: 1px solid rgba(121,216,255,0.22);
-        background: linear-gradient(180deg, rgba(12,18,24,0.94), rgba(8,12,17,0.82));
-      }
-
-      .testimonial-card blockquote {
-        margin: 0;
-        font-size: 1.05rem;
-        line-height: 1.7;
-        color: var(--text);
-      }
-
-      .testimonial-card figcaption {
-        margin-top: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      .testimonial-card figcaption strong {
-        color: var(--accent-2);
-      }
-
-      .work-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-        margin-top: 18px;
-      }
-
-      .work-card {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        min-height: 250px;
-        padding: 18px;
-        border-radius: 22px;
-        border: 1px solid rgba(255,255,255,0.08);
-        background: linear-gradient(180deg, rgba(12,18,24,0.94), rgba(8,12,17,0.82));
-        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-      }
-
-      .work-card:hover,
-      .work-card:focus-within {
-        transform: translateY(-3px);
-        border-color: rgba(214,199,174,0.28);
-        box-shadow: 0 20px 38px rgba(2,6,10,0.2);
-      }
-
-      .work-card .category {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        align-self: flex-start;
-        min-height: 30px;
-        padding: 0.35rem 0.7rem;
-        border-radius: 999px;
-        background: rgba(214,199,174,0.08);
-        border: 1px solid rgba(214,199,174,0.18);
-        color: var(--accent);
-        font-size: 0.62rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .work-card h4 {
-        font-size: clamp(1.2rem, 2vw, 1.8rem);
-      }
-
-      .work-card p {
-        margin: 0;
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      .work-card .meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: auto;
-      }
-
-      .work-card .meta span,
-      .work-card .meta a {
-        display: inline-flex;
-        align-items: center;
-        padding: 6px 8px;
-        border-radius: 999px;
-        border: 1px solid rgba(255,255,255,0.08);
-        color: var(--muted);
-        font-size: 0.62rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        text-decoration: none;
-      }
-
-      .work-card .meta a:hover,
-      .work-card .meta a:focus-visible {
-        color: var(--accent-2);
-        border-color: rgba(0, 168, 255, 0.4);
-      }
-
-      .warning-panel {
-        border: 1px solid rgba(241,199,139,0.24);
-        background: linear-gradient(180deg, rgba(26,19,12,0.9), rgba(15,12,10,0.8));
-        border-radius: 26px;
-        padding: 26px 22px;
-        box-shadow: var(--shadow);
-      }
-
-      .warning-panel .warning-label {
-        display: inline-block;
-        margin-bottom: 8px;
-        font-size: 0.68rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--warning);
-      }
-
-      .warning-panel h3 {
-        font-size: clamp(2rem, 4vw, 4rem);
-        margin-bottom: 18px;
-      }
-
-      .warning-panel p {
-        margin: 0 0 16px;
-        color: var(--muted);
-        font-size: 1.05rem;
-      }
-
-      .status-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 20px;
-      }
-
-      .status-pill {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 32px;
-        padding: 0.45rem 0.8rem;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        color: var(--soft);
-        font-size: 0.68rem;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-      }
-
-      .insights-archive {
-        border-radius: 26px;
-        border: 1px solid rgba(255,255,255,0.08);
-        background: linear-gradient(135deg, rgba(12,19,25,0.96), rgba(8,13,18,0.9));
-        padding: 26px;
-        overflow: hidden;
-      }
-
-      .archive-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 18px;
-      }
-
-      .archive-window {
-        display: flex;
-        gap: 8px;
-      }
-
-      .archive-window span {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.18);
-      }
-
-      .archive-window span:first-child { background: #ff6b6b; }
-      .archive-window span:nth-child(2) { background: #f7d154; }
-      .archive-window span:nth-child(3) { background: #5cc98c; }
-
-      .insights-archive h3 {
-        font-size: clamp(2.1rem, 6vw, 5rem);
-        margin-bottom: 16px;
-      }
-
-      .insights-archive p {
-        max-width: 720px;
-        color: var(--muted);
-        font-size: 1.05rem;
-      }
-
-      .archive-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        margin-top: 22px;
-      }
-
-      .thought-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .thought-card {
-        position: relative;
-        padding: 18px 18px 14px;
-        border-radius: 20px;
-        border: 1px solid rgba(255,255,255,0.08);
-        background: rgba(10,15,20,0.8);
-        transition: transform 180ms ease, border-color 180ms ease;
-      }
-
-      .thought-card:hover,
-      .thought-card:focus-within {
-        transform: translateY(-2px);
-        border-color: rgba(214,199,174,0.25);
-      }
-
-      .thought-card h4 {
-        font-size: clamp(1.1rem, 2vw, 1.55rem);
-        margin-bottom: 12px;
-      }
-
-      .thought-card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.94rem;
-      }
-
-      .capability-wrap {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      .capability-item {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 42px;
-        padding: 0.8rem 1rem;
-        border: 1px solid rgba(255,255,255,0.08);
-        background: rgba(13,19,25,0.78);
-        border-radius: 999px;
-        color: var(--soft);
-        font-size: 0.72rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      .no-bars {
-        margin-top: 18px;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .contact-shell {
-        display: grid;
-        gap: 18px;
-      }
-
-      .contact-card {
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 26px;
-        background: rgba(11,17,22,0.8);
-        padding: 26px 22px;
-      }
-
-      .contact-card h3 {
-        font-size: clamp(2rem, 5vw, 3.8rem);
-        margin-bottom: 18px;
-      }
-
-      .contact-card p {
-        color: var(--muted);
-        margin: 0 0 16px;
-      }
-
-      .contact-list {
-        display: grid;
-        gap: 14px;
-        margin-top: 26px;
-      }
-
-      .contact-item {
-        display: grid;
-        grid-template-columns: 160px minmax(0, 1fr);
-        gap: 12px;
-        align-items: center;
-        padding: 12px 14px;
-        border-radius: 18px;
-        border: 1px solid rgba(255,255,255,0.08);
-        background: rgba(12,18,24,0.7);
-      }
-
-      .contact-item .k {
-        font-size: 0.72rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .contact-item .v {
-        color: var(--soft);
-        font-size: 1rem;
-      }
-
-      .site-footer {
-        padding: 18px 0 42px;
-      }
-
-      .footer-shell {
-        max-width: var(--max);
-        margin: 0 auto;
-        padding: 0 22px;
-        border-top: 1px solid rgba(255,255,255,0.08);
-      }
-
-      .footer-inner {
-        display: grid;
-        gap: 12px;
-        padding-top: 18px;
-        color: var(--muted);
-        text-align: center;
-      }
-
-      .footer-row {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        font-size: 0.7rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .footer-inner p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.8rem;
-      }
-
-      .footer-sister {
-        padding-top: 6px;
-      }
-
-      .footer-sister a {
-        color: var(--accent);
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        padding-bottom: 2px;
-        border-bottom: 1px solid rgba(0,168,255,0.35);
-        transition: color 160ms ease, border-color 160ms ease;
-      }
-
-      .footer-sister a:hover {
-        color: var(--text);
-        border-color: var(--accent);
-      }
-
-      .command-palette {
-        position: fixed;
-        inset: 0;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        background: rgba(2, 5, 8, 0.74);
-        backdrop-filter: blur(10px);
-        z-index: 100;
-      }
-
-      .command-palette.open {
-        display: flex;
-      }
-
-      .command-panel {
-        width: min(620px, calc(100vw - 30px));
-        border-radius: 22px;
-        border: 1px solid rgba(255,255,255,0.08);
-        background: rgba(8, 13, 18, 0.96);
-        box-shadow: var(--shadow);
-        overflow: hidden;
-      }
-
-      .command-header {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 14px 18px;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
-        color: var(--muted);
-        font-size: 0.72rem;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-      }
-
-      .command-header .k {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 30px;
-        min-height: 30px;
-        border-radius: 8px;
-        border: 1px solid rgba(255,255,255,0.08);
-        background: rgba(255,255,255,0.02);
-      }
-
-      .command-header input {
-        flex: 1;
-        border: 0;
-        background: transparent;
-        color: var(--text);
-        font-size: 1rem;
-        outline: none;
-      }
-
-      .command-list {
-        display: grid;
-        gap: 8px;
-        padding: 12px;
-      }
-
-      .command-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 14px;
-        border-radius: 12px;
-        border: 1px solid transparent;
-        background: rgba(255,255,255,0.01);
-        color: var(--soft);
-        cursor: pointer;
-      }
-
-      .command-item:hover,
-      .command-item:focus-visible {
-        border-color: rgba(214,199,174,0.2);
-        background: rgba(255,255,255,0.02);
-      }
-
-      .command-item .name {
-        font-size: 0.8rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .command-item .shortcut {
-        color: var(--muted);
-        font-size: 0.68rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 500ms ease, transform 500ms ease;
-      }
-
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      @media (max-width: 980px) {
-        .hero-grid,
-        .content-grid,
-        .capability-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .work-grid,
-        .thought-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .system-mini {
-          position: static;
-          width: auto;
-          margin-top: 18px;
-        }
-      }
-
-      @media (max-width: 700px) {
-        .nav {
-          position: absolute;
-          top: calc(100% + 8px);
-          left: 16px;
-          right: 16px;
-          display: none;
-          flex-direction: column;
-          align-items: flex-start;
-          padding: 18px;
-          border-radius: 16px;
-          border: 1px solid rgba(255,255,255,0.08);
-          background: rgba(9, 14, 18, 0.98);
-          box-shadow: var(--shadow);
-        }
-
-        .site-header.is-open .nav {
-          display: flex;
-        }
-
-        .menu-toggle {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 42px;
-          height: 42px;
-          border-radius: 10px;
-          border: 1px solid rgba(255,255,255,0.08);
-          background: rgba(13,19,25,0.8);
-          color: var(--text);
-          cursor: pointer;
-        }
-
-        .head-btn {
-          display: none;
-        }
-
-        .cta-row {
-          flex-direction: column;
-          align-items: stretch;
-        }
-
-        .cta-button {
-          width: 100%;
-        }
-
-        .work-grid,
-        .thought-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .timeline-item summary {
-          grid-template-columns: 1fr;
-        }
-
-        .contact-item {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        *, *::before, *::after {
-          animation: none !important;
-          transition: none !important;
-          scroll-behavior: auto !important;
-        }
-      }
-        /* ===== OPENING SEQUENCE STYLES ===== */
-        .opening-overlay {
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: #070d13;
-          z-index: 99999;
-          overflow: hidden;
-          font-family: 'SFMono-Regular', 'Consolas', monospace;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .opening-overlay.complete {
-          pointer-events: none;
-        }
-
-        .opening-overlay.complete .opening-content {
-          animation: opening-fade-out 0.6s ease-in forwards;
-        }
-
-        .opening-content {
-          position: relative;
-          width: 100%;
-          height: 100%;
-        }
-
-        .boot-readout {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          z-index: 2;
-          width: min(420px, calc(100% - 48px));
-          transform: translate(-50%, -50%);
-          color: #f4f4f0;
-          font-size: 0.72rem;
-          letter-spacing: 0.08em;
-          line-height: 1.8;
-          pointer-events: none;
-          text-shadow: 0 0 18px rgba(255, 255, 255, 0.12);
-        }
-
-        .boot-title {
-          margin-bottom: 0.7rem;
-          color: #fff;
-          font-size: 0.9rem;
-          letter-spacing: 0.18em;
-        }
-
-        .boot-title span {
-          color: #8fa8b8;
-        }
-
-        .boot-progress {
-          display: flex;
-          align-items: center;
-          gap: 0.65rem;
-          margin: 0.35rem 0 0.7rem;
-          color: #fff;
-        }
-
-        .boot-bar {
-          position: relative;
-          flex: 1;
-          height: 0.75rem;
-          overflow: hidden;
-          border: 1px solid rgba(255, 255, 255, 0.48);
-          background: rgba(255, 255, 255, 0.05);
-        }
-
-        .boot-bar::before {
-          position: absolute;
-          inset: 0;
-          content: '';
-          background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(0, 0, 0, 0.22) 7px 9px);
-          z-index: 1;
-        }
-
-        .boot-bar-fill {
-          display: block;
-          width: 0%;
-          height: 100%;
-          background: #d9e6eb;
-          box-shadow: 0 0 16px rgba(217, 230, 235, 0.35);
-          transition: width 80ms linear;
-        }
-
-        .boot-percent {
-          min-width: 3.2em;
-          color: #b4c4cc;
-          text-align: right;
-        }
-
-        .boot-lines {
-          color: #9aa5aa;
-          min-height: 1.8em;
-        }
-
-        .boot-lines div {
-          display: none;
-        }
-
-        .boot-lines div:first-child {
-          display: block;
-        }
-
-        .boot-lines div::before {
-          content: '> ';
-          color: #607781;
-        }
-
-        .boot-ready {
-          margin-top: 0.35rem;
-          color: #e8f5f1;
-          letter-spacing: 0.14em;
-        }
-
-        .opening-overlay.complete .boot-readout {
-          opacity: 0;
-          transition: opacity 0.12s ease-out;
-        }
-
-        @media (max-width: 520px) {
-          .boot-readout {
-            font-size: 0.63rem;
-            letter-spacing: 0.05em;
-          }
-
-          .boot-title {
-            font-size: 0.76rem;
-            letter-spacing: 0.12em;
-          }
-        }
-
-        .fragment-container {
-          position: relative;
-          width: 100%;
-          height: 100%;
-        }
-
-        .fragment {
-          position: absolute;
-          white-space: nowrap;
-          font-size: 0.75rem;
-          color: #fff;
-          letter-spacing: 0.08em;
-          opacity: 0;
-          pointer-events: none;
-          text-transform: uppercase;
-          line-height: 1.4;
-        }
-
-        .fragment.dim {
-          color: #888;
-        }
-
-        .fragment.error {
-          color: #ff6b6b;
-        }
-
-        .fragment.accent {
-          color: #64b5f6;
-        }
-
-        .fragment.success {
-          color: #81c784;
-        }
-
-        .fragment.glitch {
-          animation: glitch-flicker 0.15s infinite;
-        }
-
-        @keyframes glitch-flicker {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.3; }
-        }
-
-        @keyframes fragment-fade-in {
-          0% { opacity: 0; }
-          100% { opacity: 1; }
-        }
-
-        @keyframes fragment-fade-out {
-          0% { opacity: 1; }
-          100% { opacity: 0; }
-        }
-
-        @keyframes fragment-flicker {
-          0% { opacity: 1; }
-          25% { opacity: 0.2; }
-          50% { opacity: 1; }
-          75% { opacity: 0.4; }
-          100% { opacity: 0; }
-        }
-
-        @keyframes scan-line-sweep {
-          0% {
-            top: -100%;
-            opacity: 0;
-          }
-          5% {
-            opacity: 0.3;
-          }
-          95% {
-            opacity: 0.3;
-          }
-          100% {
-            top: 100%;
-            opacity: 0;
-          }
-        }
-
-        .scan-line {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 2px;
-          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-          pointer-events: none;
-        }
-
-        @keyframes screen-shake {
-          0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-2px); }
-          50% { transform: translateX(2px); }
-          75% { transform: translateX(-1px); }
-        }
-
-        .screen-shake {
-          animation: screen-shake 0.1s;
-        }
-
-        .final-message {
-          position: absolute;
-          top: 40%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          text-align: center;
-          font-size: 1rem;
-          color: #fff;
-          letter-spacing: 0.05em;
-          opacity: 0;
-          white-space: nowrap;
-          pointer-events: none;
-        }
-
-        @keyframes message-appear {
-          0% {
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(0.95);
-          }
-          50% {
-            opacity: 1;
-          }
-          100% {
-            opacity: 0;
-            transform: translate(-50%, -50%) scale(1);
-          }
-        }
-
-        @keyframes opening-fade-out {
-          0% {
-            opacity: 1;
-          }
-          100% {
-            opacity: 0;
-          }
-        }
-
-        @keyframes dissolve-fragments {
-          0% {
-            opacity: 1;
-          }
-          100% {
-            opacity: 0;
-          }
-        }
-
-        .opening-overlay.reduced-motion {
-          animation: opening-fade-out 0.5s ease-in forwards;
-          animation-delay: 0.8s;
-        }
-
-        .opening-overlay.reduced-motion .fragment-container,
-        .opening-overlay.reduced-motion .final-message {
-          display: none;
-        }
-
-        .ascii-noise {
-          position: absolute;
-          font-family: monospace;
-          font-size: 0.6rem;
-          color: rgba(255,255,255,0.1);
-          opacity: 0;
-          white-space: pre;
-          overflow: hidden;
-          pointer-events: none;
-        }
-
-        /* ===== AYUSH'S 9 MINIMAL THEME ===== */
-        body.ayush-minimal {
-          --bg: #f7f7f4;
-          --bg-2: #eeeeeb;
-          --panel: #ffffff;
-          --panel-strong: #ffffff;
-          --line: rgba(18, 22, 25, 0.18);
-          --line-strong: rgba(18, 22, 25, 0.32);
-          --text: #111315;
-          --muted: #4d5154;
-          --soft: #25282b;
-          --accent: #1b5365;
-          --accent-rgb: 27, 83, 101;
-          --accent-2: #244e5b;
-          --warning: #6c4b2c;
-          background: #f7f7f4;
-          color: var(--text);
-        }
-
-        body.ayush-minimal::before {
-          background-image:
-            linear-gradient(rgba(18,22,25,0.045) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(18,22,25,0.045) 1px, transparent 1px);
-          mask-image: linear-gradient(to bottom, black, transparent 78%);
-        }
-
-        body.ayush-minimal::after {
-          background: linear-gradient(180deg, rgba(255,255,255,0.8), transparent 42%);
-        }
-
-        body.ayush-minimal .site-header {
-          background: rgba(250,250,248,0.84);
-          border-bottom-color: rgba(18,22,25,0.1);
-        }
-
-        body.ayush-minimal .head-btn,
-        body.ayush-minimal .theme-toggle,
-        body.ayush-minimal .minimal-theme-toggle,
-        body.ayush-minimal .theme-panel,
-        body.ayush-minimal .nav,
-        body.ayush-minimal .menu-toggle {
-          background: rgba(255,255,255,0.76);
-          border-color: rgba(18,22,25,0.18);
-          color: var(--soft);
-        }
-
-        body.ayush-minimal .theme-panel {
-          box-shadow: 0 20px 60px rgba(18,22,25,0.12);
-        }
-
-        body.ayush-minimal .brand-mark {
-          border-color: rgba(18,22,25,0.25);
-          background: rgba(18,22,25,0.04);
-          color: var(--accent);
-        }
-
-        body.ayush-minimal .system-badge {
-          background: #eef1ef;
-          border-color: rgba(27,83,101,0.3);
-          color: #1b5365;
-        }
-
-        body.ayush-minimal .big-contrast {
-          background: #25282b;
-          color: #ffffff;
-        }
-
-        body.ayush-minimal .cta-button.primary {
-          background: #1b5365;
-          border-color: #1b5365;
-          color: #ffffff;
-        }
-
-        body.ayush-minimal .big-contrast {
-          background: #25282b;
-          color: #ffffff !important;
-        }
-
-        body.ayush-minimal .cta-button:not(.primary) {
-          background: #ffffff;
-          border-color: rgba(18,22,25,0.22);
-          color: #25282b;
-        }
-
-        body.ayush-minimal .system-panel,
-        body.ayush-minimal .system-mini,
-        body.ayush-minimal .work-card,
-        body.ayush-minimal .thought-card,
-        body.ayush-minimal .aside-box,
-        body.ayush-minimal .contact-card,
-        body.ayush-minimal .insights-archive,
-        body.ayush-minimal .warning-panel,
-        body.ayush-minimal .idea-game {
-          background: rgba(255,255,255,0.78);
-          border-color: rgba(18,22,25,0.16);
-          box-shadow: 0 18px 45px rgba(18,22,25,0.06);
-        }
-
-        body.ayush-minimal .timeline-item,
-        body.ayush-minimal .capability-item,
-        body.ayush-minimal .tag-chip,
-        body.ayush-minimal .status-pill {
-          border-color: rgba(18,22,25,0.18);
-          background: rgba(255,255,255,0.7);
-          color: var(--soft);
-        }
-
-        body.ayush-minimal #ascii-bg {
-          opacity: 0.12;
-          mix-blend-mode: multiply;
-        }
-
-        body.ayush-minimal .idea-game-canvas-wrap {
-          border-color: rgba(18,22,25,0.2);
-          background: #f1f1ee;
-        }
-
-        body.ayush-minimal .idea-game-canvas-wrap::after {
-          background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(18,22,25,0.025) 5px 6px);
-        }
-
-        body.ayush-minimal h1,
-        body.ayush-minimal h2,
-        body.ayush-minimal h3,
-        body.ayush-minimal h4,
-        body.ayush-minimal h5,
-        body.ayush-minimal strong,
-        body.ayush-minimal .label,
-        body.ayush-minimal .category,
-        body.ayush-minimal .section-label,
-        body.ayush-minimal .system-badge,
-        body.ayush-minimal .tiny-note,
-        body.ayush-minimal .big-contrast {
-          color: #111315;
-        }
-
-        body.ayush-minimal .hero-copy,
-        body.ayush-minimal .intro-copy p,
-        body.ayush-minimal .work-card p,
-        body.ayush-minimal .thought-card p,
-        body.ayush-minimal .contact-card p,
-        body.ayush-minimal .system-mini p,
-        body.ayush-minimal .warning-panel p,
-        body.ayush-minimal .insights-archive p,
-        body.ayush-minimal .small-quiet {
-          color: #383c3f;
-        }
-
-        body.ayush-minimal .status-pill,
-        body.ayush-minimal .capability-item,
-        body.ayush-minimal .tag-chip,
-        body.ayush-minimal .dates,
-        body.ayush-minimal .meta,
-        body.ayush-minimal .tiny,
-        body.ayush-minimal .nav,
-        body.ayush-minimal .brand small {
-          color: #4d5154;
-        }
-
-        body.ayush-minimal .timeline-item,
-        body.ayush-minimal .work-card,
-        body.ayush-minimal .thought-card,
-        body.ayush-minimal .aside-box,
-        body.ayush-minimal .contact-card,
-        body.ayush-minimal .insights-archive,
-        body.ayush-minimal .warning-panel,
-        body.ayush-minimal .idea-game {
-          background: #ffffff;
-          border-color: rgba(18,22,25,0.22);
-        }
-
-        body.ayush-minimal .contact-card h3 {
-          color: #111315 !important;
-        }
-
-        body.ayush-minimal .contact-card p {
-          color: #303437;
-        }
-
-        body.ayush-minimal .contact-item {
-          background: #f7f7f4;
-          border-color: rgba(18,22,25,0.24);
-        }
-
-        body.ayush-minimal .contact-item .k {
-          color: #4a4e51;
-          font-weight: 600;
-        }
-
-        body.ayush-minimal .contact-item .v {
-          color: #122f3a;
-          font-weight: 600;
-        }
-
-        body.ayush-minimal .contact-item .v:hover,
-        body.ayush-minimal .contact-item .v:focus-visible {
-          color: #1b5365;
-        }
-
-        /* ===== IDEA SURVIVAL ===== */
-        .idea-game {
-          width: min(100%, 500px);
-          margin-top: 34px;
-          padding: 18px;
-          border: 1px solid var(--line-strong);
-          background: rgba(8, 13, 18, 0.78);
-          box-shadow: 0 20px 50px rgba(2, 5, 8, 0.24);
-        }
-
-        .idea-game-header,
-        .idea-game-stats,
-        .idea-game-footer {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-        }
-
-        .idea-game-header {
-          margin-bottom: 12px;
-        }
-
-        .idea-game-title {
-          color: var(--text);
-          font-size: 0.82rem;
-          letter-spacing: 0.16em;
-        }
-
-        .idea-game-kicker,
-        .idea-game-hint,
-        .idea-game-stats {
-          color: var(--muted);
-          font-size: 0.66rem;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-        }
-
-        .idea-game-stats {
-          margin-bottom: 8px;
-        }
-
-        .idea-game-stats strong {
-          color: var(--soft);
-          font-weight: 500;
-        }
-
-        .idea-game-canvas-wrap {
-          position: relative;
-          overflow: hidden;
-          border: 1px solid rgba(var(--accent-rgb), 0.28);
-          background: #05090d;
-        }
-
-        .idea-game-canvas-wrap::after {
-          position: absolute;
-          inset: 0;
-          background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(255,255,255,0.018) 5px 6px);
-          content: '';
-          pointer-events: none;
-        }
-
-        #idea-game-canvas {
-          display: block;
-          width: 100%;
-          height: auto;
-          aspect-ratio: 2 / 1;
-          cursor: crosshair;
-          touch-action: none;
-        }
-
-        .idea-game-footer {
-          min-height: 34px;
-          margin-top: 10px;
-        }
-
-        .idea-game-status {
-          color: var(--accent-2);
-        }
-
-        .idea-game-status.game-over {
-          color: #f1c78b;
-        }
-
-        .idea-game-restart {
-          padding: 0.4rem 0.62rem;
-          border: 1px solid var(--line-strong);
-          background: transparent;
-          color: var(--soft);
-          cursor: pointer;
-          font-size: 0.64rem;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-        }
-
-        .idea-game-restart:hover,
-        .idea-game-restart:focus-visible {
-          border-color: rgba(var(--accent-rgb), 0.72);
-          color: var(--text);
-        }
-
-        @media (max-width: 520px) {
-          .idea-game {
-            padding: 14px;
-          }
-
-          .idea-game-header,
-          .idea-game-footer {
-            align-items: flex-start;
-            flex-direction: column;
-            gap: 6px;
-          }
-
-          .idea-game-restart {
-            width: 100%;
-          }
-        }
-      </style>
   </head>
   <body>
-    <!-- CINEMATIC OPENING SEQUENCE -->
-    <div class="opening-overlay" id="opening-overlay">
-      <div class="opening-content">
-        <div class="fragment-container" id="fragment-container"></div>
-        <div class="boot-readout" aria-live="polite">
-          <div class="boot-title">AYUSH-ASB9 <span>initializing...</span></div>
-          <div class="boot-progress">
-            <div class="boot-bar" aria-hidden="true"><span class="boot-bar-fill" id="boot-bar-fill"></span></div>
-            <span class="boot-percent" id="boot-percent">0%</span>
-          </div>
-          <div class="boot-lines">
-            <div>loading curiosity...</div>
-            <div>loading bad ideas...</div>
-            <div>loading research...</div>
-            <div>loading caffeine...</div>
-          </div>
-          <div class="boot-ready">SYSTEM READY.</div>
-        </div>
-        <div class="final-message" id="final-message"></div>
-      </div>
-    </div>
-
-    <canvas id="ascii-bg" aria-hidden="true"></canvas>
-
-    <header class="site-header" id="top">
-      <div class="header-inner">
-        <a class="brand" href="#top" aria-label="Ayush Singh home">
-          <span class="brand-mark">AS</span>
-          Ayush Singh <small>ASB9</small>
+    <header class="site-header vip-header">
+      <a class="wordmark" href="#top" aria-label="ayushasb9.vip home">
+        <span class="mark">A9</span>
+        <span>ayushasb9<span class="dot">.</span>vip</span>
+      </a>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a class="head-cta" href="https://ayush.cooking" target="_blank" rel="me noreferrer">
+          read the story
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
         </a>
-
-        <nav class="nav" aria-label="Main navigation">
-          <a href="#about">01 // About</a>
-          <a href="#work">02 // Work</a>
-          <a href="#asb9">03 // ASB9</a>
-          <a href="#thinking">04 // Thinking</a>
-          <a href="#contact">05 // Contact</a>
-          <a href="https://ayush.cooking" target="_blank" rel="me noreferrer" title="the long version: ayush.cooking" style="white-space:nowrap;">06 // .cooking</a>
-        </nav>
-
-        <div class="theme-wrap">
-          <button class="theme-toggle mono" type="button" aria-expanded="false" aria-controls="theme-panel">ASB9 SYSTEM THEME</button>
-          <button class="minimal-theme-toggle mono" id="minimal-theme-toggle" type="button" aria-pressed="false">AYUSH'S 9 THEME</button>
-          <div class="theme-panel" id="theme-panel" role="dialog" aria-label="Theme selector">
-            <div class="header-line mono">THEME SELECTOR</div>
-            <div class="header-line mono" style="margin-top: 0; padding-bottom: 6px; font-size: 0.56rem; color: var(--muted); letter-spacing: 0.12em;">PERSONALIZE THE SYSTEM.</div>
-            <button class="theme-option is-active" type="button" data-theme="electric"><span>ELECTRIC</span><span class="dot" style="background:#00A8FF"></span></button>
-            <button class="theme-option" type="button" data-theme="terminal"><span>TERMINAL</span><span class="dot" style="background:#00FF88"></span></button>
-            <button class="theme-option" type="button" data-theme="amber"><span>AMBER</span><span class="dot" style="background:#FFB000"></span></button>
-            <button class="theme-option" type="button" data-theme="violet"><span>VIOLET</span><span class="dot" style="background:#9B5CFF"></span></button>
-            <button class="theme-option" type="button" data-theme="red"><span>RED</span><span class="dot" style="background:#FF3B4E"></span></button>
-            <button class="theme-option" type="button" data-theme="ice"><span>ICE</span><span class="dot" style="background:#E8F1FF"></span></button>
-          </div>
-          <div class="theme-status mono" id="theme-status">ASB9.SYS // THEME CHANGED</div>
-        </div>
-        <a class="head-btn" href="#contact">Talk to me</a>
-        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
       </div>
     </header>
 
     <main>
-      <div class="page-shell">
-        <section class="hero reveal">
-          <div class="hero-grid">
-            <div>
-              <div class="system-badge mono">ASB9 // HUMAN.EXE // 09</div>
-              <h1>
-                <span class="line">AYUSH</span>
-                <span class="line">SINGH</span>
-              </h1>
-              <span class="subhead mono">Business &amp; Strategy</span>
+      <section class="landing" id="top" aria-label="Short version of Ayush Singh (ASB9)">
+        <h1 class="sr-only">Ayush Singh (ASB9) — the short version</h1>
+        <div class="ld-stars" aria-hidden="true">
+          <span style="top:12%;left:34%"></span><span style="top:22%;left:62%"></span>
+          <span style="top:38%;left:8%"></span><span style="top:44%;left:92%"></span>
+          <span style="top:66%;left:30%"></span><span style="top:74%;left:70%"></span>
+          <span style="top:88%;left:22%"></span><span style="top:18%;left:78%"></span>
+          <span style="top:54%;left:46%"></span><span style="top:82%;left:58%"></span>
+        </div>
 
-              <p class="hero-copy">
-                I spend a slightly unreasonable amount of time figuring out why companies work, why startups die, and why I apparently thought building a website was a good use of my time.
+        <div class="ld-grid">
+          <div class="ld-col ld-left">
+            <section class="ld-panel ld-looking">
+              <p class="ld-label">looking for</p>
+              <a class="ld-pill" href="#contact">
+                Founder&#39;s Office
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+              <p class="ld-micro">open to conversations</p>
+            </section>
+
+            <section class="ld-panel">
+              <p class="ld-label">interests</p>
+              <div class="ld-tags">
+                <span class="ld-tag">startups</span>
+                <span class="ld-tag">research</span>
+                <span class="ld-tag">AI</span>
+                <span class="ld-tag">anime</span>
+                <span class="ld-tag">F1</span>
+                <span class="ld-tag">transmedia</span>
+                <span class="ld-tag">movies</span>
+              </div>
+            </section>
+
+            <section class="ld-panel ld-achievements">
+              <p class="ld-label">receipts</p>
+              <ul>
+                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8L5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><span>Goldman Sachs Risk Job Simulation (Forage)</span></li>
+                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8L5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><span>Goldman Sachs Equity M&amp;A Job Simulation (Forage)</span></li>
+                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><span>Published seven trading rules tested over 12,080 trades, net negative after costs</span></li>
+                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8L5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><span>Recommended by Tanush Chintala, founder of Kairos Health (YC F26)</span></li>
+                <li><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8L5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><span>Helped 7+ founders across 5 countries with fundraising strategy, investor research and 10+ deck reviews, pro bono</span></li>
+              </ul>
+            </section>
+
+            <section class="ld-panel">
+              <p class="ld-label">off the clock</p>
+              <div class="ld-tags ld-tags-anime">
+                <span class="ld-tag">100+ anime</span>
+                <span class="ld-tag">Monster</span>
+                <span class="ld-tag">One Piece</span>
+                <span class="ld-tag">Kaiji</span>
+                <span class="ld-tag">Pluto</span>
+                <span class="ld-tag">Vinland Saga</span>
+                <span class="ld-tag">Paranoia Agent</span>
+                <span class="ld-tag">Code Geass</span>
+                <span class="ld-tag ld-tag-more">+90 more</span>
+              </div>
+            </section>
+          </div>
+
+          <div class="ld-col ld-center">
+            <section class="ld-panel ld-skills">
+              <p class="ld-label">things i actually do</p>
+              <div class="ld-tags ld-tags-skills">
+                <span class="ld-tag">reading pitch decks</span>
+                <span class="ld-tag">investor research</span>
+                <span class="ld-tag">fundraising story</span>
+                <span class="ld-tag">market sizing</span>
+                <span class="ld-tag">GTM research</span>
+                <span class="ld-tag">consumer research</span>
+                <span class="ld-tag">breaking startup ideas</span>
+                <span class="ld-tag">writing on substack</span>
+                <span class="ld-tag">decks that make sense</span>
+                <span class="ld-tag">AI-assisted research</span>
+                <span class="ld-tag">typography</span>
+                <span class="ld-tag">JavaScript</span>
+                <span class="ld-tag">HTML/CSS</span>
+                <span class="ld-tag">shell</span>
+              </div>
+            </section>
+
+            <div class="ld-orbit">
+              <svg class="ld-lines" viewBox="0 0 400 360" aria-hidden="true">
+                <circle cx="200" cy="187" r="78" />
+                <circle cx="200" cy="187" r="132" />
+                <line x1="200" y1="187" x2="88" y2="58" />
+                <line x1="200" y1="187" x2="304" y2="50" />
+                <line x1="200" y1="187" x2="44" y2="187" />
+                <line x1="200" y1="187" x2="344" y2="180" />
+                <line x1="200" y1="187" x2="196" y2="317" />
+                <path d="M20 292 Q 190 340 380 250" class="ld-arc" />
+              </svg>
+
+              <div class="ld-avatar">
+                <img src="/avatar.jpg" alt="Ayush Singh" width="112" height="112" />
+              </div>
+
+              <a class="ld-node ld-node-x" href="https://x.com/Ayushasb9" target="_blank" rel="me noreferrer">
+                <span class="ld-node-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </span>
+                <span class="ld-node-label">X</span>
+              </a>
+
+              <a class="ld-node ld-node-resume" href="https://ayush.cooking" target="_blank" rel="me noreferrer">
+                <span class="ld-node-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+                </span>
+                <span class="ld-node-label">read the story</span>
+              </a>
+
+              <a class="ld-node ld-node-portfolio" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer">
+                <span class="ld-node-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                </span>
+                <span class="ld-node-label">Substack</span>
+              </a>
+
+              <a class="ld-node ld-node-linkedin" href="https://www.linkedin.com/in/ayushasb9" target="_blank" rel="me noreferrer">
+                <span class="ld-node-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </span>
+                <span class="ld-node-label">LinkedIn</span>
+              </a>
+
+              <a class="ld-node ld-node-github" href="https://github.com/ayush-ASB9" target="_blank" rel="me noreferrer">
+                <span class="ld-node-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </span>
+                <span class="ld-node-label">GitHub</span>
+              </a>
+            </div>
+
+            <div class="ld-cta-row">
+              <a class="ld-story-btn" href="https://ayush.cooking" target="_blank" rel="me noreferrer">
+                read the story
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            </div>
+
+            <section class="ld-panel ld-about">
+              <p class="ld-label">about</p>
+              <p>
+                i&#39;m <strong>ayush singh</strong> (ASB9), 17, from a tiny village in haryana. i work
+                across startups, research, fundraising and AI, and i&#39;m strongest at fundraising
+                advisory, investor research and turning messy ideas into something you can look at.
+                founder of THEOFF9 and ASB9 Club, founder and lead analyst at ASB9 Insights. not a
+                programmer, not going to pretend i am, i just like figuring shit out. building in
+                public, mostly with AI. this is the short version, the full story in eleven chapters
+                lives at <a href="https://ayush.cooking" target="_blank" rel="me noreferrer">ayush.cooking</a>.
               </p>
+            </section>
+          </div>
 
-              <div class="tiny-note mono">btw i'm non-technical.</div>
-              <div class="big-contrast mono">yeah. i built this myself.</div>
+          <div class="ld-col ld-right">
+            <section class="ld-panel">
+              <p class="ld-label">things i&#39;ve cooked</p>
+              <ul class="ld-projects">
+                <li>
+                  <a class="ld-project-name" href="https://asb9insights.substack.com" target="_blank" rel="noreferrer">ASB9 Insights <span class="ld-status">completed</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                  <p>independent research on AI, media, sports, gaming, entertainment, creators, IP and transmedia.</p>
+                </li>
+                <li>
+                  <a class="ld-project-name" href="https://www.asb9.club" target="_blank" rel="noreferrer">ASB9 Club <span class="ld-status">active</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                  <p>free four-week online cohort for nine young builders aged 14 to 20. we pick people, not ideas.</p>
+                </li>
+                <li>
+                  <a class="ld-project-name" href="https://www.theoff9.xyz" target="_blank" rel="noreferrer">THEOFF9 <span class="ld-status">stealth</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                  <p>consumer products, with some research on the side.</p>
+                </li>
+                <li>
+                  <a class="ld-project-name" href="https://jailer-archive.dino.icu" target="_blank" rel="noreferrer">The Jailer Archive <span class="ld-status">active</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                  <p>movie reviews, for when you need a review before deciding what to watch.</p>
+                </li>
+                <li>
+                  <a class="ld-project-name" href="https://ihate.study" target="_blank" rel="noreferrer">ihate.study <span class="ld-status">active</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                  <p>a study timer that puts your sessions on a public wall.</p>
+                </li>
+                <li>
+                  <a class="ld-project-name" href="https://xorvai.vercel.app" target="_blank" rel="noreferrer">XorvAI <span class="ld-status">experimental</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                  <p>a search engine that attacks a startup thesis instead of agreeing with it.</p>
+                </li>
+                <li>
+                  <a class="ld-project-name" href="https://ledgervoid.vercel.app" target="_blank" rel="noreferrer">LedgerVoid <span class="ld-status">experimental</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                  <p>turns an annual report into a plain-English financial summary.</p>
+                </li>
+                <li>
+                  <a class="ld-project-name" href="https://www.ayushasb9.vip/graveyard.html" rel="noreferrer">startup idea graveyard <span class="ld-status">ongoing</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                  <p>15+ startup ideas we killed on purpose. receipts included.</p>
+                </li>
+                <li>
+                  <span class="ld-project-name">Hidden Layer Ventures <span class="ld-status">discontinued</span></span>
+                  <p>first venture team, built with AI and LinkedIn. it fell apart.</p>
+                </li>
+                <li>
+                  <span class="ld-project-name">Ezoraise <span class="ld-status">discontinued</span></span>
+                  <p>first company attempt. shut down after the Impactful Pitch meeting.</p>
+                </li>
+              </ul>
+            </section>
 
-              <div class="cta-row">
-                <a class="cta-button primary" href="#work">[ See what I've done ]</a>
-                <a class="cta-button" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer">[ Read my brain ]</a>
-                <a class="cta-button" href="graveyard.html">[ The graveyard ]</a>
-                <a class="cta-button" href="#contact">[ Talk to me ]</a>
-              </div>
-            </div>
-
-            <div class="hero-panel">
-              <div class="system-panel">
-                <div class="status-bar mono">
-                  <span>ASB9.SYS</span>
-                  <span class="status-dot">09 // ONLINE</span>
-                </div>
-
-                <div class="system-grid mono">
-                  <div class="system-row">
-                    <div class="key">STATUS</div>
-                    <div class="val">ONLINE</div>
+            <section class="ld-panel">
+              <p class="ld-label">experience</p>
+              <ul class="ld-experience">
+                <li>
+                  <div class="ld-job-head">
+                    <span class="ld-job-role">Founder</span>
+                    <span class="ld-job-org">THEOFF9</span>
+                    <span class="ld-job-dates">AUG 2026 – NOW</span>
                   </div>
-                  <div class="system-row">
-                    <div class="key">SYSTEM ID</div>
-                    <div class="val">09</div>
+                </li>
+                <li>
+                  <div class="ld-job-head">
+                    <span class="ld-job-role">Fundraising &amp; M&amp;A Advisor</span>
+                    <span class="ld-job-org">Independent</span>
+                    <span class="ld-job-dates">JUN 2026 – NOW</span>
                   </div>
-                  <div class="system-row">
-                    <div class="key">BUILD</div>
-                    <div class="val">09</div>
+                </li>
+                <li>
+                  <div class="ld-job-head">
+                    <span class="ld-job-role">Founder &amp; Lead Analyst</span>
+                    <span class="ld-job-org">ASB9 Insights</span>
+                    <span class="ld-job-dates">JUN 2026 – NOW</span>
                   </div>
-                  <div class="system-row">
-                    <div class="key">BRAIN</div>
-                    <div class="val">37 TABS OPEN</div>
+                </li>
+                <li>
+                  <div class="ld-job-head">
+                    <span class="ld-job-role">Growth</span>
+                    <span class="ld-job-org">Rilo Commit</span>
+                    <span class="ld-job-dates">2026</span>
                   </div>
-                  <div class="system-row">
-                    <div class="key">TECHNICAL SKILL</div>
-                    <div class="val">404</div>
+                </li>
+                <li>
+                  <div class="ld-job-head">
+                    <span class="ld-job-role">Project Trainee</span>
+                    <span class="ld-job-org">Sierra Economic Research</span>
+                    <span class="ld-job-dates">2026</span>
                   </div>
-                  <div class="system-row">
-                    <div class="key">OVERTHINKING</div>
-                    <div class="val">ENABLED</div>
+                </li>
+                <li>
+                  <div class="ld-job-head">
+                    <span class="ld-job-role">GTM Research</span>
+                    <span class="ld-job-org">Kairos Health (YC F26)</span>
+                    <span class="ld-job-dates">MAR – MAY 2026</span>
                   </div>
-                  <div class="system-row">
-                    <div class="key">STARTUP IDEAS</div>
-                    <div class="val">TOO MANY</div>
-                  </div>
-                  <div class="system-row">
-                    <div class="key">PYTHON</div>
-                    <div class="val">IS THAT FROM HARRY POTTER</div>
-                  </div>
-                  <div class="system-row">
-                    <div class="key">COFFEE</div>
-                    <div class="val">OPTIONAL</div>
-                  </div>
-                </div>
-              </div>
+                </li>
+              </ul>
+            </section>
 
-              <div class="system-mini">
-                <span class="label mono">System note</span>
-                <p>Somehow this works. Also, i still don't know why CSS is a thing.</p>
-              </div>
-            </div>
+            <section class="ld-panel">
+              <p class="ld-label">education</p>
+              <ul class="ld-edu">
+                <li>
+                  <p class="ld-edu-school">Aisha Vidhyapeeth Sr. Sec. School</p>
+                  <p class="ld-edu-detail">Class XII, Commerce · 2025 – 2027</p>
+                </li>
+                <li>
+                  <p class="ld-edu-school">Kaka Mandir Public School</p>
+                  <p class="ld-edu-detail">Class X, 84.4% · 2023 – 2025</p>
+                </li>
+              </ul>
+            </section>
+
+            <section class="ld-panel">
+              <p class="ld-label">by the numbers</p>
+              <ul class="ld-numbers">
+                <li><strong>17</strong><span>years old, 12th grade commerce</span></li>
+                <li><strong>100+</strong><span>anime finished, still counting</span></li>
+                <li><strong>15+</strong><span>startup ideas killed on purpose</span></li>
+                <li><strong>7</strong><span>founders helped across 5 countries</span></li>
+                <li><strong>Ir 77</strong><span>the kitchen never closes</span></li>
+                <li><strong>9</strong><span>favourite number</span></li>
+              </ul>
+            </section>
           </div>
-        </section>
-
-        <section id="about" class="reveal">
-          <div class="section-label mono">01 // WHO EVEN IS THIS GUY</div>
-          <div class="content-grid">
-            <div class="intro-copy">
-              <h2>oh ok so. hi.</h2>
-              <p>I'm Ayush, also known as ASB9.</p>
-              <p>This is the work side: the projects I've built, the ideas I killed, the research I write, and whatever I'm cooking right now.</p>
-              <p>I'm not a programmer. I'm not going to pretend I am.</p>
-              <p class="small-quiet">I just really like figuring shit out.</p>
-              <p>I research companies, startups, markets, AI, media and whatever else hijacks my attention that week. I talk to founders, break startup ideas, write, and build things with AI.</p>
-              <p>The full story, in my own words, lives at <a href="https://ayush.cooking/" target="_blank" rel="me noreferrer" style="color: var(--accent-2);">ayush.cooking ↗</a></p>
-            </div>
-
-            <aside class="aside-box">
-              <h3>things currently living rent-free in my head</h3>
-              <div class="tag-cloud">
-                <button class="tag-chip" type="button" data-tooltip="do we even need another startup?">STARTUPS</button>
-                <button class="tag-chip" type="button" data-tooltip="everyone's building an agent. i am still figuring out what the agent is supposed to do.">AI</button>
-                <button class="tag-chip" type="button" data-tooltip="why do all the business models look like they copied each other in the same font?">BUSINESS MODELS</button>
-                <button class="tag-chip" type="button" data-tooltip="yes, i will somehow turn this into a business model.">F1</button>
-                <button class="tag-chip" type="button" data-tooltip="platforms, attention, and whatever people are actually watching right now.">MEDIA</button>
-                <button class="tag-chip" type="button" data-tooltip="the engagement machine is fascinating and deeply unserious.">GAMING</button>
-                <button class="tag-chip" type="button" data-tooltip="Some anime don’t build fandoms — they build religions around fictional worlds.">ANIME</button>
-                <button class="tag-chip" type="button" data-tooltip="the franchise is the product, apparently.">IP</button>
-                <button class="tag-chip" type="button" data-tooltip="one story, many formats, one very messy strategy spreadsheet.">TRANSMEDIA</button>
-                <button class="tag-chip" type="button" data-tooltip="$50B TAM. Cool. But why this team? That's usually the part I want to understand.">WHY DOES EVERY PITCH DECK LOOK THE SAME?</button>
-                <button class="tag-chip" type="button" data-tooltip="a moat sounds cool until you realize nobody can explain it.">WHAT EVEN IS A MOAT</button>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <section id="work" class="reveal">
-          <div class="section-label mono">02 // ACTUAL RECEIPTS</div>
-          <h2>okay enough yapping.</h2>
-          <p style="max-width: 760px; color: var(--muted); margin-top: 14px; font-size: 1.08rem;">here's the stuff i've actually done.</p>
-
-          <div class="timeline-wrap" style="margin-top: 24px;">
-            <details class="timeline-item" open>
-              <summary>
-                <div class="step mono">01</div>
-                <div>
-                  <div class="label mono">FOUNDER</div>
-                  <h3>ASB9 INSIGHTS</h3>
-                </div>
-                <div class="dates mono">2026 — PRESENT</div>
-                <div class="expand">+</div>
-              </summary>
-              <div class="details">
-                <p>I started a research publication because apparently reading about businesses wasn't enough. I needed to write about them too.</p>
-                <p>I cover AI, media, sports, gaming, entertainment, creators, IP and transmedia. Basically: if there's an interesting business hiding underneath something people think is 'just entertainment', I'm probably looking at it.</p>
-                <span class="tiny mono">YES, I ACTUALLY WRITE THIS STUFF.</span>
-                <div style="margin-top: 18px;">
-                  <a class="cta-button primary" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer">READ ASB9 INSIGHTS ↗</a>
-                </div>
-              </div>
-            </details>
-
-            <details class="timeline-item">
-              <summary>
-                <div class="step mono">02</div>
-                <div>
-                  <div class="label mono">INDEPENDENT ADVISOR</div>
-                  <h3>making pitch decks less painful</h3>
-                </div>
-                <div class="dates mono">2026 — PRESENT</div>
-                <div class="expand">+</div>
-              </summary>
-              <div class="details">
-                <p>Helped 7+ founders with pitch strategy and investor research.</p>
-                <p>Reviewed 10+ decks.</p>
-                <p>Worked with Impactful Pitch and Scorpian Cap on select deals.</p>
-                <p>Also discovered that founders will spend three hours arguing about their TAM slide and approximately twelve seconds thinking about their actual story.</p>
-              </div>
-            </details>
-
-            <details class="timeline-item">
-              <summary>
-                <div class="step mono">03</div>
-                <div>
-                  <div class="label mono">CO-FOUNDER</div>
-                  <h3><a href="graveyard.html" style="color: inherit; transition: color 160ms ease;">killed 15+ startup ideas</a></h3>
-                </div>
-                <div class="dates mono">2026 — PRESENT</div>
-                <div class="expand">+</div>
-              </summary>
-              <div class="details">
-                <p>Yes. Fifteen-plus.</p>
-                <p>Not because I'm incredibly good at failure. Because I like figuring out whether an idea deserves to exist before spending six months building it.</p>
-                <p><strong>Research.</strong> <strong>Market validation.</strong> <strong>Expert conversations.</strong> Then either: <strong>BUILD IT</strong> or <strong>KILL IT</strong>. Honestly, killing the bad ones is half the fun.</p>
-                <p style="margin-top: 18px;"><a class="cta-button primary" href="graveyard.html" style="display: inline-flex;">VIEW THE GRAVEYARD ↗</a></p>
-              </div>
-            </details>
-          </div>
-
-          <div class="section-label mono" style="margin-top: 38px;">RECOMMENDATION // FROM A Y COMBINATOR FOUNDER</div>
-          <figure class="testimonial-card reveal">
-            <blockquote>&ldquo;Tenacious guy here! Didn't really think much of it when he first reached out to me, but he stayed hungry the entire way while working with me. He was doing things I hadn't even thought of, especially considering he had to learn everything about the US dental space in such a short period of time. Would highly recommend for any future opportunity&rdquo;</blockquote>
-            <figcaption>
-              <strong>Tanush Chintala</strong>
-              <span>Founder of Kairos Health (YC F26), a Y Combinator startup.</span>
-            </figcaption>
-          </figure>
-
-          <div class="section-label mono" style="margin-top: 38px;">PROJECTS // BUILT, KILLED OR STILL COOKING</div>
-          <div class="work-grid" style="margin-top: 18px;">
-            <article class="work-card" tabindex="0">
-              <span class="category mono">ACTIVE</span>
-              <h4>ASB9 Insights</h4>
-              <p>decks on LinkedIn and writing about the machinery underneath anime, sports, entertainment, and business.</p>
-              <div class="meta">
-                <a href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer">read ↗</a>
-              </div>
-            </article>
-
-            <article class="work-card" tabindex="0">
-              <span class="category mono">ACTIVE</span>
-              <h4>ASB9 Club</h4>
-              <p>an invite-only community for young builders, researchers, and people interested in creating things.</p>
-              <div class="meta">
-                <a href="https://asb9.club" target="_blank" rel="noreferrer">visit ↗</a>
-              </div>
-            </article>
-
-            <article class="work-card" tabindex="0">
-              <span class="category mono">ONGOING</span>
-              <h4>startup idea graveyard</h4>
-              <p>the ideas my cofounder and i explored, challenged, and did not build.</p>
-              <div class="meta">
-                <a href="graveyard.html">open ↗</a>
-              </div>
-            </article>
-
-            <article class="work-card" tabindex="0">
-              <span class="category mono">ONGOING</span>
-              <h4>personal technology experiments</h4>
-              <p>websites, automations, conversations, and whatever else i am trying to understand.</p>
-              <div class="meta">
-                <a href="https://github.com/ayush-ASB9" target="_blank" rel="me noreferrer">github ↗</a>
-              </div>
-            </article>
-
-            <article class="work-card" tabindex="0">
-              <span class="category mono">EXPERIMENTAL</span>
-              <h4>XorvAI</h4>
-              <p>a small technology and AI automation project.</p>
-              <div class="meta">
-                <a href="https://xorvai.vercel.app" target="_blank" rel="noreferrer">open ↗</a>
-              </div>
-            </article>
-
-            <article class="work-card" tabindex="0">
-              <span class="category mono">EXPERIMENTAL</span>
-              <h4>LeadgerVoid</h4>
-              <p>another small project from teaching myself technology by building.</p>
-              <div class="meta">
-                <a href="https://ledgervoid.vercel.app" target="_blank" rel="noreferrer">open ↗</a>
-              </div>
-            </article>
-
-            <article class="work-card" tabindex="0">
-              <span class="category mono">EXPLORING</span>
-              <h4>quantitative research experiments</h4>
-              <p>learning about quantitative research and financial markets.</p>
-              <div class="meta">
-                <span>in progress</span>
-              </div>
-            </article>
-
-            <article class="work-card" tabindex="0">
-              <span class="category mono">STEALTH</span>
-              <h4>THEOFF9</h4>
-              <p>something i am building right now. the concept stays private.</p>
-              <div class="meta">
-                <span>stealth</span>
-              </div>
-            </article>
-
-            <article class="work-card" tabindex="0">
-              <span class="category mono">COMPLETED</span>
-              <h4>Hidden Layer Ventures</h4>
-              <p>a short-lived team built after my first deal went sideways.</p>
-              <div class="meta">
-                <span>archive</span>
-              </div>
-            </article>
-
-            <article class="work-card" tabindex="0">
-              <span class="category mono">DISCONTINUED</span>
-              <h4>Ezoraise</h4>
-              <p>an attempt at building a fundraising venture, followed by a fairly serious reality check.</p>
-              <div class="meta">
-                <span>archive</span>
-              </div>
-            </article>
-          </div>
-
-          <div class="idea-game reveal" id="idea-survival">
-            <div class="idea-game-header">
-              <div class="idea-game-title mono">IDEA SURVIVAL</div>
-              <div class="idea-game-kicker mono">catch ideas. avoid bullshit.</div>
-            </div>
-            <div class="idea-game-stats mono">
-              <span>IDEAS SAVED: <strong id="idea-score">00</strong></span>
-              <span>BEST: <strong id="idea-best">00</strong></span>
-            </div>
-            <div class="idea-game-canvas-wrap">
-              <canvas id="idea-game-canvas" width="920" height="460" tabindex="0" role="img" aria-label="Idea Survival game. Move horizontally to catch ideas and avoid bad startup concepts."></canvas>
-            </div>
-            <div class="idea-game-footer">
-              <span class="idea-game-hint mono" id="idea-game-hint">move to begin // arrows, A/D, or touch</span>
-              <span class="idea-game-status mono" id="idea-game-status" aria-live="polite"></span>
-              <button class="idea-game-restart mono" id="idea-game-restart" type="button">[ TRY AGAIN ]</button>
-            </div>
-          </div>
-        </section>
-
-        <section class="reveal">
-          <div class="warning-panel">
-            <div class="warning-label mono">⚠ System Notice</div>
-            <h3>THE PERSON WHO BUILT THIS WEBSITE DOES NOT KNOW HOW TO CODE.</h3>
-            <p>no seriously. i'm non-technical. the website you're currently looking at was built by me using AI, stubbornness, Google, and an unhealthy willingness to keep debugging something at 2am.</p>
-            <p>so if the CSS breaks, no it didn't.</p>
-            <div class="status-list mono">
-              <span class="status-pill">TECHNICAL CREDENTIALS: 404</span>
-              <span class="status-pill">BUILDING ANYWAY: TRUE</span>
-            </div>
-          </div>
-        </section>
-
-        <section id="asb9" class="reveal">
-          <div class="section-label mono">03 // MY BRAIN, PUBLICLY AVAILABLE</div>
-          <div class="insights-archive">
-            <div class="archive-header">
-              <div class="archive-window"><span></span><span></span><span></span></div>
-              <div class="mono" style="font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);">research terminal</div>
-            </div>
-
-            <h3>ASB9 INSIGHTS</h3>
-            <p>I got tired of keeping all the random business thoughts in my head. So I made a Substack. Now they're someone else's problem too.</p>
-            <p>ASB9 Insights is an independent research publication exploring AI, media, sports, gaming, entertainment, creators, IP and transmedia.</p>
-
-            <div class="archive-actions">
-              <a class="cta-button primary" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer">GO READ IT →</a>
-            </div>
-          </div>
-        </section>
-
-        <section id="thinking" class="reveal">
-          <div class="section-label mono">04 // THINGS I KEEP THINKING ABOUT</div>
-          <h2>unfortunately, my brain has no off button</h2>
-
-          <div class="thought-grid" style="margin-top: 24px;">
-            <article class="thought-card" tabindex="0">
-              <h4>WHY DO SOME STARTUPS FEEL INEVITABLE?</h4>
-              <p>still investigating.</p>
-            </article>
-            <article class="thought-card" tabindex="0">
-              <h4>WHY DOES EVERYONE SAY 'AI-NATIVE'?</h4>
-              <p>please define it.</p>
-            </article>
-            <article class="thought-card" tabindex="0">
-              <h4>WHY IS F1 BECOMING ENTERTAINMENT IP?</h4>
-              <p>this one got me writing an entire research piece.</p>
-            </article>
-            <article class="thought-card" tabindex="0">
-              <h4>WHY DO FOUNDERS LOVE TAM SLIDES SO MUCH?</h4>
-              <p>genuinely asking.</p>
-            </article>
-            <article class="thought-card" tabindex="0">
-              <h4>WHAT MAKES A COMPANY ACTUALLY HARD TO KILL?</h4>
-              <p>working on it.</p>
-            </article>
-            <article class="thought-card" tabindex="0">
-              <h4>WHY DO SO MANY BUSINESS IDEAS SOUND GOOD IN A CALL?</h4>
-              <p>the answer probably involves a bad spreadsheet.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="reveal">
-          <div class="section-label mono">THINGS I CAN PROBABLY HELP WITH</div>
-          <h2>no, there will not be progress bars.</h2>
-          <div class="capability-wrap" style="margin-top: 20px;">
-            <span class="capability-item mono">MARKET RESEARCH</span>
-            <span class="capability-item mono">COMPETITIVE ANALYSIS</span>
-            <span class="capability-item mono">BUSINESS RESEARCH</span>
-            <span class="capability-item mono">OPPORTUNITY IDENTIFICATION</span>
-            <span class="capability-item mono">PITCH STRATEGY</span>
-            <span class="capability-item mono">STRATEGIC THINKING</span>
-            <span class="capability-item mono">PROBLEM SOLVING</span>
-          </div>
-          <p class="no-bars mono">i'm not 87% strategic.</p>
-        </section>
-
-        <section id="contact" class="reveal">
-          <div class="section-label mono">05 // SEND A SIGNAL</div>
-          <div class="contact-shell">
-            <div class="contact-card">
-              <h3>you made it this far. might as well say hi.</h3>
-              <p>Got an interesting company? Building something weird? Want to argue about a business model? Have a startup idea that probably shouldn't exist? Cool.</p>
-
-              <div class="contact-list">
-                <div class="contact-item">
-                  <div class="k mono">EMAIL</div>
-                  <a class="v" href="mailto:ayushsingh160909@gmail.com">ayushsingh160909@gmail.com</a>
-                </div>
-                <div class="contact-item">
-                  <div class="k mono">LINKEDIN</div>
-                  <a class="v" href="https://www.linkedin.com/in/ayushasb9" target="_blank" rel="me noreferrer">linkedin.com/in/ayushasb9</a>
-                </div>
-                <div class="contact-item">
-                  <div class="k mono">X</div>
-                  <a class="v" href="https://x.com/Ayushasb9" target="_blank" rel="me noreferrer">x.com/Ayushasb9</a>
-                </div>
-                <div class="contact-item">
-                  <div class="k mono">GITHUB</div>
-                  <a class="v" href="https://github.com/ayush-ASB9" target="_blank" rel="me noreferrer">github.com/ayush-ASB9</a>
-                </div>
-                <div class="contact-item">
-                  <div class="k mono">STORY</div>
-                  <a class="v" href="https://ayush.cooking/" target="_blank" rel="me noreferrer">ayush.cooking</a>
-                </div>
-                <div class="contact-item">
-                  <div class="k mono">ASB9 INSIGHTS</div>
-                  <a class="v" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer">asb9insights.substack.com</a>
-                </div>
-                <div class="contact-item">
-                  <div class="k mono">ASB9 CLUB</div>
-                  <a class="v" href="https://asb9.club" target="_blank" rel="me noreferrer">asb9.club</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-shell">
-        <div class="footer-inner">
-          <div class="footer-row mono">
-            <span>ASB9.SYS // 09</span>
-            <span>SYSTEM STATUS: SOMEHOW STILL RUNNING</span>
-            <span>BUILT BY AYUSH</span>
-          </div>
-          <div class="footer-row mono">
-            <span>TECHNICAL SKILLS: 404</span>
-            <span>BUILD: 09</span>
-            <span>2026</span>
-          </div>
-          <p>thanks for visiting my unnecessarily complicated website.</p>
-          <p class="footer-sister mono"><a href="https://ayush.cooking" target="_blank" rel="me noreferrer">the long version // ayush.cooking &#8599;</a></p>
+    <footer class="vip-footer" id="contact">
+      <div class="vip-footer-inner">
+        <div>
+          <a href="mailto:ayushsingh160909@gmail.com">ayushsingh160909@gmail.com</a>
+          · Faridabad, Haryana, India
         </div>
+        <div class="vip-footer-links">
+          <a href="https://ayush.cooking" target="_blank" rel="me noreferrer">read the story ↗</a>
+          <a href="https://www.ayushasb9.vip/graveyard.html">idea graveyard</a>
+          <a href="https://github.com/ayush-ASB9" target="_blank" rel="me noreferrer">github</a>
+          <a href="https://www.linkedin.com/in/ayushasb9" target="_blank" rel="me noreferrer">linkedin</a>
+          <a href="https://x.com/Ayushasb9" target="_blank" rel="me noreferrer">x</a>
+        </div>
+        <div>© 2026 · Ir 77 · 9 · still cooking</div>
       </div>
     </footer>
 
-    <div class="command-palette" id="command-palette" aria-hidden="true">
-      <div class="command-panel">
-        <div class="command-header mono">
-          <span class="k">⌘K</span>
-          <input id="command-input" aria-label="Command palette" placeholder="type a command" />
-        </div>
-        <div class="command-list">
-          <button class="command-item" type="button" data-target="#about"><span class="name">ABOUT</span><span class="shortcut">01</span></button>
-          <button class="command-item" type="button" data-target="#work"><span class="name">WORK</span><span class="shortcut">02</span></button>
-          <button class="command-item" type="button" data-target="#asb9"><span class="name">ASB9</span><span class="shortcut">03</span></button>
-          <button class="command-item" type="button" data-target="#thinking"><span class="name">THINKING</span><span class="shortcut">04</span></button>
-          <button class="command-item" type="button" data-target="#contact"><span class="name">CONTACT</span><span class="shortcut">05</span></button>
-          <a class="command-item" href="https://ayush.cooking" target="_blank" rel="me noreferrer"><span class="name">READ THE LONG VERSION</span><span class="shortcut">WEB</span></a>
-          <a class="command-item" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer"><span class="name">OPEN SUBSTACK</span><span class="shortcut">WEB</span></a>
-        </div>
-      </div>
-    </div>
-
-    <script>
-      const header = document.querySelector('.site-header');
-      const toggle = document.querySelector('.menu-toggle');
-      const menuLinks = document.querySelectorAll('.nav a');
-
-      if (toggle) {
-        toggle.addEventListener('click', () => {
-          const open = header.classList.toggle('is-open');
-          toggle.setAttribute('aria-expanded', String(open));
-        });
-
-        menuLinks.forEach((link) => {
-          link.addEventListener('click', () => {
-            header.classList.remove('is-open');
-            toggle.setAttribute('aria-expanded', 'false');
-          });
-        });
+    <script type="module">
+      import { toggleTheme } from '/ink-theme.js'
+      const btn = document.querySelector('.theme-toggle')
+      const moon = btn.querySelector('.icon-moon')
+      const sun = btn.querySelector('.icon-sun')
+      let dark = document.documentElement.dataset.theme === 'dark'
+      const paint = (isDark) => {
+        dark = isDark
+        btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode')
+        btn.setAttribute('aria-pressed', String(isDark))
+        moon.style.display = isDark ? 'none' : ''
+        sun.style.display = isDark ? '' : 'none'
       }
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-      const palette = document.getElementById('command-palette');
-      const paletteInput = document.getElementById('command-input');
-
-      function openPalette() {
-        if (!palette) return;
-        palette.classList.add('open');
-        palette.setAttribute('aria-hidden', 'false');
-        setTimeout(() => paletteInput && paletteInput.focus(), 30);
-      }
-
-      function closePalette() {
-        if (!palette) return;
-        palette.classList.remove('open');
-        palette.setAttribute('aria-hidden', 'true');
-      }
-
-      document.addEventListener('keydown', (event) => {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-          event.preventDefault();
-          if (palette.classList.contains('open')) closePalette();
-          else openPalette();
-        }
-        if (event.key === 'Escape' && palette.classList.contains('open')) {
-          closePalette();
-        }
-      });
-
-      palette.addEventListener('click', (event) => {
-        if (event.target === palette) closePalette();
-      });
-
-      document.querySelectorAll('.command-item').forEach((button) => {
-        button.addEventListener('click', () => {
-          const target = button.dataset.target;
-          if (target) {
-            document.querySelector(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-          closePalette();
-        });
-      });
-
-      const themeMap = {
-        electric: '#00A8FF',
-        terminal: '#00FF88',
-        amber: '#FFB000',
-        violet: '#9B5CFF',
-        red: '#FF3B4E',
-        ice: '#E8F1FF',
-      };
-
-      const themeToggle = document.querySelector('.theme-toggle');
-      const themePanel = document.getElementById('theme-panel');
-      const themeStatus = document.getElementById('theme-status');
-      const themeOptions = document.querySelectorAll('.theme-option');
-      const minimalThemeToggle = document.getElementById('minimal-theme-toggle');
-
-      function hexToRgb(hex) {
-        const clean = hex.replace('#', '');
-        const parsed = clean.length === 3
-          ? clean.split('').map((char) => char + char).join('')
-          : clean;
-        const value = parseInt(parsed, 16);
-        return `${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}`;
-      }
-
-      function tintHex(hex, amount) {
-        const clean = hex.replace('#', '');
-        const parsed = clean.length === 3
-          ? clean.split('').map((char) => char + char).join('')
-          : clean;
-        const num = parseInt(parsed, 16);
-        const r = Math.min(255, Math.max(0, ((num >> 16) & 255) + amount));
-        const g = Math.min(255, Math.max(0, ((num >> 8) & 255) + amount));
-        const b = Math.min(255, Math.max(0, (num & 255) + amount));
-        return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
-      }
-
-      function applyTheme(themeKey) {
-        const accent = themeMap[themeKey] || themeMap.electric;
-        const root = document.documentElement;
-        root.style.setProperty('--accent', accent);
-        root.style.setProperty('--accent-rgb', hexToRgb(accent));
-        root.style.setProperty('--accent-2', tintHex(accent, 28));
-        root.style.setProperty('--warning', tintHex(accent, 18));
-
-        themeOptions.forEach((option) => {
-          const active = option.dataset.theme === themeKey;
-          option.classList.toggle('is-active', active);
-        });
-
-        localStorage.setItem('asb9-theme', themeKey);
-
-        if (themeStatus) {
-          themeStatus.textContent = `ASB9.SYS // THEME CHANGED`;
-          themeStatus.classList.add('show');
-          clearTimeout(window.__themeStatusTimer);
-          window.__themeStatusTimer = setTimeout(() => themeStatus.classList.remove('show'), 1400);
-        }
-      }
-
-      function initTheme() {
-        const saved = localStorage.getItem('asb9-theme');
-        const initial = themeMap[saved] ? saved : 'electric';
-        applyTheme(initial);
-        applyMinimalTheme(localStorage.getItem('asb9-minimal-theme') === 'true');
-      }
-
-      function applyMinimalTheme(active) {
-        document.body.classList.toggle('ayush-minimal', active);
-        if (minimalThemeToggle) {
-          minimalThemeToggle.setAttribute('aria-pressed', String(active));
-          minimalThemeToggle.textContent = active ? 'RETURN TO ASB9 SYSTEM' : "AYUSH'S 9 THEME";
-        }
-        localStorage.setItem('asb9-minimal-theme', String(active));
-      }
-
-      if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-          const open = themePanel && themePanel.classList.toggle('open');
-          themeToggle.setAttribute('aria-expanded', String(open));
-        });
-      }
-
-      if (minimalThemeToggle) {
-        minimalThemeToggle.addEventListener('click', () => {
-          applyMinimalTheme(!document.body.classList.contains('ayush-minimal'));
-        });
-      }
-
-      document.addEventListener('click', (event) => {
-        const withinTheme = event.target.closest('.theme-wrap');
-        if (!withinTheme && themePanel) {
-          themePanel.classList.remove('open');
-          if (themeToggle) themeToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      themeOptions.forEach((option) => {
-        option.addEventListener('click', () => {
-          applyTheme(option.dataset.theme);
-          if (themePanel) {
-            themePanel.classList.remove('open');
-          }
-          if (themeToggle) {
-            themeToggle.setAttribute('aria-expanded', 'false');
-          }
-        });
-      });
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && themePanel && themePanel.classList.contains('open')) {
-          themePanel.classList.remove('open');
-          if (themeToggle) themeToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      (() => {
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const canvas = document.getElementById('ascii-bg');
-        const ctx = canvas.getContext('2d');
-        const glyphs = '01ASB9/+*-.:_#';
-        const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#00A8FF';
-
-        const hexToRgbValue = (hex) => {
-          const clean = hex.replace('#', '');
-          const value = clean.length === 3
-            ? clean.split('').map((char) => char + char).join('')
-            : clean;
-          const num = parseInt(value, 16);
-          return {
-            r: (num >> 16) & 255,
-            g: (num >> 8) & 255,
-            b: num & 255,
-          };
-        };
-
-        const rgb = hexToRgbValue(accent);
-        const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2, active: false };
-        let width = 0;
-        let height = 0;
-        let cols = 0;
-        let rows = 0;
-        let cell = 18;
-        let grid = [];
-
-        function buildGrid() {
-          width = window.innerWidth;
-          height = window.innerHeight;
-          cell = width < 700 ? 16 : 18;
-          cols = Math.ceil(width / cell) + 2;
-          rows = Math.ceil(height / cell) + 2;
-          grid = Array.from({ length: rows * cols }, () => ({
-            char: glyphs[Math.floor(Math.random() * glyphs.length)],
-            drift: Math.random() * Math.PI * 2,
-            alpha: 0.08 + Math.random() * 0.18,
-          }));
-
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.max(1, Math.floor(width * dpr));
-          canvas.height = Math.max(1, Math.floor(height * dpr));
-          canvas.style.width = width + 'px';
-          canvas.style.height = height + 'px';
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        function drawStatic() {
-          ctx.clearRect(0, 0, width, height);
-          ctx.font = `${cell * 0.8}px "SFMono-Regular", Consolas, monospace`;
-          ctx.textBaseline = 'top';
-
-          for (let y = 0; y < rows; y++) {
-            for (let x = 0; x < cols; x++) {
-              const i = y * cols + x;
-              const px = x * cell;
-              const py = y * cell;
-              const char = grid[i].char;
-              const baseAlpha = 0.08 + ((x + y) % 7) * 0.012;
-              ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${baseAlpha})`;
-              ctx.fillText(char, px, py);
-            }
-          }
-        }
-
-        function drawFrame(time) {
-          const currentAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#00A8FF';
-          const liveRgb = hexToRgbValue(currentAccent);
-          ctx.clearRect(0, 0, width, height);
-          ctx.font = `${cell * 0.8}px "SFMono-Regular", Consolas, monospace`;
-          ctx.textBaseline = 'top';
-
-          for (let y = 0; y < rows; y++) {
-            for (let x = 0; x < cols; x++) {
-              const i = y * cols + x;
-              const cellX = x * cell;
-              const cellY = y * cell;
-              const dx = cellX + cell * 0.5 - mouse.x;
-              const dy = cellY + cell * 0.5 - mouse.y;
-              const dist = Math.sqrt(dx * dx + dy * dy);
-              const influence = mouse.active ? Math.max(0, 1 - dist / 180) : 0;
-
-              if (!reducedMotion && Math.random() < 0.008) {
-                grid[i].char = glyphs[Math.floor(Math.random() * glyphs.length)];
-              }
-
-              const flicker = 0.08 + (Math.sin(time * 0.0018 + grid[i].drift + x * 0.8 + y * 0.4) + 1) * 0.05;
-              const alpha = Math.min(0.9, grid[i].alpha + flicker + influence * 0.45);
-
-              ctx.fillStyle = `rgba(${liveRgb.r}, ${liveRgb.g}, ${liveRgb.b}, ${alpha})`;
-              ctx.fillText(grid[i].char, cellX, cellY);
-
-              if (mouse.active && influence > 0.12) {
-                const glow = Math.min(0.75, influence * 0.8 + 0.12);
-                ctx.fillStyle = `rgba(${liveRgb.r}, ${liveRgb.g}, ${liveRgb.b}, ${glow * 0.35})`;
-                ctx.fillText(grid[i].char, cellX + (dx / 28) * influence, cellY + (dy / 28) * influence);
-              }
-            }
-          }
-
-          if (!reducedMotion && mouse.active) {
-            ctx.beginPath();
-            ctx.fillStyle = `rgba(${liveRgb.r}, ${liveRgb.g}, ${liveRgb.b}, 0.06)`;
-            ctx.arc(mouse.x, mouse.y, 110, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          requestAnimationFrame(drawFrame);
-        }
-
-        initTheme();
-
-        if (reducedMotion) {
-          buildGrid();
-          drawStatic();
-          return;
-        }
-
-        buildGrid();
-        window.addEventListener('pointermove', (event) => {
-          mouse.x = event.clientX;
-          mouse.y = event.clientY;
-          mouse.active = true;
-        }, { passive: true });
-
-        window.addEventListener('pointerleave', () => {
-          mouse.active = false;
-        });
-
-        window.addEventListener('pointerdown', (event) => {
-          mouse.x = event.clientX;
-          mouse.y = event.clientY;
-          mouse.active = true;
-        }, { passive: true });
-
-        window.addEventListener('resize', buildGrid);
-        requestAnimationFrame(drawFrame);
-      })();
-
-      // ===== IDEA SURVIVAL =====
-      (() => {
-        const canvas = document.getElementById('idea-game-canvas');
-        const gameSection = document.getElementById('idea-survival');
-        const scoreElement = document.getElementById('idea-score');
-        const bestElement = document.getElementById('idea-best');
-        const statusElement = document.getElementById('idea-game-status');
-        const hintElement = document.getElementById('idea-game-hint');
-        const restartButton = document.getElementById('idea-game-restart');
-        if (!canvas || !gameSection) return;
-
-        const context = canvas.getContext('2d');
-        const width = 460;
-        const height = 230;
-        const player = { x: width / 2, width: 54, height: 10 };
-        const badIdeas = ['SCOPE CREEP', 'NO USERS', 'AI WRAPPER', 'TOO BROAD', 'NO MOAT'];
-        const rareIdeas = ['F1', 'ANIME', 'REORBIT'];
-        let objects = [];
-        let score = 0;
-        let best = Number(localStorage.getItem('asb9-idea-best') || 0);
-        let running = false;
-        let frameId = 0;
-        let spawnLoop = 0;
-        let survivedFor = 0;
-        let hasStarted = false;
-
-        bestElement.textContent = String(best).padStart(2, '0');
-        context.scale(2, 2);
-
-        function resizePlayer(clientX) {
-          const bounds = canvas.getBoundingClientRect();
-          player.x = Math.max(player.width / 2, Math.min(width - player.width / 2, ((clientX - bounds.left) / bounds.width) * width));
-        }
-
-        function updateScore() {
-          scoreElement.textContent = String(score).padStart(2, '0');
-          bestElement.textContent = String(best).padStart(2, '0');
-        }
-
-        function setStatus(message) {
-          statusElement.textContent = message;
-        }
-
-        function startGame() {
-          if (!running) {
-            running = true;
-            hasStarted = true;
-            survivedFor = 0;
-            hintElement.textContent = 'good ideas survive // keep moving';
-            setStatus('');
-            statusElement.classList.remove('game-over');
-            frameId = window.setInterval(() => {
-              if (document.visibilityState !== 'hidden') {
-                update(1 / 60);
-                draw();
-              }
-            }, 16);
-            spawnObject(true);
-            scheduleNextSpawn();
-            draw();
-          }
-        }
-
-        function resetGame() {
-          if (frameId) window.clearInterval(frameId);
-          if (spawnLoop) window.clearTimeout(spawnLoop);
-          objects = [];
-          score = 0;
-          survivedFor = 0;
-          running = false;
-          updateScore();
-          hintElement.textContent = 'move to begin // arrows, A/D, or touch';
-          setStatus('');
-          draw();
-        }
-
-        function endGame() {
-          running = false;
-          if (frameId) {
-            window.clearInterval(frameId);
-            frameId = 0;
-          }
-          if (spawnLoop) {
-            window.clearTimeout(spawnLoop);
-            spawnLoop = 0;
-          }
-          if (score > best) {
-            best = score;
-            localStorage.setItem('asb9-idea-best', String(best));
-          }
-          updateScore();
-          hintElement.textContent = 'the market has spoken';
-          statusElement.classList.add('game-over');
-          setStatus('GAME OVER // BULLSHIT CAUGHT');
-          draw();
-        }
-
-        function spawnObject(firstDrop = false) {
-          const rare = !firstDrop && Math.random() < 0.04;
-          const good = firstDrop || rare || Math.random() > 0.36;
-          objects.push({
-            x: 24 + Math.random() * (width - 48),
-            y: -12,
-            speed: 62 + Math.random() * 24 + survivedFor * 1.4 + score * 0.85,
-            label: rare ? rareIdeas[Math.floor(Math.random() * rareIdeas.length)] : good ? 'IDEA' : badIdeas[Math.floor(Math.random() * badIdeas.length)],
-            good,
-            rare,
-          });
-        }
-
-        function scheduleNextSpawn() {
-          if (!running) return;
-          const delay = Math.max(400, 780 - survivedFor * 10 - score * 3);
-          spawnLoop = window.setTimeout(() => {
-            spawnObject();
-            scheduleNextSpawn();
-          }, delay);
-        }
-
-        function collect(object) {
-          if (!object.good) {
-            endGame();
-            return;
-          }
-          score += object.rare ? 3 : 1;
-          if (object.rare) setStatus(object.label === 'F1' ? 'box box.' : object.label === 'ANIME' ? 'still not a business model' : 'orbit secured');
-          updateScore();
-        }
-
-        function update(delta) {
-          survivedFor += delta;
-          objects.forEach((object) => {
-            object.y += object.speed * delta;
-          });
-
-          objects = objects.filter((object) => {
-            const caught = object.y + 9 >= height - 30 && object.y <= height - 20 && Math.abs(object.x - player.x) < player.width / 2 + 20;
-            if (caught) {
-              collect(object);
-              return false;
-            }
-            return object.y < height + 20 && running;
-          });
-        }
-
-        function draw() {
-          context.clearRect(0, 0, width, height);
-          context.fillStyle = 'rgba(255, 255, 255, 0.04)';
-          for (let line = 1; line < 5; line += 1) {
-            context.fillRect(0, line * 46, width, 1);
-          }
-
-          context.font = '10px SFMono-Regular, Consolas, monospace';
-          context.textAlign = 'center';
-          const isMinimal = document.body.classList.contains('ayush-minimal');
-          const goodColor = isMinimal ? '#25282b' : '#edf4fb';
-          const rareColor = isMinimal ? '#6c4b2c' : '#f1c78b';
-          const badColor = isMinimal ? '#626568' : '#87939b';
-          objects.forEach((object) => {
-            context.fillStyle = object.good ? (object.rare ? rareColor : goodColor) : badColor;
-            context.fillText(object.label, object.x, object.y);
-          });
-
-          if (!running && !hasStarted) {
-            context.fillStyle = isMinimal ? '#25282b' : '#edf4fb';
-            context.fillText('IDEA', width / 2, height / 2);
-          }
-
-          context.fillStyle = isMinimal ? 'rgba(27, 83, 101, 0.12)' : 'rgba(0, 168, 255, 0.16)';
-          context.fillRect(player.x - player.width / 2 - 5, height - 28, player.width + 10, player.height + 10);
-          context.strokeStyle = isMinimal ? '#1b5365' : '#79d8ff';
-          context.lineWidth = 1;
-          context.strokeRect(player.x - player.width / 2, height - 28, player.width, player.height);
-          context.fillStyle = '#edf4fb';
-          context.fillRect(player.x - 2, height - 35, 4, 7);
-        }
-
-        function loop(time) {
-          if (!running || document.visibilityState === 'hidden') {
-            frameId = 0;
-            return;
-          }
-          const delta = Math.min(0.04, (time - lastFrame) / 1000);
-          lastFrame = time;
-          update(delta);
-          draw();
-          frameId = requestAnimationFrame(loop);
-        }
-
-        function wakeLoop() {
-          if (running && document.visibilityState !== 'hidden' && !frameId) {
-            frameId = window.setInterval(() => {
-              if (document.visibilityState !== 'hidden') {
-                update(1 / 60);
-                draw();
-              }
-            }, 16);
-          }
-        }
-
-        canvas.addEventListener('pointerdown', (event) => {
-          canvas.setPointerCapture(event.pointerId);
-          resizePlayer(event.clientX);
-          startGame();
-        });
-        canvas.addEventListener('pointermove', (event) => {
-          if (event.pointerType === 'touch' || event.buttons > 0) resizePlayer(event.clientX);
-        });
-        document.addEventListener('keydown', (event) => {
-          if (!running && ['ArrowLeft', 'ArrowRight', 'a', 'd', 'A', 'D'].includes(event.key)) startGame();
-          if (!running) return;
-          if (event.key === 'ArrowLeft' || event.key.toLowerCase() === 'a') player.x -= 18;
-          if (event.key === 'ArrowRight' || event.key.toLowerCase() === 'd') player.x += 18;
-          player.x = Math.max(player.width / 2, Math.min(width - player.width / 2, player.x));
-        });
-        restartButton.addEventListener('click', () => {
-          resetGame();
-          startGame();
-          canvas.focus();
-        });
-
-        document.addEventListener('visibilitychange', wakeLoop);
-
-        updateScore();
-        draw();
-      })();
-
-        // ===== OPENING SEQUENCE =====
-        (function initOpeningSequence() {
-          const overlay = document.getElementById('opening-overlay');
-          const fragmentContainer = document.getElementById('fragment-container');
-          const finalMessage = document.getElementById('final-message');
-          const bootBarFill = document.getElementById('boot-bar-fill');
-          const bootPercent = document.getElementById('boot-percent');
-          const bootLines = document.querySelectorAll('.boot-lines div');
-          const timeScale = 0.6;
-          const setTimeout = (callback, delay) => window.setTimeout(callback, delay * timeScale);
-        
-          // Check if already seen this session
-          if (sessionStorage.getItem('opening-seen')) {
-            overlay.style.display = 'none';
-            return;
-          }
-
-          // Check for reduced motion preference
-          const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (prefersReducedMotion) {
-            overlay.classList.add('reduced-motion');
-            setTimeout(() => {
-              overlay.style.display = 'none';
-              sessionStorage.setItem('opening-seen', 'true');
-            }, 1300);
-            return;
-          }
-
-          let fragmentCount = 0;
-          const fragmentIds = new Map();
-          const sequenceStartedAt = performance.now();
-          const sequenceDuration = 2900;
-          const progressTimer = setInterval(() => {
-            const elapsed = performance.now() - sequenceStartedAt;
-            const progress = Math.min(97, Math.round((elapsed / sequenceDuration) * 97));
-            bootBarFill.style.width = progress + '%';
-            bootPercent.textContent = progress + '%';
-          }, 55);
-
-          bootLines.forEach((line, index) => {
-            if (index === 0) return;
-            setTimeout(() => {
-              bootLines.forEach((item) => item.style.display = 'none');
-              line.style.display = 'block';
-            }, index * 480);
-          });
-
-          function randomX() {
-            return Math.random() * 100;
-          }
-
-          function randomY() {
-            return Math.random() * 100;
-          }
-
-          function createFragment(text, duration, delay = 0, className = '', x = null, y = null) {
-            const frag = document.createElement('div');
-            frag.className = 'fragment';
-            if (className) frag.classList.add(...className.split(' '));
-            frag.textContent = text;
-          
-            const posX = x !== null ? x : randomX();
-            const posY = y !== null ? y : randomY();
-          
-            frag.style.left = posX + '%';
-            frag.style.top = posY + '%';
-            frag.style.animation = `fragment-fade-in 0.1s ease-out ${delay}ms forwards, fragment-fade-out 0.2s ease-in ${delay + duration - 200}ms forwards`;
-          
-            fragmentContainer.appendChild(frag);
-          
-            setTimeout(() => frag.remove(), delay + duration + 100);
-          }
-
-          function scanLine(duration, delay = 0) {
-            const line = document.createElement('div');
-            line.className = 'scan-line';
-            line.style.animation = `scan-line-sweep ${duration}ms linear ${delay}ms forwards`;
-            fragmentContainer.appendChild(line);
-          
-            setTimeout(() => line.remove(), delay + duration + 100);
-          }
-
-          function shake() {
-            fragmentContainer.classList.add('screen-shake');
-            setTimeout(() => fragmentContainer.classList.remove('screen-shake'), 100);
-          }
-
-          let currentTime = 0;
-
-          // PHASE 1: DEAD BLACK (0-200ms)
-          setTimeout(() => {
-            createFragment('wake_up.exe', 150, 50, 'dim');
-          }, 50);
-
-          currentTime = 200;
-
-          // PHASE 2: SYSTEM STARTUP (200-1600ms)
-          const startupMessages = [
-            { text: 'BOOTING...', delay: 0, duration: 200, x: 5, y: 15 },
-            { text: 'MEMORY CHECK', delay: 150, duration: 250, x: 80, y: 25 },
-            { text: 'DISPLAY ✓', delay: 250, duration: 180, x: 10, y: 50, className: 'success' },
-            { text: 'USER DETECTED', delay: 400, duration: 300, x: 70, y: 60, className: 'accent' },
-            { text: 'PROFILE: ASB9', delay: 550, duration: 250, x: 15, y: 35, className: 'accent' },
-            { text: 'TIME: 2026', delay: 700, duration: 200, x: 75, y: 45 },
-            { text: 'SIGNAL OK', delay: 850, duration: 280, x: 20, y: 70, className: 'success' },
-            { text: 'BUILD 09', delay: 1000, duration: 220, x: 80, y: 75, className: 'dim' },
-            { text: 'PROCESS_01', delay: 1150, duration: 200, x: 50, y: 20 },
-            { text: 'PROCESS_02', delay: 1250, duration: 240, x: 30, y: 80 },
-            { text: 'PROCESS_03', delay: 1350, duration: 180, x: 60, y: 40 },
-          ];
-
-          startupMessages.forEach(msg => {
-            setTimeout(() => {
-              createFragment(msg.text, msg.duration, 0, msg.className || '', msg.x, msg.y);
-            }, currentTime + msg.delay);
-          });
-
-          // Add scan lines during startup
-          setTimeout(() => scanLine(800, 0), currentTime + 300);
-          setTimeout(() => scanLine(600, 600), currentTime + 1100);
-
-          currentTime += 1400;
-
-          // PHASE 3: CHAOS (1600-3000ms)
-          const chaosSequence = [
-            { text: 'LOADING 12%', delay: 0, x: 10, y: 10 },
-            { text: 'LOADING 64%', delay: 80, x: 85, y: 20 },
-            { text: 'ERROR', delay: 150, x: 50, y: 50, className: 'error' },
-            { text: 'RETRY...', delay: 220, x: 20, y: 65 },
-            { text: '87%', delay: 280, x: 75, y: 30 },
-            { text: 'VALIDATING...', delay: 350, x: 5, y: 75 },
-            { text: '???', delay: 420, x: 50, y: 15, className: 'error' },
-            { text: 'ASYNC_INIT', delay: 500, x: 80, y: 60 },
-            { text: '100%', delay: 570, x: 30, y: 40, className: 'success' },
-            { text: 'WAIT', delay: 640, x: 70, y: 75 },
-            { text: 'NO', delay: 700, x: 15, y: 30, className: 'error' },
-            { text: 'FRAGMENTS [4]', delay: 770, x: 60, y: 65 },
-          ];
-
-          chaosSequence.forEach(item => {
-            setTimeout(() => {
-              createFragment(item.text, 100, 0, item.className || '', item.x, item.y);
-            }, currentTime + item.delay);
-          });
-
-          // Add more scan lines
-          setTimeout(() => scanLine(900, 100), currentTime);
-          setTimeout(() => scanLine(700, 900), currentTime + 500);
-        
-          // Shakes during chaos
-          setTimeout(shake, currentTime + 500);
-          setTimeout(shake, currentTime + 1200);
-
-          currentTime += 1100;
-
-          // PHASE 4: PERSONAL SIGNAL (3000-3600ms)
-          const personalSignals = [
-            { text: 'USER: AYUSH_ASB9', delay: 0, x: 50, y: 35, className: 'accent' },
-            { text: '[IDEAS: 15+ KILLED]', delay: 100, x: 10, y: 55, className: 'dim' },
-            { text: 'PROJECTS [FOUND]', delay: 200, x: 75, y: 20, className: 'success' },
-            { text: 'RESEARCH ACTIVE', delay: 300, x: 20, y: 70, className: 'accent' },
-            { text: '[F1, FILMS, ANIME]', delay: 400, x: 70, y: 60 },
-            { text: 'ORIGIN: INDIA', delay: 500, x: 15, y: 25, className: 'dim' },
-          ];
-
-          personalSignals.forEach(sig => {
-            setTimeout(() => {
-              createFragment(sig.text, 150, 0, sig.className || '', sig.x, sig.y);
-            }, currentTime + sig.delay);
-          });
-
-          currentTime += 500;
-
-          // PHASE 5: SYSTEM BREAK (3600-4100ms)
-          const breakSequence = [
-            { text: 'ACCELERATION', delay: 0, x: 40, y: 40 },
-            { text: '█████████', delay: 60, x: 30, y: 25 },
-            { text: 'OVERLOAD', delay: 120, x: 65, y: 65, className: 'error' },
-            { text: '>>>', delay: 180, x: 50, y: 50 },
-            { text: 'BREAK', delay: 240, x: 20, y: 30, className: 'error' },
-          ];
-
-          breakSequence.forEach(item => {
-            setTimeout(() => {
-              createFragment(item.text, 80, 0, item.className || '', item.x, item.y);
-            }, currentTime + item.delay);
-          });
-
-          setTimeout(shake, currentTime + 150);
-          setTimeout(shake, currentTime + 300);
-          setTimeout(() => scanLine(1200, 0), currentTime);
-
-          currentTime += 400;
-
-          // PHASE 6: TOTAL SILENCE (4100-4500ms)
-          // Black screen, all elements clear
-          setTimeout(() => {
-            fragmentContainer.innerHTML = '';
-          }, currentTime);
-
-          currentTime += 300;
-
-          // PHASE 7: FINAL LINE (4500-5200ms)
-          const finalLines = [
-            'you\'re probably wondering why this exists.',
-            'anyway.',
-            'welcome to the unnecessarily complicated version.',
-            'let\'s get weird.',
-            'overengineered and unnecessary.',
-          ];
-          const selectedLine = finalLines[Math.floor(Math.random() * finalLines.length)];
-
-          setTimeout(() => {
-            finalMessage.textContent = selectedLine;
-            finalMessage.style.animation = 'message-appear 1200ms ease-in-out forwards';
-          }, currentTime);
-
-          currentTime += 1000;
-
-          // PHASE 8: REVEAL (5200+ms)
-          setTimeout(() => {
-            clearInterval(progressTimer);
-            bootBarFill.style.width = '97%';
-            bootPercent.textContent = '97%';
-            overlay.classList.add('complete');
-          
-            setTimeout(() => {
-              overlay.style.display = 'none';
-              sessionStorage.setItem('opening-seen', 'true');
-            }, 600);
-          }, currentTime);
-        })();
+      paint(dark)
+      btn.addEventListener('click', () => toggleTheme(btn, dark, paint))
     </script>
   </body>
 </html>
