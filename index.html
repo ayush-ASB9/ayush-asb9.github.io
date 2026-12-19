@@ -3,36 +3,80 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ayush Singh / ASB9 — business, startups, AI, media, strategy, and weirdly interesting things." />
-    <meta name="keywords" content="Ayush Singh, ASB9, ASB9 Insights, startups, AI, strategy, media, gaming, business" />
+    <meta name="description" content="Projects, research and experiments by Ayush Singh (ASB9): ASB9 Insights, ASB9 Club, XorvAI, LeadgerVoid and more." />
+    <meta name="keywords" content="Ayush Singh, ASB9, Ayush ASB9, ayushasb9, ASB9 Insights, ASB9 Club, THEOFF9, XorvAI, LeadgerVoid, projects, startups, AI, research, strategy, media" />
     <meta name="theme-color" content="#080d13" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://www.ayushasb9.vip/" />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Ayush Singh / ASB9" />
     <meta property="og:title" content="Ayush Singh / ASB9" />
-    <meta property="og:description" content="Ayush Singh / ASB9 — business, startups, AI, media, strategy, and weirdly interesting things." />
+    <meta property="og:description" content="Projects, research and experiments by Ayush Singh (ASB9): ASB9 Insights, ASB9 Club, XorvAI, LeadgerVoid and more." />
     <meta property="og:url" content="https://www.ayushasb9.vip/" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Ayush Singh / ASB9" />
-    <meta name="twitter:description" content="Ayush Singh / ASB9 — business, startups, AI, media, strategy, and weirdly interesting things." />
+    <meta name="twitter:description" content="Projects, research and experiments by Ayush Singh (ASB9): ASB9 Insights, ASB9 Club, XorvAI, LeadgerVoid and more." />
     <title>Ayush Singh / ASB9</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "@id": "https://www.ayushasb9.vip/#ayush-asb9",
-        "name": "Ayush Singh",
-        "alternateName": ["ASB9", "Ayush ASB9", "ayushasb9"],
-        "url": "https://www.ayushasb9.vip/",
-        "description": "Ayush Singh (ASB9) works across startups, AI, media and strategy.",
-        "knowsAbout": ["Startups", "Venture Capital", "Artificial Intelligence", "Media Strategy"],
-        "sameAs": [
-          "https://github.com/ayush-ASB9",
-          "https://www.linkedin.com/in/ayushasb9",
-          "https://x.com/HLV_Ayush",
-          "https://asb9insights.substack.com/"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://ayush.cooking/#ayush-asb9",
+            "name": "Ayush Singh",
+            "alternateName": ["ASB9", "Ayush ASB9", "ayushasb9", "AYUSH_ASB9"],
+            "url": "https://ayush.cooking/",
+            "mainEntityOfPage": "https://www.ayushasb9.vip/",
+            "description": "Ayush Singh (ASB9) is a founder, researcher and strategy generalist working across startups, AI, media and research.",
+            "jobTitle": "Founder",
+            "knowsAbout": ["Startups", "Venture Capital", "Fundraising", "Artificial Intelligence", "Media Strategy", "Business Models", "Quantitative Research"],
+            "sameAs": [
+              "https://github.com/ayush-ASB9",
+              "https://www.linkedin.com/in/ayushasb9",
+              "https://x.com/Ayushasb9",
+              "https://asb9insights.substack.com/",
+              "https://ayush.cooking/"
+            ],
+            "worksFor": [
+              { "@id": "https://www.ayushasb9.vip/#asb9-insights" },
+              { "@id": "https://www.ayushasb9.vip/#asb9-club" }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://www.ayushasb9.vip/#asb9-insights",
+            "name": "ASB9 Insights",
+            "url": "https://asb9insights.substack.com/",
+            "description": "An independent research publication exploring AI, media, sports, gaming, entertainment, creators, IP and transmedia.",
+            "founder": { "@id": "https://ayush.cooking/#ayush-asb9" },
+            "sameAs": ["https://asb9insights.substack.com/"]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://www.ayushasb9.vip/#asb9-club",
+            "name": "ASB9 Club",
+            "url": "https://asb9.club/",
+            "description": "An invite-only community for young builders, researchers, and people interested in creating things.",
+            "founder": { "@id": "https://ayush.cooking/#ayush-asb9" }
+          },
+          {
+            "@type": "Review",
+            "@id": "https://www.ayushasb9.vip/#recommendation-tanush-chintala",
+            "itemReviewed": { "@id": "https://ayush.cooking/#ayush-asb9" },
+            "reviewBody": "Tenacious guy here! Didn't really think much of it when he first reached out to me, but he stayed hungry the entire way while working with me. He was doing things I hadn't even thought of, especially considering he had to learn everything about the US dental space in such a short period of time. Would highly recommend for any future opportunity",
+            "author": {
+              "@type": "Person",
+              "name": "Tanush Chintala",
+              "jobTitle": "Founder",
+              "worksFor": {
+                "@type": "Organization",
+                "name": "Kairos Health",
+                "description": "Y Combinator F26 startup"
+              }
+            }
+          }
         ]
       }
     </script>
@@ -831,6 +875,35 @@
         color: var(--accent);
       }
 
+
+      .testimonial-card {
+        margin-top: 18px;
+        padding: 24px;
+        border-radius: 22px;
+        border: 1px solid rgba(121,216,255,0.22);
+        background: linear-gradient(180deg, rgba(12,18,24,0.94), rgba(8,12,17,0.82));
+      }
+
+      .testimonial-card blockquote {
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: var(--text);
+      }
+
+      .testimonial-card figcaption {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .testimonial-card figcaption strong {
+        color: var(--accent-2);
+      }
+
       .work-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -891,7 +964,8 @@
         margin-top: auto;
       }
 
-      .work-card .meta span {
+      .work-card .meta span,
+      .work-card .meta a {
         display: inline-flex;
         align-items: center;
         padding: 6px 8px;
@@ -901,6 +975,13 @@
         font-size: 0.62rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .work-card .meta a:hover,
+      .work-card .meta a:focus-visible {
+        color: var(--accent-2);
+        border-color: rgba(0, 168, 255, 0.4);
       }
 
       .warning-panel {
@@ -2017,7 +2098,7 @@
           <a href="#asb9">03 // ASB9</a>
           <a href="#thinking">04 // Thinking</a>
           <a href="#contact">05 // Contact</a>
-          <a href="https://ayush.cooking" target="_blank" rel="noreferrer" title="the long version: ayush.cooking" style="white-space:nowrap;">06 // .cooking</a>
+          <a href="https://ayush.cooking" target="_blank" rel="me noreferrer" title="the long version: ayush.cooking" style="white-space:nowrap;">06 // .cooking</a>
         </nav>
 
         <div class="theme-wrap">
@@ -2061,7 +2142,7 @@
 
               <div class="cta-row">
                 <a class="cta-button primary" href="#work">[ See what I've done ]</a>
-                <a class="cta-button" href="https://asb9insights.substack.com" target="_blank" rel="noreferrer">[ Read my brain ]</a>
+                <a class="cta-button" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer">[ Read my brain ]</a>
                 <a class="cta-button" href="graveyard.html">[ The graveyard ]</a>
                 <a class="cta-button" href="#contact">[ Talk to me ]</a>
               </div>
@@ -2127,11 +2208,12 @@
           <div class="content-grid">
             <div class="intro-copy">
               <h2>oh ok so. hi.</h2>
-              <p>I'm Ayush.</p>
-              <p>I'm 17, currently surviving high school, and spend a slightly concerning amount of my free time researching companies, startups, markets, AI, media, sports, gaming and whatever else manages to hijack my attention that week.</p>
+              <p>I'm Ayush, also known as ASB9.</p>
+              <p>This is the work side: the projects I've built, the ideas I killed, the research I write, and whatever I'm cooking right now.</p>
               <p>I'm not a programmer. I'm not going to pretend I am.</p>
               <p class="small-quiet">I just really like figuring shit out.</p>
-              <p>So I research things. I talk to founders. I break startup ideas. I write. I build things with AI. And occasionally I convince myself that starting another project is somehow a productive decision.</p>
+              <p>I research companies, startups, markets, AI, media and whatever else hijacks my attention that week. I talk to founders, break startup ideas, write, and build things with AI.</p>
+              <p>The full story, in my own words, lives at <a href="https://ayush.cooking/" target="_blank" rel="me noreferrer" style="color: var(--accent-2);">ayush.cooking ↗</a></p>
             </div>
 
             <aside class="aside-box">
@@ -2174,7 +2256,7 @@
                 <p>I cover AI, media, sports, gaming, entertainment, creators, IP and transmedia. Basically: if there's an interesting business hiding underneath something people think is 'just entertainment', I'm probably looking at it.</p>
                 <span class="tiny mono">YES, I ACTUALLY WRITE THIS STUFF.</span>
                 <div style="margin-top: 18px;">
-                  <a class="cta-button primary" href="https://asb9insights.substack.com" target="_blank" rel="noreferrer">READ ASB9 INSIGHTS ↗</a>
+                  <a class="cta-button primary" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer">READ ASB9 INSIGHTS ↗</a>
                 </div>
               </div>
             </details>
@@ -2216,44 +2298,104 @@
             </details>
           </div>
 
-          <div class="work-grid" style="margin-top: 28px;">
+          <div class="section-label mono" style="margin-top: 38px;">RECOMMENDATION // FROM A Y COMBINATOR FOUNDER</div>
+          <figure class="testimonial-card reveal">
+            <blockquote>&ldquo;Tenacious guy here! Didn't really think much of it when he first reached out to me, but he stayed hungry the entire way while working with me. He was doing things I hadn't even thought of, especially considering he had to learn everything about the US dental space in such a short period of time. Would highly recommend for any future opportunity&rdquo;</blockquote>
+            <figcaption>
+              <strong>Tanush Chintala</strong>
+              <span>Founder of Kairos Health (YC F26), a Y Combinator startup.</span>
+            </figcaption>
+          </figure>
+
+          <div class="section-label mono" style="margin-top: 38px;">PROJECTS // BUILT, KILLED OR STILL COOKING</div>
+          <div class="work-grid" style="margin-top: 18px;">
             <article class="work-card" tabindex="0">
-              <span class="category mono">Research</span>
-              <h4>AI, media and transmedia analysis</h4>
-              <p>Mapping how attention, fandom and content ecosystems are changing across platforms, creators and franchise models.</p>
+              <span class="category mono">ACTIVE</span>
+              <h4>ASB9 Insights</h4>
+              <p>decks on LinkedIn and writing about the machinery underneath anime, sports, entertainment, and business.</p>
               <div class="meta">
-                <span>research</span>
-                <span>culture</span>
+                <a href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer">read ↗</a>
               </div>
             </article>
 
             <article class="work-card" tabindex="0">
-              <span class="category mono">Startups</span>
-              <h4>idea filtering</h4>
-              <p>Testing early-stage opportunities by digging into market structure, product need, and whether the wedge is real.</p>
+              <span class="category mono">ACTIVE</span>
+              <h4>ASB9 Club</h4>
+              <p>an invite-only community for young builders, researchers, and people interested in creating things.</p>
               <div class="meta">
-                <span>screening</span>
-                <span>markets</span>
+                <a href="https://asb9.club" target="_blank" rel="noreferrer">visit ↗</a>
               </div>
             </article>
 
             <article class="work-card" tabindex="0">
-              <span class="category mono">Strategy</span>
-              <h4>pitch + narrative work</h4>
-              <p>Helping founders sharpen what they’re selling, who it is for, and why the opportunity matters.</p>
+              <span class="category mono">ONGOING</span>
+              <h4>startup idea graveyard</h4>
+              <p>the ideas my cofounder and i explored, challenged, and did not build.</p>
               <div class="meta">
-                <span>positioning</span>
-                <span>decks</span>
+                <a href="graveyard.html">open ↗</a>
               </div>
             </article>
 
             <article class="work-card" tabindex="0">
-              <span class="category mono">Market Research</span>
-              <h4>opportunity mapping</h4>
-              <p>Looking across sectors to find where demand is emerging and where companies still have room to build something real.</p>
+              <span class="category mono">ONGOING</span>
+              <h4>personal technology experiments</h4>
+              <p>websites, automations, conversations, and whatever else i am trying to understand.</p>
               <div class="meta">
-                <span>signals</span>
-                <span>analysis</span>
+                <a href="https://github.com/ayush-ASB9" target="_blank" rel="me noreferrer">github ↗</a>
+              </div>
+            </article>
+
+            <article class="work-card" tabindex="0">
+              <span class="category mono">EXPERIMENTAL</span>
+              <h4>XorvAI</h4>
+              <p>a small technology and AI automation project.</p>
+              <div class="meta">
+                <a href="https://xorvai.vercel.app" target="_blank" rel="noreferrer">open ↗</a>
+              </div>
+            </article>
+
+            <article class="work-card" tabindex="0">
+              <span class="category mono">EXPERIMENTAL</span>
+              <h4>LeadgerVoid</h4>
+              <p>another small project from teaching myself technology by building.</p>
+              <div class="meta">
+                <a href="https://ledgervoid.vercel.app" target="_blank" rel="noreferrer">open ↗</a>
+              </div>
+            </article>
+
+            <article class="work-card" tabindex="0">
+              <span class="category mono">EXPLORING</span>
+              <h4>quantitative research experiments</h4>
+              <p>learning about quantitative research and financial markets.</p>
+              <div class="meta">
+                <span>in progress</span>
+              </div>
+            </article>
+
+            <article class="work-card" tabindex="0">
+              <span class="category mono">STEALTH</span>
+              <h4>THEOFF9</h4>
+              <p>something i am building right now. the concept stays private.</p>
+              <div class="meta">
+                <span>stealth</span>
+              </div>
+            </article>
+
+            <article class="work-card" tabindex="0">
+              <span class="category mono">COMPLETED</span>
+              <h4>Hidden Layer Ventures</h4>
+              <p>a short-lived team built after my first deal went sideways.</p>
+              <div class="meta">
+                <span>archive</span>
+              </div>
+            </article>
+
+            <article class="work-card" tabindex="0">
+              <span class="category mono">DISCONTINUED</span>
+              <h4>Ezoraise</h4>
+              <p>an attempt at building a fundraising venture, followed by a fairly serious reality check.</p>
+              <div class="meta">
+                <span>archive</span>
               </div>
             </article>
           </div>
@@ -2304,7 +2446,7 @@
             <p>ASB9 Insights is an independent research publication exploring AI, media, sports, gaming, entertainment, creators, IP and transmedia.</p>
 
             <div class="archive-actions">
-              <a class="cta-button primary" href="https://asb9insights.substack.com" target="_blank" rel="noreferrer">GO READ IT →</a>
+              <a class="cta-button primary" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer">GO READ IT →</a>
             </div>
           </div>
         </section>
@@ -2370,15 +2512,27 @@
                 </div>
                 <div class="contact-item">
                   <div class="k mono">LINKEDIN</div>
-                  <a class="v" href="https://www.linkedin.com/in/ayushasb9" target="_blank" rel="noreferrer">linkedin.com/in/ayushasb9</a>
+                  <a class="v" href="https://www.linkedin.com/in/ayushasb9" target="_blank" rel="me noreferrer">linkedin.com/in/ayushasb9</a>
                 </div>
                 <div class="contact-item">
                   <div class="k mono">X</div>
-                  <a class="v" href="https://x.com/HLV_Ayush" target="_blank" rel="noreferrer">x.com/HLV_Ayush</a>
+                  <a class="v" href="https://x.com/Ayushasb9" target="_blank" rel="me noreferrer">x.com/Ayushasb9</a>
+                </div>
+                <div class="contact-item">
+                  <div class="k mono">GITHUB</div>
+                  <a class="v" href="https://github.com/ayush-ASB9" target="_blank" rel="me noreferrer">github.com/ayush-ASB9</a>
+                </div>
+                <div class="contact-item">
+                  <div class="k mono">STORY</div>
+                  <a class="v" href="https://ayush.cooking/" target="_blank" rel="me noreferrer">ayush.cooking</a>
                 </div>
                 <div class="contact-item">
                   <div class="k mono">ASB9 INSIGHTS</div>
-                  <a class="v" href="https://asb9insights.substack.com" target="_blank" rel="noreferrer">asb9insights.substack.com</a>
+                  <a class="v" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer">asb9insights.substack.com</a>
+                </div>
+                <div class="contact-item">
+                  <div class="k mono">ASB9 CLUB</div>
+                  <a class="v" href="https://asb9.club" target="_blank" rel="me noreferrer">asb9.club</a>
                 </div>
               </div>
             </div>
@@ -2401,7 +2555,7 @@
             <span>2026</span>
           </div>
           <p>thanks for visiting my unnecessarily complicated website.</p>
-          <p class="footer-sister mono"><a href="https://ayush.cooking" target="_blank" rel="noreferrer">the long version // ayush.cooking &#8599;</a></p>
+          <p class="footer-sister mono"><a href="https://ayush.cooking" target="_blank" rel="me noreferrer">the long version // ayush.cooking &#8599;</a></p>
         </div>
       </div>
     </footer>
@@ -2418,8 +2572,8 @@
           <button class="command-item" type="button" data-target="#asb9"><span class="name">ASB9</span><span class="shortcut">03</span></button>
           <button class="command-item" type="button" data-target="#thinking"><span class="name">THINKING</span><span class="shortcut">04</span></button>
           <button class="command-item" type="button" data-target="#contact"><span class="name">CONTACT</span><span class="shortcut">05</span></button>
-          <a class="command-item" href="https://ayush.cooking" target="_blank" rel="noreferrer"><span class="name">READ THE LONG VERSION</span><span class="shortcut">WEB</span></a>
-          <a class="command-item" href="https://asb9insights.substack.com" target="_blank" rel="noreferrer"><span class="name">OPEN SUBSTACK</span><span class="shortcut">WEB</span></a>
+          <a class="command-item" href="https://ayush.cooking" target="_blank" rel="me noreferrer"><span class="name">READ THE LONG VERSION</span><span class="shortcut">WEB</span></a>
+          <a class="command-item" href="https://asb9insights.substack.com" target="_blank" rel="me noreferrer"><span class="name">OPEN SUBSTACK</span><span class="shortcut">WEB</span></a>
         </div>
       </div>
     </div>
